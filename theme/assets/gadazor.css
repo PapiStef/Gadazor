@@ -1054,3 +1054,51 @@ body.gz-has-sticky-atc {
     display: none !important;
   }
 }
+
+/* =============================================================
+   15. Carrito (fase 07)
+   ============================================================= */
+
+/* Precio anterior tachado: Dawn lo atenúa con opacity 0.7 y no alcanza AA (axe) */
+.gadazor .cart-item__old-price {
+  opacity: 1;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.gadazor .drawer__heading,
+.gadazor .cart__empty-text,
+.gadazor .title--primary {
+  text-transform: uppercase;
+}
+
+.gadazor .cart-item__name {
+  font-weight: var(--font-body-weight-bold);
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.gadazor .cart-item__name:hover {
+  text-decoration: underline;
+}
+
+.gadazor .totals__total,
+.gadazor .totals__total-value {
+  font-family: var(--gz-font-display);
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+}
+
+.gadazor .totals__total-value {
+  font-size: var(--gz-text-lg);
+  color: rgb(var(--color-foreground));
+}
+
+.gadazor .tax-note {
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+/* Total de línea: el «$» no debe quedar en una línea y el importe en otra */
+.gadazor .cart-item__totals .price,
+.gadazor .cart-item__price-wrapper .price {
+  white-space: nowrap;
+}

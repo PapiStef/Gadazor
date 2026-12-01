@@ -85,6 +85,13 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
   static waitingForQuantitySave = false;
   // Counts the saves that the store did not accept, also a save that ends while the wait awaits another one.
   static failedQuantitySaves = 0;
+  // GADAZOR: control de peticiones solapadas.
+  // - gzLatestRequest: una respuesta más antigua no pinta encima de una más nueva.
+  // - Si hubo solapamiento, el orden de llegada al servidor puede no ser el de envío; al terminar
+  //   todas, se vuelve a pedir el estado al servidor (fuente de verdad) y se pinta (gzResyncFromServer).
+  static gzLatestRequest = 0;
+  static gzInFlight = 0;
+  static gzOverlap = false;
 
   async waitForQuantitySave(event) {
     const { submitter } = event;
@@ -240,6 +247,9 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     const eventTarget = event.currentTarget instanceof CartRemoveButton ? 'clear' : 'change';
     const cartPerformanceUpdateMarker = CartPerformance.createStartingMarker(`${eventTarget}:user-action`);
 
+    const gzRequest = ++CartItems.gzLatestRequest;
+    if (CartItems.gzInFlight > 0) CartItems.gzOverlap = true;
+    CartItems.gzInFlight++;
     this.enableLoading(line);
 
     const action = quantity === 0 ? 'remove' : 'update';
@@ -252,8 +262,10 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     // Cache sections before the fetch so we read dataset.id while elements still exist in the DOM
     const sectionsToRender = this.getSectionsToRender();
 
+    // GADAZOR: se identifica la línea por su clave (`id`) cuando existe; el índice (`line`)
+    // puede quedar desfasado si el carrito cambia en otra pestaña o petición.
     const body = JSON.stringify({
-      line,
+      ...(lineKey ? { id: lineKey } : { line }),
       quantity,
       sections: sectionsToRender.map((section) => section.section),
       sections_url: window.location.pathname,
@@ -276,6 +288,8 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
         }
 
         CartPerformance.measure(`${eventTarget}:paint-updated-sections`, () => {
+          // GADAZOR: respuesta obsoleta → no se pinta; la petición más reciente pintará el estado del servidor
+          if (gzRequest !== CartItems.gzLatestRequest) return;
           const quantityElement =
             document.getElementById(`Quantity-${line}`) || document.getElementById(`Drawer-quantity-${line}`);
           const items = document.querySelectorAll('.cart-item');
@@ -342,7 +356,15 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
         CartItems.pendingQuantitySaves.delete(save);
         // Only the store's answer decides the save. An error in the theme code around it does not.
         if (!saved) CartItems.failedQuantitySaves++;
-        this.disableLoading(line);
+        // GADAZOR: la lista se desbloquea cuando no queda ninguna petición en vuelo
+        CartItems.gzInFlight = Math.max(0, CartItems.gzInFlight - 1);
+        if (CartItems.gzInFlight === 0) {
+          this.disableLoading(line);
+          if (CartItems.gzOverlap) {
+            CartItems.gzOverlap = false;
+            this.gzResyncFromServer();
+          }
+        }
         CartPerformance.measureFromMarker(`${eventTarget}:user-action`, cartPerformanceUpdateMarker);
       })
       .catch((e) => {
@@ -403,6 +425,31 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
 
   getSectionInnerHTML(html, selector) {
     return new DOMParser().parseFromString(html, 'text/html').querySelector(selector).innerHTML;
+  }
+
+  // GADAZOR: vuelve a pintar las secciones del carrito con el estado actual del servidor
+  // (Section Rendering API), con el mismo mecanismo que usa updateQuantity.
+  gzResyncFromServer() {
+    const sections = this.getSectionsToRender();
+    const ids = sections.map((section) => section.section).join(',');
+    return Promise.all([
+      fetch(`${routes.cart_url}?sections=${ids}`).then((response) => response.json()),
+      fetch(`${routes.cart_url}.js`).then((response) => response.json()),
+    ])
+      .then(([rendered, cart]) => {
+        sections.forEach((section) => {
+          const host = document.getElementById(section.id);
+          if (!host || !rendered[section.section]) return;
+          const target = host.querySelector(section.selector) || host;
+          target.innerHTML = this.getSectionInnerHTML(rendered[section.section], section.selector);
+        });
+        const isEmpty = cart.item_count === 0;
+        document.querySelector('cart-drawer')?.classList.toggle('is-empty', isEmpty);
+        document.getElementById('main-cart-footer')?.classList.toggle('is-empty', isEmpty);
+        document.querySelector('cart-items')?.classList.toggle('is-empty', isEmpty);
+        publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: cart });
+      })
+      .catch((e) => console.error(e));
   }
 
   enableLoading(line) {
