@@ -1,6 +1,6 @@
 # GADAZOR — Arquitectura del proyecto
 
-> Última actualización: fase 02 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
+> Última actualización: fase 03 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
 
 ## 1. Resumen
 
@@ -31,7 +31,9 @@ gadazor-kit/                      ← raíz del proyecto (repo Git)
 ├── tools/preview/                SOLO desarrollo (no se sube a Shopify)
 │   ├── render.mjs                renderiza el tema real con LiquidJS + objetos Shopify simulados
 │   ├── check.mjs                 Playwright + axe-core: 5 anchos, foco, táctil, reduced motion
-│   └── test-snippets.mjs         pruebas de casos límite de snippets gadazor-*
+│   ├── test-snippets.mjs         pruebas de casos límite de snippets gadazor-*
+│   ├── serve.mjs                 servidor estático local
+│   └── check-nav.mjs             39 pruebas de header, menú móvil, búsqueda y footer
 ├── reports/
 │   ├── theme-check-baseline.txt  salida legible del baseline (Dawn 16.2.0)
 │   ├── theme-check-baseline.json salida JSON del baseline (rutas relativas)
@@ -41,7 +43,8 @@ gadazor-kit/                      ← raíz del proyecto (repo Git)
 │   ├── BUILD_STATUS.md           estado por fase, comandos y resultados
 │   ├── LAUNCH_BLOCKERS.md        bloqueos para publicar
 │   ├── CONTENT_REQUIREMENTS.md   contenido y datos que debe aportar el comerciante
-│   └── DESIGN_SYSTEM.md          tokens, componentes y reglas (fase 02)
+│   ├── DESIGN_SYSTEM.md          tokens, componentes y reglas (fase 02)
+│   └── ADMIN_SETUP.md            configuración en el Admin: menús, políticas, anuncio (fase 03)
 └── theme/                        tema Shopify (404 archivos, 5,4 MB)
     ├── assets/      191  CSS (65), JS (36), SVG/iconos — Dawn
     ├── config/        2  settings_schema.json (theme_info = GADAZOR), settings_data.json (preset "Dawn")
@@ -66,8 +69,8 @@ Regla general: **extender Dawn, no reescribirlo**. Las piezas nuevas llevan pref
 | Etiquetas, mensajes, estados vacíos (✅) | `snippets/gadazor-tag`, `gadazor-message`, `gadazor-empty-state`; cards y precios reutilizan `card-product`, `card-collection`, `price` de Dawn | 02 |
 | Wordmark provisional (✅) | `snippets/gadazor-wordmark.liquid`, renderizado por `header.liquid` y `main-password-header.liquid` solo si `settings.logo` está vacío | 02 |
 | Guía de estilos QA (✅) | `sections/gadazor-style-guide.liquid` + `templates/page.gadazor-guia-estilos.json` (solo `page`, asignar a página oculta) | 02 |
-| Header, menú móvil, búsqueda, carrito | `sections/header.liquid` + `snippets/header-drawer.liquid`, `header-search.liquid`, `cart-icon-bubble` (Dawn), ajustes por schema; grupo `sections/header-group.json` | 03 |
-| Footer | `sections/footer.liquid` + `footer-group.json`; menús desde Admin (`linklists`) | 03 |
+| Header, menú móvil, búsqueda, carrito (✅) | Dawn (`header.liquid`, `header-drawer`, `header-search`, `cart-icon-bubble`) configurado en `header-group.json` + estilos en `gadazor.css` §10; aviso de error en `predictive-search.js` | 03 |
+| Footer (✅) | `footer.liquid` (columnas vacías ocultas, suscripción con consentimiento y requisito de aviso de privacidad) + `footer-group.json`; menús desde Admin (`docs/ADMIN_SETUP.md`) | 03 |
 | Homepage | `templates/index.json` + secciones nuevas `sections/gadazor-*.liquid` (hero, categorías, beneficios) junto a secciones Dawn | 04 |
 | Colección / búsqueda | `templates/collection.json`, `search.json`; `main-collection-product-grid`, `facets` (Dawn) | 05 |
 | Producto | `templates/product.json`, `sections/main-product.liquid` con bloques; datos extra por **metafields** | 06 |

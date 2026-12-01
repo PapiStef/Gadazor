@@ -921,6 +921,15 @@
         }
       },
       "settings": {
+        "gz_newsletter_require_privacy": {
+          "label": "Mostrar la suscripción solo si existe aviso de privacidad",
+          "info": "Recomendado: la suscripción recoge datos personales (LFPDPPP)."
+        },
+        "gz_newsletter_consent": {
+          "label": "Texto de consentimiento",
+          "info": "Se muestra bajo el campo de correo. Si existe aviso de privacidad, se añade un enlace automáticamente.",
+          "default": "Al suscribirte aceptas recibir correos con novedades de la tienda. Puedes darte de baja en cualquier momento desde el enlace incluido en cada correo."
+        },
         "newsletter_enable": {
           "label": "Suscriptor de correo electrónico"
         },

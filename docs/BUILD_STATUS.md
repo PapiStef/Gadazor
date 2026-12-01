@@ -4,8 +4,8 @@
 |---|---|---|
 | 01 — Inicialización y arquitectura | ✅ Completada (local, sin conexión a Shopify) | 2026-12-01 |
 | 02 — Sistema visual y componentes | ✅ Completada (local; preview real pendiente) | 2026-12-01 |
-| 03 — Navegación, header y footer | ⏸ Pendiente de autorización del usuario | — |
-| 04 — Homepage | Pendiente | — |
+| 03 — Navegación, header y footer | ✅ Completada en local (preview real: ver «Conexión Shopify») | 2026-12-01 |
+| 04 — Homepage | ⏸ Pendiente de autorización del usuario | — |
 | 05 — Catálogo | Pendiente | — |
 | 06 — Producto | Pendiente | — |
 | 07 — Carrito | Pendiente | — |
@@ -140,3 +140,49 @@
 
 ### Siguiente fase
 **03 — Navegación, encabezado y pie de página** (`prompts/03-navegacion.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Fase 03 — Navegación, encabezado y pie de página
+
+### Lo que Dawn ya resolvía (verificado, no reescrito)
+Menú móvil con trampa de foco, Escape, `aria-expanded`, bloqueo de scroll y retorno del foco (`MenuDrawer` en `global.js`). Desplegables con teclado (`header-menu`). Búsqueda predictiva nativa con formulario de respaldo a `routes.search_url`. Contador real del carrito (`cart.item_count`). Iconos de pago desde `shop.enabled_payment_types`. Políticas desde `shop.policies`. Redes sociales solo si tienen URL.
+
+### Archivos
+| Ruta | Cambio |
+|---|---|
+| `theme/sections/header-group.json` | Header en Carbon (también desplegables y menú móvil), menú `main-menu`, fijo «al subir», padding 12 px, sin línea separadora. Barra de anuncios **desactivada**, con texto neutro en español |
+| `theme/sections/footer-group.json` | Footer en Grafito; columnas «Explora» (`main-menu`) y «Ayuda» (`footer`); titular «Novedades GADAZOR»; consentimiento; requisito de aviso de privacidad |
+| `theme/sections/footer.liquid` | (1) Oculta las columnas de menú vacías (aviso en el editor). (2) Suscripción solo si existe aviso de privacidad (ajuste `gz_newsletter_require_privacy`, activado por defecto; aviso en el editor). (3) Texto de consentimiento editable (`gz_newsletter_consent`) + enlace automático al aviso de privacidad. (4) `aria-describedby` del correo apunta al consentimiento |
+| `theme/assets/predictive-search.js` | Si falla la petición de sugerencias, muestra un aviso honesto y lo anuncia en la región viva, en lugar de cerrar en silencio. El error se registra con `console.error` en vez de relanzarse |
+| `theme/snippets/header-search.liquid`, `theme/sections/main-search.liquid` | Atributo `data-error-text` traducido |
+| `theme/assets/gadazor.css` §10–11 | Menú condensado en mayúsculas, subrayado activo Volt solo sobre esquemas oscuros, iconos de 44 px, menú móvil con tipografía de marca, aviso de búsqueda, footer con enlaces de 44 px y estilos del consentimiento |
+| `theme/locales/*` | `gadazor.search.*`, `gadazor.footer.*` y `sections.footer.settings.gz_*` (es y en) |
+| `scripts/gadazor_locales.py` | Admite claves anidadas en bloques existentes de Dawn |
+| `tools/preview/render.mjs`, `serve.mjs`, `check-nav.mjs` | Simulador más fiel (ver abajo) y 39 pruebas de navegación |
+| `docs/ADMIN_SETUP.md` | Configuración de menús, políticas, anuncio, header y footer en el Admin |
+
+### Fallos del simulador detectados y corregidos
+Hacían que algunas pruebas de la fase 02 fueran menos fieles. Ninguno afectaba al tema, pero los registro con honestidad:
+1. `section` no pasaba implícitamente a los snippets. Por eso el menú de escritorio no aparecía en las capturas de la fase 02.
+2. `{% javascript %}` se descartaba: el JS de las secciones (p. ej. el header fijo) no se ejecutaba.
+3. `cart == empty` no se emulaba: en las capturas de la fase 02 salía un contador «0» que en Shopify no aparece.
+4. `{% form %}` no emitía `id`/`class`.
+
+Tras corregirlos se repitieron todas las pruebas de la fase 02: siguen en verde.
+
+### Comandos y resultados reales
+| Prueba | Resultado |
+|---|---|
+| `npm run theme:compare` | 0 errores, 9 advertencias heredadas: **SIN REGRESIONES** |
+| `npm run preview:nav` (escenarios A: carrito vacío y sin aviso de privacidad; B: 3 artículos, aviso de privacidad y menú «Ayuda» vacío) | **39/39**. Entre ellas: header Carbon de 72 px que se oculta al bajar y reaparece al subir; 5 enlaces ≥ 44 px; «Tienda» abre con Intro y cierra con Escape devolviendo el foco; menú móvil con aria-expanded, scroll bloqueado y foco atrapado (0 salidas en 25 Tab); Escape cierra y devuelve el foco; búsqueda enviada a `/search`, foco en el campo, aviso ante fallo de sugerencias anunciado en la región viva; contador «3» Volt/carbón con texto para lectores; suscripción oculta sin aviso de privacidad y visible con él; columna vacía oculta; sin iconos de pago ni redes inventadas; axe sin violaciones en 4 estados (escritorio A y B; móvil con menú abierto y cerrado) |
+| `npm run preview:check` | 5 anchos sin scroll horizontal, axe 0 violaciones, foco 80/80 visible |
+| `npm run test:snippets` | 12/12 |
+
+### Limitaciones
+- Los menús de las pruebas son **simulados**. Los reales se configuran en el Admin (`docs/ADMIN_SETUP.md`).
+- La búsqueda predictiva **con resultados** solo se puede probar en Shopify (el endpoint `/search/suggest` no existe en local). Se probó el caso de error.
+- La página de resultados de búsqueda (`main-search`) se trabajará en la fase 05.
+
+### Siguiente fase
+**04 — Homepage** (`prompts/04-homepage.md`). No se inicia hasta que el usuario lo indique.

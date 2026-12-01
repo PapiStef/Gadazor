@@ -1076,6 +1076,15 @@
         }
       },
       "settings": {
+        "gz_newsletter_require_privacy": {
+          "label": "Show signup only when a privacy policy exists",
+          "info": "Recommended: the signup collects personal data."
+        },
+        "gz_newsletter_consent": {
+          "label": "Consent text",
+          "info": "Shown below the email field. A privacy policy link is added automatically when one exists.",
+          "default": "By subscribing you agree to receive emails with store news. You can unsubscribe at any time using the link in every email."
+        },
         "newsletter_enable": {
           "label": "Email signup"
         },

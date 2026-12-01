@@ -1,7 +1,7 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 02 (2026-12-01).
+> Última actualización: fase 03 (2026-12-01).
 
 ## Críticos
 
@@ -10,7 +10,7 @@
 | B-01 | Sin autenticación de Shopify CLI ni tema de desarrollo no publicado: no hay preview real ni pruebas en tienda | Comerciante (autorizar) | Abierto |
 | B-02 | Tema GADAZOR incompleto: sistema visual listo (fase 02); faltan navegación, homepage, catálogo, producto, carrito y confianza | Desarrollo (fases 03–08) | Abierto (parcial) |
 | B-03 | Proveedor y condiciones de dropshipping sin confirmar por escrito (tiempos, devoluciones, defectos) | Comerciante | Abierto |
-| B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones | Comerciante | Abierto |
+| B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones. Sin aviso de privacidad, la suscripción del footer permanece oculta | Comerciante | Abierto |
 | B-05 | Datos de contacto y del responsable comercial sin definir | Comerciante | Abierto |
 | B-06 | Precios, inventario y variantes no validados por el comerciante (solo precios sugeridos de la plataforma) | Comerciante | Abierto |
 | B-07 | Fotografías de producto y marca sin licencia/autorización confirmada | Comerciante | Abierto |
@@ -26,10 +26,10 @@
 | I-01 | Logotipo definitivo y favicon | Abierto |
 | I-02 | Colecciones creadas en Admin con handles confirmados | Abierto |
 | I-03 | Materiales (látex), precauciones y guías de tallas por producto | Abierto |
-| I-04 | Menús principal y de footer configurados en Admin | Abierto |
+| I-04 | Menús principal y de footer configurados en Admin (pasos en `docs/ADMIN_SETUP.md` §1) | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
 | I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09). Fase 02: verificado en renderizado local, pendiente en preview real |
-| I-07 | Textos por defecto de Dawn en inglés en header/footer («Welcome to our store», «Subscribe to our emails») | Abierto (fase 03) |
+
 | I-08 | Plantilla `page.gadazor-guia-estilos`: asignarla solo a una página oculta, sin enlazar, o eliminarla antes de lanzar | Abierto |
 | I-09 | Wordmark provisional activo mientras no se suba un logo definitivo (ver I-01) | Abierto |
 
@@ -42,4 +42,6 @@
 
 ## Cerrados
 
-_(ninguno todavía)_
+| # | Pendiente | Cierre |
+|---|---|---|
+| I-07 | Textos por defecto de Dawn en inglés en header/footer | Fase 03: anuncio desactivado con texto en español; titular de suscripción en español |

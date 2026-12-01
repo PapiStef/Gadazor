@@ -4,12 +4,30 @@
   "sections": {
     "footer": {
       "type": "footer",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "gz_menu_explora": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Explora",
+            "menu": "main-menu"
+          }
+        },
+        "gz_menu_ayuda": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Ayuda",
+            "menu": "footer"
+          }
+        }
+      },
+      "block_order": [
+        "gz_menu_explora",
+        "gz_menu_ayuda"
+      ],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-4",
         "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
+        "newsletter_heading": "Novedades GADAZOR",
         "enable_follow_on_shop": true,
         "show_social": true,
         "enable_country_selector": true,
@@ -17,8 +35,10 @@
         "payment_enable": true,
         "show_policy": true,
         "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 48,
+        "padding_bottom": 32,
+        "gz_newsletter_consent": "Al suscribirte aceptas recibir correos con novedades de la tienda. Puedes darte de baja en cualquier momento desde el enlace incluido en cada correo.",
+        "gz_newsletter_require_privacy": true
       }
     }
   },

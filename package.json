@@ -10,7 +10,8 @@
     "theme:compare": "shopify theme check --path theme --output json > reports/theme-check-actual.json; python3 -I scripts/theme_check_compare.py reports/theme-check-baseline.json reports/theme-check-actual.json",
     "preview:check": "node tools/preview/check.mjs",
     "test:snippets": "node tools/preview/test-snippets.mjs",
-    "locales:sync": "python3 -I scripts/gadazor_locales.py theme"
+    "locales:sync": "python3 -I scripts/gadazor_locales.py theme",
+    "preview:nav": "node tools/preview/check-nav.mjs"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

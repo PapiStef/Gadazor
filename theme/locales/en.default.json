@@ -44,6 +44,14 @@
       "empty_secondary": "Search",
       "cards": "Collection and product cards",
       "cards_placeholder_note": "Dawn placeholders: pick a collection in the editor to see real products"
+    },
+    "search": {
+      "predictive_error": "We couldn't load suggestions. Press Enter or the search button to see all results."
+    },
+    "footer": {
+      "privacy_link": "Privacy policy",
+      "empty_menu_editor": "Menu without links: assign or complete a menu in Online Store › Navigation. This column is hidden on the storefront.",
+      "newsletter_hidden_editor": "Newsletter hidden: the privacy policy is missing (Settings › Policies). You can turn off this requirement in the footer settings."
     }
   },
   "general": {

@@ -1,0 +1,41 @@
+✓ A: sin traducciones faltantes
+✓ A: barra de anuncios desactivada por defecto
+✓ A: header en Carbon (#101214) — rgb(16, 18, 20)
+✓ A: menú de escritorio con 5 elementos del menú asignado — INICIO | TIENDA | FITNESS | TECNOLOGÍA | OUTDOOR
+✓ A: enlaces de menú en Barlow Condensed, mayúsculas y ≥ 44 px de alto — "Barlow Condensed" uppercase 45px
+✓ A: wordmark visible al no haber logo
+✓ A: sin contador de carrito con 0 artículos
+✓ A: «Tienda» se abre con Intro (aria-expanded=true, 6 subenlaces) — {"open":true,"expanded":"true","sub":6}
+✓ A: Escape cierra el desplegable y devuelve el foco — {"open":false,"expanded":"false"} foco=summary#HeaderMenu-tienda.header__menu-item.list-menu__item.link.focus-inset
+✓ A: header se oculta al bajar y reaparece al subir — oculto=true visible=true
+✓ A: altura del header ≤ 10 % del viewport — 72px de 900px
+✓ A: footer en Grafito (#30343A) — rgb(48, 52, 58)
+✓ A: columnas del footer con menús asignados — EXPLORA (5) | AYUDA (1)
+✓ A: suscripción oculta sin aviso de privacidad
+✓ A: sin iconos de pago (ninguna pasarela habilitada en la simulación)
+✓ A: sin redes sociales inventadas
+✓ A: enlaces del footer con área táctil ≥ 44 px
+✓ A 1440: axe sin violaciones
+✓ A 390: botón de menú con aria-expanded=false
+✓ A 390: botón de menú ≥ 44×44 — 44×44
+✓ A 390: menú abierto: aria-expanded=true, scroll bloqueado, foco dentro — {"expanded":"true","bodyLocked":true,"focusInDrawer":true,"drawerBg":"rgb(16, 18, 20)"}
+✓ A 390: menú móvil en Carbon — rgb(16, 18, 20)
+✓ A 390: el foco queda atrapado en el menú (25 tabulaciones) — salidas=0
+✓ A 390: axe sin violaciones con el menú abierto
+✓ A 390: Escape cierra, desbloquea el scroll y devuelve el foco al botón — {"expanded":"false","bodyLocked":false,"focus":true}
+✓ A 390: el formulario de búsqueda envía a routes.search_url
+✓ A 390: al abrir la búsqueda el foco va al campo
+✓ A 390: si fallan las sugerencias se muestra un aviso (no cierre silencioso) — No pudimos cargar las sugerencias. Pulsa Intro o el botón de búsqueda para ver todos los resultados.
+✓ A 390: el aviso se anuncia en la región viva — No pudimos cargar las sugerencias. Pulsa Intro o el botón de búsqueda para ver todos los resultados.
+✓ A 390: Escape cierra la búsqueda
+✓ A 390: axe sin violaciones (menú cerrado)
+✓ B: contador del carrito con el número real (3) y texto para lectores — {"visible":"3","sr":"3 artículos"}
+✓ B: contador Volt con texto carbón — rgb(200, 250, 50) / rgb(16, 18, 20)
+✓ B: suscripción visible cuando existe aviso de privacidad
+✓ B: texto de consentimiento con enlace al aviso de privacidad — {"text":"Al suscribirte aceptas recibir correos con novedades de la tienda. Puedes darte de baja en cualquier momento desde el enlace incluido en cada correo. Aviso de privacidad","href":"/policies/privacy-policy"}
+✓ B: el campo de correo referencia el consentimiento (aria-describedby) — ContactFooter-consent
+✓ B: la columna con menú vacío («Ayuda») no se muestra — EXPLORA
+✓ B 1440: axe sin violaciones
+✓ Sin errores de JavaScript en ninguna página
+
+39/39 comprobaciones superadas

@@ -9,7 +9,7 @@ Errores JS de página: 0
 [390px] scroll horizontal: no ✓ (scrollWidth 390)
    fuentes: Barlow ✓ Inter ✓ · h1 52px uppercase · cuerpo 16px
    áreas táctiles < 44px: 0/27
-   axe: 0 violaciones, 30 reglas superadas
+   axe: 0 violaciones, 28 reglas superadas
 
 [768px] scroll horizontal: no ✓ (scrollWidth 768)
    fuentes: Barlow ✓ Inter ✓ · h1 67.6px uppercase · cuerpo 16px
@@ -22,8 +22,8 @@ Errores JS de página: 0
 [1440px] scroll horizontal: no ✓ (scrollWidth 1440)
    fuentes: Barlow ✓ Inter ✓ · h1 67.6px uppercase · cuerpo 16px
    áreas táctiles < 44px: 0/27
-   axe: 0 violaciones, 30 reglas superadas
+   axe: 0 violaciones, 28 reglas superadas
 
-Foco (GADAZOR): color-scheme-1: 24/24 visibles, contraste mín. 18.77 · color-scheme-2: 23/23 visibles, contraste mín. 15.83 · color-scheme-3: 20/20 visibles, contraste mín. 18.77 · color-scheme-4: 20/20 visibles, contraste mín. 12.52 · color-scheme-5: 20/20 visibles, contraste mín. 15.35
-Foco (control Dawn): color-scheme-1: 24/24 visibles, contraste mín. 18.77 · color-scheme-2: 23/23 visibles, contraste mín. 15.83 · color-scheme-3: 15/20 visibles, contraste mín. 1 · color-scheme-4: 15/20 visibles, contraste mín. 1.5 · color-scheme-5: 20/20 visibles, contraste mín. 15.35
+Foco (GADAZOR): color-scheme-1: 16/16 visibles, contraste mín. 18.77 · color-scheme-2: 16/16 visibles, contraste mín. 15.83 · color-scheme-3: 16/16 visibles, contraste mín. 18.77 · color-scheme-4: 16/16 visibles, contraste mín. 12.52 · color-scheme-5: 16/16 visibles, contraste mín. 15.35
+Foco (control Dawn): color-scheme-1: 16/16 visibles, contraste mín. 18.77 · color-scheme-2: 16/16 visibles, contraste mín. 15.83 · color-scheme-3: 12/16 visibles, contraste mín. 1 · color-scheme-4: 12/16 visibles, contraste mín. 1.5 · color-scheme-5: 16/16 visibles, contraste mín. 15.35
 Reduced motion: botón 0s, 0s, 0s, imagen card 0s

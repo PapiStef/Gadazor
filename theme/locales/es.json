@@ -44,6 +44,14 @@
       "empty_secondary": "Buscar",
       "cards": "Cards de colección y producto",
       "cards_placeholder_note": "Placeholders de Dawn: elige una colección en el editor para ver productos reales"
+    },
+    "search": {
+      "predictive_error": "No pudimos cargar las sugerencias. Pulsa Intro o el botón de búsqueda para ver todos los resultados."
+    },
+    "footer": {
+      "privacy_link": "Aviso de privacidad",
+      "empty_menu_editor": "Menú sin enlaces: asigna o completa un menú en Tienda online › Navegación. Esta columna no se muestra en la tienda.",
+      "newsletter_hidden_editor": "Suscripción oculta: falta el aviso de privacidad (Configuración › Políticas). Puedes desactivar este requisito en los ajustes del footer."
     }
   },
   "general": {

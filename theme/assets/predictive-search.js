@@ -185,9 +185,8 @@ class PredictiveSearch extends SearchForm {
     })
       .then((response) => {
         if (!response.ok) {
-          var error = new Error(response.status);
-          this.close();
-          throw error;
+          // GADAZOR: el error se gestiona en el catch (aviso visible en lugar de cierre silencioso)
+          throw new Error(response.status);
         }
 
         return response.text();
@@ -211,9 +210,30 @@ class PredictiveSearch extends SearchForm {
           return;
         }
         searchDeferred?.reject(error);
-        this.close();
-        throw error;
+        // GADAZOR: informar del fallo en lugar de cerrar en silencio
+        this.renderError();
+        console.error(error);
       });
+  }
+
+  // GADAZOR: muestra un aviso honesto cuando las sugerencias no cargan.
+  // El formulario sigue funcionando: al enviarlo va a routes.search_url.
+  renderError() {
+    const message = this.getAttribute('data-error-text');
+    if (!message) {
+      this.close();
+      return;
+    }
+    const container = document.createElement('div');
+    container.className = 'predictive-search__error';
+    const text = document.createElement('p');
+    text.textContent = message;
+    container.appendChild(text);
+    this.predictiveSearchResults.replaceChildren(container);
+    this.removeAttribute('loading');
+    this.setAttribute('results', true);
+    this.setLiveRegionText(message);
+    this.open();
   }
 
   getTotalResultCount() {

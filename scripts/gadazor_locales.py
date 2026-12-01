@@ -56,6 +56,14 @@ STOREFRONT = {
             "cards": "Cards de colección y producto",
             "cards_placeholder_note": "Placeholders de Dawn: elige una colección en el editor para ver productos reales",
         },
+        "search": {
+            "predictive_error": "No pudimos cargar las sugerencias. Pulsa Intro o el botón de búsqueda para ver todos los resultados.",
+        },
+        "footer": {
+            "privacy_link": "Aviso de privacidad",
+            "empty_menu_editor": "Menú sin enlaces: asigna o completa un menú en Tienda online › Navegación. Esta columna no se muestra en la tienda.",
+            "newsletter_hidden_editor": "Suscripción oculta: falta el aviso de privacidad (Configuración › Políticas). Puedes desactivar este requisito en los ajustes del footer.",
+        },
     },
     "en": {
         "brand": {
@@ -102,6 +110,14 @@ STOREFRONT = {
             "empty_secondary": "Search",
             "cards": "Collection and product cards",
             "cards_placeholder_note": "Dawn placeholders: pick a collection in the editor to see real products",
+        },
+        "search": {
+            "predictive_error": "We couldn't load suggestions. Press Enter or the search button to see all results.",
+        },
+        "footer": {
+            "privacy_link": "Privacy policy",
+            "empty_menu_editor": "Menu without links: assign or complete a menu in Online Store › Navigation. This column is hidden on the storefront.",
+            "newsletter_hidden_editor": "Newsletter hidden: the privacy policy is missing (Settings › Policies). You can turn off this requirement in the footer settings.",
         },
     },
 }
@@ -179,6 +195,32 @@ SCHEMA_SECTIONS = {
 }
 
 
+FOOTER_SETTINGS = {
+    "es": {
+        "gz_newsletter_consent": {
+            "label": "Texto de consentimiento",
+            "info": "Se muestra bajo el campo de correo. Si existe aviso de privacidad, se añade un enlace automáticamente.",
+            "default": "Al suscribirte aceptas recibir correos con novedades de la tienda. Puedes darte de baja en cualquier momento desde el enlace incluido en cada correo.",
+        },
+        "gz_newsletter_require_privacy": {
+            "label": "Mostrar la suscripción solo si existe aviso de privacidad",
+            "info": "Recomendado: la suscripción recoge datos personales (LFPDPPP).",
+        },
+    },
+    "en": {
+        "gz_newsletter_consent": {
+            "label": "Consent text",
+            "info": "Shown below the email field. A privacy policy link is added automatically when one exists.",
+            "default": "By subscribing you agree to receive emails with store news. You can unsubscribe at any time using the link in every email.",
+        },
+        "gz_newsletter_require_privacy": {
+            "label": "Show signup only when a privacy policy exists",
+            "info": "Recommended: the signup collects personal data.",
+        },
+    },
+}
+
+
 def block(key, value, indent):
     """Devuelve '"key": {...}' con la sangría pedida."""
     body = json.dumps(value, indent=2, ensure_ascii=False)
@@ -221,6 +263,14 @@ def main(theme):
             ],
         ),
     ]
+    # Claves anidadas en bloques existentes de Dawn: sections.footer.settings
+    footer_pattern = r'\n  "sections": \{[\s\S]*?\n    "footer": \{[\s\S]*?\n      "settings": \{'
+    for lang, fname in (("es", "es.schema.json"), ("en", "en.default.schema.json")):
+        for target in targets:
+            if target[0].endswith("/" + fname):
+                for key, value in FOOTER_SETTINGS[lang].items():
+                    target[1].append((footer_pattern, key, value, 8))
+
     for path, ops in targets:
         raw = open(path, encoding="utf-8").read()
         for pattern, key, value, indent in ops:

@@ -67,6 +67,19 @@
             {% endif %}
           >
             {%- for block in section.blocks -%}
+              {%- liquid
+                # GADAZOR: no mostrar columnas de menú vacías (sin menú asignado o sin enlaces).
+                # En el editor de temas se muestran con un aviso para poder configurarlas.
+                assign gz_empty_menu = false
+                if block.type == 'link_list'
+                  if block.settings.menu == blank or block.settings.menu.links.size == 0
+                    assign gz_empty_menu = true
+                  endif
+                endif
+                if gz_empty_menu and request.design_mode == false
+                  continue
+                endif
+              -%}
               <div
                 class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
@@ -87,6 +100,9 @@
                       {{ block.settings.subtext }}
                     </div>
                   {%- when 'link_list' -%}
+                    {%- if gz_empty_menu -%}
+                      <p class="gz-placeholder-note">{{ 'gadazor.footer.empty_menu_editor' | t }}</p>
+                    {%- endif -%}
                     {%- if block.settings.menu != blank -%}
                       <ul class="footer-block__details-content list-unstyled">
                         {%- for link in block.settings.menu.links -%}
@@ -165,7 +181,22 @@
             data-cascade
           {% endif %}
         >
-          {%- if section.settings.newsletter_enable -%}
+          {%- liquid
+            # GADAZOR: la suscripción recoge datos personales; por defecto solo se muestra
+            # si existe aviso de privacidad (Configuración › Políticas).
+            assign gz_privacy_ok = true
+            if section.settings.gz_newsletter_require_privacy and shop.privacy_policy == blank
+              assign gz_privacy_ok = false
+            endif
+            assign gz_show_newsletter = false
+            if section.settings.newsletter_enable and gz_privacy_ok
+              assign gz_show_newsletter = true
+            endif
+          -%}
+          {%- if section.settings.newsletter_enable and gz_privacy_ok == false and request.design_mode -%}
+            <p class="gz-placeholder-note">{{ 'gadazor.footer.newsletter_hidden_editor' | t }}</p>
+          {%- endif -%}
+          {%- if gz_show_newsletter -%}
             <div class="footer-block__newsletter">
               {%- if section.settings.newsletter_heading != blank -%}
                 <h2 class="footer-block__heading inline-richtext">{{ section.settings.newsletter_heading }}</h2>
@@ -187,9 +218,11 @@
                       {% if form.errors %}
                         autofocus
                         aria-invalid="true"
-                        aria-describedby="ContactFooter-error"
+                        aria-describedby="ContactFooter-error ContactFooter-consent"
                       {% elsif form.posted_successfully? %}
                         aria-describedby="ContactFooter-success"
+                      {% else %}
+                        aria-describedby="ContactFooter-consent"
                       {% endif %}
                       placeholder="{{ 'newsletter.label' | t }}"
                       required
@@ -232,6 +265,12 @@
                     {{- 'newsletter.success' | t }}
                   </h3>
                 {%- endif -%}
+                <p class="gz-newsletter-consent" id="ContactFooter-consent">
+                  {{- section.settings.gz_newsletter_consent -}}
+                  {%- if shop.privacy_policy != blank %}
+                    <a href="{{ shop.privacy_policy.url }}">{{ 'gadazor.footer.privacy_link' | t }}</a>
+                  {%- endif -%}
+                </p>
               {%- endform -%}
             </div>
           {%- endif -%}
@@ -446,6 +485,20 @@
       "id": "newsletter_heading",
       "default": "t:sections.footer.settings.newsletter_heading.default",
       "label": "t:sections.footer.settings.newsletter_heading.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "gz_newsletter_consent",
+      "default": "t:sections.footer.settings.gz_newsletter_consent.default",
+      "label": "t:sections.footer.settings.gz_newsletter_consent.label",
+      "info": "t:sections.footer.settings.gz_newsletter_consent.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "gz_newsletter_require_privacy",
+      "default": true,
+      "label": "t:sections.footer.settings.gz_newsletter_require_privacy.label",
+      "info": "t:sections.footer.settings.gz_newsletter_require_privacy.info"
     },
     {
       "type": "header",

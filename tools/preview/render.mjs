@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Liquid } from 'liquidjs';
+import { Liquid, Drop } from 'liquidjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(here, '../..');
@@ -75,16 +75,44 @@ function buildSettings() {
   return s;
 }
 
+// En Shopify, `cart == empty` es verdadero cuando no hay artículos.
+class CartDrop extends Drop {
+  constructor(data) {
+    super();
+    Object.assign(this, data);
+  }
+  valueOf() {
+    return this.item_count > 0 ? { item_count: this.item_count } : {};
+  }
+}
+const makeCart = (count = 0) =>
+  new CartDrop({ item_count: count, items: [], total_price: 0, original_total_price: 0, items_subtotal_price: 0, cart_level_discount_applications: [], note: '' });
+
 const mockLink = (title, url = '#', links = []) => ({ title, url, links, active: false, current: false, child_active: false, child_current: false, levels: links.length ? 1 : 0, handle: title.toLowerCase(), type: 'http_link' });
-const LINKLISTS = {
+const BASE_LINKLISTS = {
   'main-menu': {
     handle: 'main-menu',
     title: '[DATOS DE PRUEBA] Menú principal',
     levels: 0,
-    links: ['Inicio', 'Tienda', 'Fitness', 'Tecnología', 'Outdoor'].map((t) => mockLink(t)),
+    links: [
+      mockLink('Inicio', '/'),
+      mockLink('Tienda', '/collections/all', [
+        'Entrenamiento y fitness',
+        'Soporte y confort',
+        'Tecnología deportiva',
+        'Hidratación',
+        'Ciclismo y outdoor',
+        'Deportes y recreación',
+      ].map((t) => mockLink(t))),
+      mockLink('Fitness'),
+      mockLink('Tecnología'),
+      mockLink('Outdoor'),
+    ],
   },
   footer: { handle: 'footer', title: 'Footer', levels: 0, links: [mockLink('Buscar', '/search')] },
 };
+
+let LINKLISTS = BASE_LINKLISTS;
 
 function globals(settings, extra = {}) {
   return {
@@ -98,6 +126,7 @@ function globals(settings, extra = {}) {
       locale: 'es',
       currency: 'MXN',
       brand: {},
+      ...(extra.shop || {}),
     },
     routes: {
       root_url: '/',
@@ -114,7 +143,7 @@ function globals(settings, extra = {}) {
     },
     request: { locale: { iso_code: 'es', primary: true }, design_mode: false, visual_preview_mode: false, page_type: 'page', path: '/pages/guia', host: 'localhost' },
     localization: { available_countries: [], available_languages: [], country: { iso_code: 'MX' }, language: { iso_code: 'es' } },
-    cart: { item_count: 0, items: [], total_price: 0, original_total_price: 0, items_subtotal_price: 0, cart_level_discount_applications: [], note: '', empty: true },
+    cart: makeCart(extra.cartCount || 0),
     linklists: LINKLISTS,
     page_title: 'Sistema de diseño',
     page_description: '',
@@ -124,7 +153,7 @@ function globals(settings, extra = {}) {
       '<script>window.Shopify={designMode:false,routes:{root:"/"},locale:"es",currency:{active:"MXN",rate:"1.0"},country:"MX"};</script>',
     powered_by_link: '',
     current_page: 1,
-    ...extra,
+    ...(extra.globals || {}),
   };
 }
 
@@ -244,7 +273,18 @@ export function createEngine() {
     render: () => '',
   });
   engine.registerTag('schema', silentBlock('schema'));
-  engine.registerTag('javascript', silentBlock('javascript'));
+  // Shopify sirve el contenido de {% javascript %} empaquetado con la sección; aquí, en línea
+  engine.registerTag('javascript', {
+    parse(token, remain) {
+      this.raw = '';
+      let t;
+      while ((t = remain.shift())) {
+        if (t.name === 'endjavascript') return;
+        this.raw += t.getText();
+      }
+    },
+    render() { return `<script data-javascript-tag>${this.raw}</script>`; },
+  });
   engine.registerTag('doc', silentBlock('doc'));
   engine.registerTag('stylesheet', {
     parse(token, remain) {
@@ -275,7 +315,16 @@ export function createEngine() {
     },
   });
   engine.registerTag('style', wrapBlock('style', '<style data-shopify>', '</style>'));
-  engine.registerTag('form', wrapBlock('form', (args) => `<form method="post" data-form-args="${String(args).replace(/"/g, '&quot;')}">`, '</form>'));
+  // {% form 'tipo', id: '…', class: '…' %} → <form id class> (como hace Shopify)
+  const formOpen = (args) => {
+    const a = String(args);
+    const id = /id:\s*'([^']*)'/.exec(a)?.[1];
+    const cls = /class:\s*'([^']*)'/.exec(a)?.[1];
+    const type = /^\s*'([^']*)'/.exec(a)?.[1] || '';
+    const action = { customer: '/contact#ContactFooter', contact: '/contact', product: '/cart/add' }[type] || '#';
+    return `<form method="post" action="${action}"${id ? ` id="${id}"` : ''}${cls ? ` class="${cls}"` : ''} accept-charset="UTF-8">`;
+  };
+  engine.registerTag('form', wrapBlock('form', formOpen, '</form>'));
   engine.registerTag('paginate', wrapBlock('paginate', '', ''));
   engine.registerTag('section', { parse() {}, render: () => '' });
   engine.registerTag('sections', {
@@ -324,7 +373,8 @@ async function renderSection(engine, ctxScope, id, conf, groupName) {
   const { section, className } = buildSection(id, conf);
   const tpl = engine.parse(fs.readFileSync(path.join(THEME, 'sections', `${conf.type}.liquid`), 'utf8').replace(/\.system\?/g, '.system_q'));
   // Los objetos de Shopify son globales (visibles dentro de {% render %}), como en Shopify
-  const inner = await engine.render(tpl, { section }, { globals: ctxScope });
+  // `section` también es implícito dentro de {% render %} cuando se llama desde una sección
+  const inner = await engine.render(tpl, { section }, { globals: { ...ctxScope, section } });
   const groupClass = groupName ? ` shopify-section-group-${groupName}` : '';
   return `<div id="shopify-section-${id}" class="shopify-section${groupClass}${className ? ' ' + className : ''}">${inner}</div>`;
 }
@@ -344,7 +394,8 @@ export async function renderTemplate(templateName, overrides = {}) {
   const engine = createEngine();
   const settings = buildSettings();
   Object.assign(settings, overrides.settings || {});
-  const scope = globals(settings, overrides.globals);
+  LINKLISTS = { ...BASE_LINKLISTS, ...(overrides.linklists || {}) };
+  const scope = globals(settings, overrides);
   const tpl = readJson(path.join(THEME, 'templates', `${templateName}.json`));
   let content = '';
   for (const id of tpl.order) content += await renderSection(engine, scope, id, tpl.sections[id]);

@@ -551,3 +551,143 @@ body.gadazor {
   text-transform: uppercase;
   color: rgb(var(--color-foreground));
 }
+
+/* =============================================================
+   10. Navegación: header, menú móvil y búsqueda (fase 03)
+   El header usa el esquema elegido en el editor (por defecto Carbon).
+   Los colores salen siempre del esquema: nada fijo salvo el acento Volt
+   del subrayado activo, que solo se aplica sobre esquemas oscuros.
+   ============================================================= */
+
+/* Enlaces del menú de escritorio: condensados, en mayúsculas */
+.gadazor .header__inline-menu .header__menu-item {
+  font-family: var(--gz-font-display);
+  font-weight: var(--font-heading-weight);
+  font-size: var(--gz-text-md);
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.85);
+  min-height: var(--gz-touch-target);
+}
+
+.gadazor .header__inline-menu .header__menu-item:hover {
+  color: rgb(var(--color-foreground));
+}
+
+/* Página actual y hover: subrayado grueso y separado del texto */
+.gadazor .header__menu-item:hover span,
+.gadazor .header__active-menu-item {
+  text-decoration-thickness: 0.2rem;
+  text-underline-offset: 0.6rem;
+}
+
+/* Acento Volt en el subrayado activo solo sobre fondos oscuros (contraste ≥ 10:1).
+   En esquemas claros se mantiene el color de texto (Volt sobre blanco no contrasta). */
+.gadazor :is(.color-scheme-3, .color-scheme-4) .header__active-menu-item,
+.gadazor :is(.color-scheme-3, .color-scheme-4) .header__menu-item:hover span {
+  text-decoration-color: rgb(var(--gz-volt));
+}
+
+/* Submenús desplegables */
+.gadazor .header__submenu .header__menu-item {
+  font-family: var(--gz-font-text);
+  font-size: var(--gz-text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+  min-height: var(--gz-touch-target);
+}
+
+.gadazor .header__submenu.list-menu {
+  border-radius: var(--gz-radius-sm);
+  box-shadow: var(--gz-shadow-md);
+}
+
+/* Iconos del header (búsqueda, cuenta, carrito, menú): área táctil 44 px */
+.gadazor .header__icon,
+.gadazor .header__icon--menu {
+  min-width: var(--gz-touch-target);
+  min-height: var(--gz-touch-target);
+}
+
+/* Contador del carrito: color de botón del esquema (Volt + texto carbón en Carbon) */
+.gadazor .cart-count-bubble {
+  font-family: var(--gz-font-text);
+  font-weight: var(--font-body-weight-bold);
+}
+
+/* Menú móvil (drawer) */
+.gadazor .menu-drawer__menu-item {
+  font-family: var(--gz-font-display);
+  font-weight: var(--font-heading-weight);
+  font-size: 2.2rem;
+  letter-spacing: var(--gz-tracking-display);
+  text-transform: uppercase;
+  min-height: var(--gz-touch-target);
+}
+
+.gadazor .menu-drawer__submenu .menu-drawer__menu-item {
+  font-family: var(--gz-font-text);
+  font-weight: var(--font-body-weight);
+  font-size: var(--gz-text-md);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.gadazor .menu-drawer__menu-item--active {
+  box-shadow: inset 0.4rem 0 0 rgb(var(--color-button));
+}
+
+/* Búsqueda predictiva: aviso de error (ver assets/predictive-search.js) */
+.predictive-search__error {
+  padding: var(--gz-space-4) var(--gz-space-5);
+  color: rgb(var(--color-foreground));
+  font-size: var(--gz-text-sm);
+}
+
+.predictive-search__error p {
+  margin: 0;
+}
+
+/* =============================================================
+   11. Footer (fase 03)
+   ============================================================= */
+.gadazor .footer-block__heading {
+  font-family: var(--gz-font-display);
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+}
+
+/* Enlaces del footer: área táctil de 44 px también en escritorio */
+.gadazor .footer-block__details-content .list-menu__item--link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--gz-touch-target);
+  padding-top: 0;
+  padding-bottom: 0;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.gadazor .footer-block__details-content .list-menu__item--link:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.gadazor .footer .copyright__content a,
+.gadazor .footer .policies a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--gz-touch-target);
+}
+
+.gz-newsletter-consent {
+  margin: var(--gz-space-3) 0 0;
+  max-width: 44rem;
+  font-size: var(--gz-text-xs);
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.gz-newsletter-consent a {
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
