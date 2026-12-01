@@ -48,10 +48,11 @@ Las cifras de coste, envío y días que da la plataforma están **calculadas par
 
 ## 4. Metafields propuestos (namespace `gadazor`)
 
-**No se han creado definiciones en Shopify** (requiere autorización). Se crean en Admin › Configuración › Datos personalizados › Productos. El tema los mostrará en la ficha de producto (fase 06), ocultando cada bloque si el metafield está vacío.
+**No se han creado definiciones en Shopify** (requiere autorización). Se crean en Admin › Configuración › Datos personalizados › Productos, con **exactamente** este namespace y estas claves. La ficha de producto ya los lee (bloque «GADAZOR: información del producto», fase 06) y oculta cada apartado vacío.
 
 | Clave | Tipo de Shopify | Contenido | Si está vacío |
 |---|---|---|---|
+| `gadazor.beneficios` | `list.single_line_text_field` | Características **confirmadas** del producto (no promesas), una por entrada | Se oculta la lista |
 | `gadazor.especificaciones` | `multi_line_text_field` | Una especificación por línea, «Nombre: valor» (p. ej. «Capacidad: 300 ml») | Se oculta la tabla de especificaciones |
 | `gadazor.material` | `single_line_text_field` | Composición declarada por el proveedor | Se oculta |
 | `gadazor.contiene_latex` | `boolean` | `true` solo si se confirma | `false`/vacío: sin aviso. ⚠️ No publicar plantillas sin haber decidido este campo |

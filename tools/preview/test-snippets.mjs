@@ -66,6 +66,53 @@ test('wordmark: marca decorativa oculta a lectores de pantalla', async () => {
   assert.match(await r("{% render 'gadazor-wordmark' %}"), /gz-wordmark__mark" aria-hidden="true"/);
 });
 
+// ---------- gadazor-product-info (fixtures locales [PRUEBA]) ----------
+const mf = (value) => ({ value });
+const shopWithPolicies = { name: 'Gadazor', shipping_policy: { url: '/policies/shipping-policy', title: 'Política de envío' }, refund_policy: { url: '/policies/refund-policy', title: 'Política de reembolso' } };
+const pinfo = (gadazor, extra = {}) =>
+  r("{% render 'gadazor-product-info', product: product, block: block %}",
+    { product: { metafields: { gadazor } }, block: { settings: { show_policies: true, open_first: false, ...extra }, shopify_attributes: '' } },
+    { ...globals, shop: shopWithPolicies, request: { design_mode: false } });
+
+test('product-info: sin metafields solo muestra envíos y devoluciones (políticas reales)', async () => {
+  const out = await pinfo({});
+  assert.equal((out.match(/<details/g) || []).length, 1);
+  assert.match(out, /gadazor.product.shipping_returns|Envíos y devoluciones/);
+  assert.match(out, /href="\/policies\/shipping-policy"/);
+  assert.doesNotMatch(out, /gz-message--warning/);
+});
+test('product-info: sin metafields ni políticas no renderiza acordeones', async () => {
+  const out = await pinfo({}, { show_policies: false });
+  assert.equal((out.match(/<details/g) || []).length, 0);
+});
+test('product-info: todos los metafields → 6 acordeones, beneficios y guía de tallas', async () => {
+  const out = await pinfo({
+    especificaciones: mf('[PRUEBA] Capacidad: 300 ml\n[PRUEBA] Tiempo: 10:30 h\nLínea sin clave'),
+    material: mf('[PRUEBA] Nailon'), dimensiones: mf('[PRUEBA] 9 × 11 cm'),
+    contenido_caja: mf(['[PRUEBA] 1 botella', '[PRUEBA] 1 correa']), cuidados: mf('[PRUEBA] Lavar a mano'),
+    compatibilidad: mf('[PRUEBA] Bluetooth'), advertencias: mf('[PRUEBA] No apto para niños'),
+    beneficios: mf(['[PRUEBA] Correa ajustable']), guia_tallas: mf({ url: '/pages/tallas', title: 'Tallas' }),
+  });
+  assert.equal((out.match(/<details/g) || []).length, 6);
+  assert.match(out, /<dt>\[PRUEBA\] Tiempo<\/dt>\s*<dd>10:30 h<\/dd>/);
+  assert.match(out, /gz-specs__row--full/);
+  assert.match(out, /href="\/pages\/tallas"/);
+  assert.match(out, /gz-pinfo__benefits/);
+});
+test('product-info: contiene_latex=true muestra aviso fuera del acordeón (sin role vivo)', async () => {
+  const out = await pinfo({ contiene_latex: mf(true) });
+  assert.match(out, /gz-message--warning/);
+  assert.doesNotMatch(out.split('gz-message--warning')[1].split('</div>')[0], /role=/);
+});
+test('product-info: contiene_latex=false no muestra aviso', async () => {
+  assert.doesNotMatch(await pinfo({ contiene_latex: mf(false) }), /gz-message--warning/);
+});
+test('product-info: escapa HTML de los metafields', async () => {
+  const out = await pinfo({ cuidados: mf('<script>alert(1)</script>') });
+  assert.doesNotMatch(out, /<script>alert/);
+  assert.match(out, /&lt;script&gt;/);
+});
+
 let failed = 0;
 for (const [name, fn] of tests) {
   try {

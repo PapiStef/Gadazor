@@ -1,6 +1,6 @@
 # GADAZOR — Arquitectura del proyecto
 
-> Última actualización: fase 05 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
+> Última actualización: fase 06 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
 
 ## 1. Resumen
 
@@ -36,7 +36,8 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 │   ├── serve.mjs                 servidor estático local
 │   ├── check-nav.mjs             39 pruebas de header, menú móvil, búsqueda y footer
 │   ├── check-home.mjs            43 pruebas de portada (sin catálogo, editor, catálogo de prueba)
-│   └── check-real.mjs            34 pruebas contra la PREVIEW REAL de Shopify (catálogo, búsqueda, compra rápida)
+│   ├── check-real.mjs            34 pruebas contra la PREVIEW REAL de Shopify (catálogo, búsqueda, compra rápida)
+│   └── check-pdp.mjs             43 pruebas de ficha de producto contra la PREVIEW REAL
 ├── private/                      NO versionado: CSV de trabajo con datos de proveedor
 ├── reports/
 │   ├── theme-check-baseline.txt  salida legible del baseline (Dawn 16.2.0)
@@ -78,7 +79,7 @@ Regla general: **extender Dawn, no reescribirlo**. Las piezas nuevas llevan pref
 | Footer (✅) | `footer.liquid` (columnas vacías ocultas, suscripción con consentimiento y requisito de aviso de privacidad) + `footer-group.json`; menús desde Admin (`docs/ADMIN_SETUP.md`) | 03 |
 | Homepage (✅) | `templates/index.json`: `gadazor-hero`, `gadazor-info-strip`, `gadazor-categories`, `featured-collection` (Dawn, protegida), `gadazor-editorial`, `gadazor-benefits`, `collapsible-content` (Dawn). Iconos: `snippets/gadazor-icon` | 04 |
 | Colección / búsqueda (✅) | Dawn `main-collection-banner`, `main-collection-product-grid`, `facets`, `main-search`, `main-list-collections`; estados vacíos con `gadazor-empty-state`; estilos en `gadazor.css` §13 | 05 |
-| Producto | `templates/product.json`, `sections/main-product.liquid` con bloques; datos extra por **metafields** | 06 |
+| Producto (✅) | Dawn `main-product` + bloque `gz_product_info` (`snippets/gadazor-product-info`) + CTA fijo (`snippets/gadazor-sticky-atc`, `assets/gadazor-sticky-atc.js`); botón primario en `buy-buttons`; error de red en `product-form.js` | 06 |
 | Carrito | `templates/cart.json`, `cart-drawer` (Dawn, Ajax Cart API nativa) | 07 |
 | Confianza / políticas / contacto | secciones configurables que se ocultan si no hay datos verificados; páginas `page.*.json` | 08 |
 | Rendimiento / QA / entrega | `docs/QA_REPORT.md`, ajustes de carga | 09–10 |

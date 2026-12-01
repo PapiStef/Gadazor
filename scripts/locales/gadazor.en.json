@@ -67,6 +67,23 @@
       "see_all_products": "See full catalog",
       "search_empty_text": "Check the spelling, try a more general word or browse the full catalog.",
       "search_empty_title": "No results for “{{ terms }}”"
+    },
+    "product": {
+      "latex_title": "Contains latex",
+      "latex_text": "Do not use if you are allergic to latex. Stop using it if irritation occurs.",
+      "benefits": "Confirmed features",
+      "size_guide": "Size guide",
+      "specs": "Specifications",
+      "material": "Material",
+      "dimensions": "Dimensions",
+      "box": "In the box",
+      "compatibility": "Compatibility",
+      "care": "Care",
+      "warnings": "Warnings",
+      "shipping_returns": "Shipping and returns",
+      "shipping_returns_text": "See the store's current terms:",
+      "editor_no_metafields": "No gadazor.* metafields on this product: only “Shipping and returns” is shown. Fill them in the Admin (docs/CATALOG.md §4).",
+      "add_network_error": "We couldn't add the product because of a connection problem. Check your connection and try again."
     }
   },
   "settings_schema": {
@@ -337,6 +354,29 @@
     "gz_newsletter_require_privacy": {
       "label": "Show signup only when a privacy policy exists",
       "info": "Recommended: the signup collects personal data."
+    }
+  },
+  "main_product_settings": {
+    "gz_sticky_atc": {
+      "label": "Sticky mobile add-to-cart",
+      "info": "Sticky “Add to cart” button while scrolling the product page on mobile. Uses the real product form."
+    }
+  },
+  "main_product_blocks": {
+    "gz_product_info": {
+      "name": "GADAZOR: product information",
+      "settings": {
+        "paragraph": {
+          "content": "Shows gadazor.* metafields (specifications, material, dimensions, box contents, compatibility, care, warnings, size guide and confirmed features). Each part is hidden when empty."
+        },
+        "show_policies": {
+          "label": "Show “Shipping and returns”",
+          "info": "Links to the store's shipping and refund policies, if they exist."
+        },
+        "open_first": {
+          "label": "Open the first item"
+        }
+      }
     }
   }
 }

@@ -67,6 +67,23 @@
       "see_all_products": "Ver todo el catálogo",
       "search_empty_text": "Revisa la ortografía, prueba con una palabra más general o explora el catálogo completo.",
       "search_empty_title": "Sin resultados para «{{ terms }}»"
+    },
+    "product": {
+      "latex_title": "Contiene látex",
+      "latex_text": "No lo uses si tienes alergia al látex. Si notas irritación, suspende su uso.",
+      "benefits": "Características confirmadas",
+      "size_guide": "Guía de tallas",
+      "specs": "Especificaciones",
+      "material": "Material",
+      "dimensions": "Medidas",
+      "box": "Contenido del paquete",
+      "compatibility": "Compatibilidad",
+      "care": "Cuidados",
+      "warnings": "Advertencias",
+      "shipping_returns": "Envíos y devoluciones",
+      "shipping_returns_text": "Consulta las condiciones vigentes de la tienda:",
+      "editor_no_metafields": "Sin metafields gadazor.* en este producto: solo se muestran «Envíos y devoluciones». Complétalos en el Admin (docs/CATALOG.md §4).",
+      "add_network_error": "No pudimos agregar el producto por un problema de conexión. Revisa tu conexión e inténtalo de nuevo."
     }
   },
   "general": {

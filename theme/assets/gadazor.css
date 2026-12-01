@@ -836,3 +836,221 @@ body.gadazor {
   font-size: var(--gz-text-sm);
   letter-spacing: 0.04em;
 }
+
+/* =============================================================
+   14. Ficha de producto (fase 06)
+   ============================================================= */
+
+/* Título: los títulos largos de dropshipping no deben ocupar media pantalla */
+.gadazor .product__title > h1,
+.gadazor .product__title > h2 {
+  font-size: clamp(2.8rem, 3.2vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.gadazor .product__info-container .price {
+  font-family: var(--gz-font-text);
+}
+
+.gadazor .product__info-container .price-item--last,
+.gadazor .product__info-container .price--on-sale .price-item--sale {
+  font-size: var(--gz-text-lg);
+  font-weight: var(--font-body-weight-bold);
+  color: rgb(var(--color-foreground));
+}
+
+/* Variantes: estado seleccionado con contraste máximo */
+.gadazor .product-form__input input[type='radio']:checked + label {
+  background-color: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+/* Error del formulario de Dawn con el estilo de mensaje GADAZOR */
+.gadazor .product-form__error-message-wrapper:not([hidden]) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gz-space-2);
+  margin-bottom: var(--gz-space-3);
+  padding: var(--gz-space-3) var(--gz-space-4);
+  border: 0.1rem solid rgba(var(--gz-carbon), 0.16);
+  border-left: 0.4rem solid rgb(var(--gz-error));
+  border-radius: var(--gz-radius-sm);
+  background-color: rgb(var(--gz-white));
+  color: rgb(var(--gz-carbon));
+  font-size: var(--gz-text-sm);
+}
+
+/* Información del producto (snippets/gadazor-product-info) */
+.gz-pinfo {
+  display: grid;
+  gap: var(--gz-space-4);
+  margin: var(--gz-space-5) 0;
+}
+
+.gz-pinfo__benefits {
+  display: grid;
+  gap: var(--gz-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gz-pinfo__benefits li {
+  display: flex;
+  gap: var(--gz-space-2);
+  align-items: flex-start;
+  color: rgb(var(--color-foreground));
+}
+
+.gz-pinfo__size {
+  margin: 0;
+}
+
+.gz-pinfo__accordions {
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+}
+
+.gz-acc {
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.15);
+}
+
+.gz-acc__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gz-space-3);
+  min-height: var(--gz-touch-target);
+  padding: var(--gz-space-3) 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--gz-font-display);
+  font-weight: var(--font-heading-weight);
+  font-size: var(--gz-text-md);
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+.gz-acc__summary::-webkit-details-marker {
+  display: none;
+}
+
+.gz-acc__summary .icon-caret {
+  flex-shrink: 0;
+  width: 1.2rem;
+  transition: transform var(--gz-duration-base) var(--gz-ease);
+}
+
+.gz-acc[open] .gz-acc__summary .icon-caret {
+  transform: rotate(180deg);
+}
+
+.gz-acc__content {
+  padding-bottom: var(--gz-space-4);
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.gz-acc__content p {
+  margin: 0 0 var(--gz-space-2);
+}
+
+.gz-specs {
+  display: grid;
+  margin: 0;
+}
+
+.gz-specs__row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 40%) 1fr;
+  gap: var(--gz-space-3);
+  padding: var(--gz-space-2) 0;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+.gz-specs__row--full {
+  grid-template-columns: 1fr;
+}
+
+.gz-specs dt {
+  font-weight: var(--font-body-weight-bold);
+  color: rgb(var(--color-foreground));
+}
+
+.gz-specs dd {
+  margin: 0;
+}
+
+.gz-pinfo__list {
+  margin: 0;
+  padding-left: var(--gz-space-5);
+}
+
+.gz-pinfo__list--links {
+  list-style: none;
+  padding-left: 0;
+}
+
+.gz-pinfo__list--links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--gz-touch-target);
+}
+
+/* CTA fijo inferior en móvil (snippets/gadazor-sticky-atc) */
+.gz-sticky-atc {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--gz-space-3);
+  padding: var(--gz-space-2) var(--gz-gutter);
+  padding-bottom: calc(var(--gz-space-2) + env(safe-area-inset-bottom, 0px));
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+  box-shadow: var(--gz-shadow-lg);
+}
+
+.gz-sticky-atc[hidden] {
+  display: none !important;
+}
+
+.gz-sticky-atc__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.gz-sticky-atc__title {
+  overflow: hidden;
+  font-size: var(--gz-text-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.gz-sticky-atc__price {
+  font-weight: var(--font-body-weight-bold);
+  color: rgb(var(--color-foreground));
+}
+
+.gz-sticky-atc__button {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding-left: var(--gz-space-4);
+  padding-right: var(--gz-space-4);
+}
+
+/* Reserva el espacio del CTA fijo para que no tape el final de la página */
+body.gz-has-sticky-atc {
+  padding-bottom: var(--gz-sticky-atc-height, 7.2rem);
+}
+
+@media screen and (min-width: 750px) {
+  .gz-sticky-atc {
+    display: none !important;
+  }
+}

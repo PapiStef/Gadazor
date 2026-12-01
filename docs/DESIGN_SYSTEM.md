@@ -115,6 +115,8 @@ Ambas fuentes son gratuitas para tiendas Shopify según shopify.dev (página «F
 | Nota de placeholder | `.gz-placeholder-note` | Señala contenido provisional; nunca debe llegar a producción |
 | Icono | `{% render 'gadazor-icon', name: %}` | Iconos de Dawn (`truck`, `lock`, `return`, `chat`, `lightning`, `check`, `stopwatch`, `box`, `heart`, `map_pin`) con `currentColor` y `aria-hidden` |
 | Cabecera de sección | `.gz-section-head` (+ `--center`), `.gz-section-head__title`, `.gz-section-foot` | Antetítulo + H2 y botón final de sección |
+| Información de producto | `{% render 'gadazor-product-info', product:, block: %}` (bloque de la sección de producto) | Acordeones `.gz-acc` y tabla `.gz-specs` desde metafields `gadazor.*` |
+| CTA fijo móvil | `{% render 'gadazor-sticky-atc', product:, section: %}` + `gadazor-sticky-atc.js` | Envía el formulario real; ver BUILD_STATUS fase 06 |
 | Tile de colección sin imagen | Automático en `.collection-card-wrapper .card--text` | Bloque Carbon con franja diagonal Volt mientras no haya foto |
 
 Imágenes: la proporción se configura por sección con los ajustes de Dawn (`image_ratio`: adaptar, vertical o cuadrada). No se añaden fotos al tema; sin imagen se muestran los placeholders nativos de Shopify.

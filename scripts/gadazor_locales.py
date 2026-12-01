@@ -7,6 +7,7 @@ Fuente de los textos: scripts/locales/gadazor.es.json y gadazor.en.json
   - sections         → locales/*.schema.json › sections.<clave> (una por sección GADAZOR)
   - footer_settings  → locales/*.schema.json › sections.footer.settings.<clave> (ajustes añadidos a Dawn)
   - header_settings  → locales/*.schema.json › sections.header.settings.<clave>
+  - main_product_settings / main_product_blocks → sections.main-product.settings / .blocks
 
 Inserta texto (sin reformatear el resto del archivo de Dawn) y valida el JSON.
 Idempotente: si un bloque ya existe, lo sustituye.
@@ -69,6 +70,11 @@ def main(theme):
         for parent in ("footer", "header"):
             for key, value in data.get(f"{parent}_settings", {}).items():
                 raw = upsert_under(raw, SECTION_CHILD % parent, key, value, 8)
+        # Sección de producto de Dawn: ajustes y bloques añadidos por GADAZOR
+        for key, value in data.get("main_product_settings", {}).items():
+            raw = upsert_under(raw, SECTION_CHILD % "main-product", key, value, 8)
+        for key, value in data.get("main_product_blocks", {}).items():
+            raw = upsert_under(raw, r'\n  "sections": \{[\s\S]*?\n    "main-product": \{[\s\S]*?\n      "blocks": \{', key, value, 8)
         open(path, "w", encoding="utf-8").write(raw)
         print("actualizado", lang)
 

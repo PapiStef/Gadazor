@@ -1878,6 +1878,21 @@
     "main-product": {
       "name": "Información de producto",
       "blocks": {
+        "gz_product_info": {
+          "name": "GADAZOR: información del producto",
+          "settings": {
+            "paragraph": {
+              "content": "Muestra los metafields gadazor.* (especificaciones, material, medidas, contenido, compatibilidad, cuidados, advertencias, guía de tallas y beneficios confirmados). Cada apartado se oculta si está vacío."
+            },
+            "show_policies": {
+              "label": "Mostrar «Envíos y devoluciones»",
+              "info": "Enlaza a las políticas de envío y reembolso de la tienda, si existen."
+            },
+            "open_first": {
+              "label": "Abrir el primer apartado"
+            }
+          }
+        },
         "text": {
           "name": "Texto",
           "settings": {
@@ -2281,6 +2296,10 @@
         }
       },
       "settings": {
+        "gz_sticky_atc": {
+          "label": "CTA fijo inferior en móvil",
+          "info": "Botón «Agregar al carrito» fijo al bajar por la ficha en móvil. Usa el formulario real del producto."
+        },
         "header": {
           "content": "Multimedia"
         },

@@ -1,0 +1,197 @@
+{% doc %}
+  Información verificada del producto desde metafields `gadazor.*` (ver docs/CATALOG.md §4).
+  Cada apartado se oculta si su metafield está vacío; si no queda ninguno, no se
+  renderiza nada. Acordeones con <details>/<summary>: funcionan sin JavaScript.
+  El aviso de látex se muestra fuera del acordeón cuando `gadazor.contiene_latex` es verdadero.
+
+  @param {product} product - Producto actual.
+  @param {block} block - Bloque `gz_product_info` de la sección de producto (ajustes y atributos del editor).
+
+  @example
+  {% render 'gadazor-product-info', product: product, block: block %}
+{% enddoc %}
+{%- liquid
+  assign gz_mf = product.metafields.gadazor
+  assign gz_benefits = gz_mf.beneficios.value
+  assign gz_specs = gz_mf.especificaciones.value
+  assign gz_material = gz_mf.material.value
+  assign gz_dimensions = gz_mf.dimensiones.value
+  assign gz_box = gz_mf.contenido_caja.value
+  assign gz_care = gz_mf.cuidados.value
+  assign gz_compat = gz_mf.compatibilidad.value
+  assign gz_warnings = gz_mf.advertencias.value
+  assign gz_size_page = gz_mf.guia_tallas.value
+  assign gz_latex = false
+  if gz_mf.contiene_latex.value == true
+    assign gz_latex = true
+  endif
+
+  assign gz_has_specs = false
+  if gz_specs != blank or gz_material != blank or gz_dimensions != blank
+    assign gz_has_specs = true
+  endif
+
+  assign gz_has_policies = false
+  if block.settings.show_policies
+    if shop.shipping_policy != blank or shop.refund_policy != blank
+      assign gz_has_policies = true
+    endif
+  endif
+
+  assign gz_open = block.settings.open_first
+-%}
+
+<div class="gz-pinfo" {{ block.shopify_attributes }}>
+  {%- if gz_latex -%}
+    {%- liquid
+      assign gz_latex_title = 'gadazor.product.latex_title' | t
+      assign gz_latex_text = 'gadazor.product.latex_text' | t
+    -%}
+    {%- render 'gadazor-message', type: 'warning', title: gz_latex_title, text: gz_latex_text, live: false -%}
+  {%- endif -%}
+
+  {%- if gz_benefits != blank -%}
+    <ul class="gz-pinfo__benefits" role="list" aria-label="{{ 'gadazor.product.benefits' | t | escape }}">
+      {%- for item in gz_benefits -%}
+        <li>
+          {%- render 'gadazor-icon', name: 'check' -%}
+          <span>{{ item | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if gz_size_page != blank -%}
+    <p class="gz-pinfo__size">
+      <a href="{{ gz_size_page.url }}" class="link">{{ 'gadazor.product.size_guide' | t }}</a>
+    </p>
+  {%- endif -%}
+
+  <div class="gz-pinfo__accordions">
+    {%- if gz_has_specs -%}
+      <details class="gz-acc" {% if gz_open %}open{% endif %}>
+        <summary class="gz-acc__summary">
+          <span>{{ 'gadazor.product.specs' | t }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </summary>
+        <div class="gz-acc__content">
+          <dl class="gz-specs">
+            {%- if gz_material != blank -%}
+              <div class="gz-specs__row">
+                <dt>{{ 'gadazor.product.material' | t }}</dt>
+                <dd>{{ gz_material | escape }}</dd>
+              </div>
+            {%- endif -%}
+            {%- if gz_dimensions != blank -%}
+              <div class="gz-specs__row">
+                <dt>{{ 'gadazor.product.dimensions' | t }}</dt>
+                <dd>{{ gz_dimensions | escape }}</dd>
+              </div>
+            {%- endif -%}
+            {%- if gz_specs != blank -%}
+              {%- assign gz_lines = gz_specs | newline_to_br | split: '<br />' -%}
+              {%- for line in gz_lines -%}
+                {%- assign gz_line = line | strip -%}
+                {%- if gz_line != blank -%}
+                  {%- if gz_line contains ':' -%}
+                    {%- assign gz_key = gz_line | split: ':' | first | strip -%}
+                    {%- assign gz_val = gz_line | remove_first: gz_key | remove_first: ':' | strip -%}
+                    <div class="gz-specs__row">
+                      <dt>{{ gz_key | escape }}</dt>
+                      <dd>{{ gz_val | escape }}</dd>
+                    </div>
+                  {%- else -%}
+                    <div class="gz-specs__row gz-specs__row--full">
+                      <dd>{{ gz_line | escape }}</dd>
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </dl>
+        </div>
+      </details>
+      {%- assign gz_open = false -%}
+    {%- endif -%}
+
+    {%- if gz_box != blank -%}
+      <details class="gz-acc" {% if gz_open %}open{% endif %}>
+        <summary class="gz-acc__summary">
+          <span>{{ 'gadazor.product.box' | t }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </summary>
+        <div class="gz-acc__content">
+          <ul class="gz-pinfo__list">
+            {%- for item in gz_box -%}
+              <li>{{ item | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </details>
+      {%- assign gz_open = false -%}
+    {%- endif -%}
+
+    {%- if gz_compat != blank -%}
+      <details class="gz-acc" {% if gz_open %}open{% endif %}>
+        <summary class="gz-acc__summary">
+          <span>{{ 'gadazor.product.compatibility' | t }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </summary>
+        <div class="gz-acc__content">
+          <p>{{ gz_compat | escape | newline_to_br }}</p>
+        </div>
+      </details>
+      {%- assign gz_open = false -%}
+    {%- endif -%}
+
+    {%- if gz_care != blank -%}
+      <details class="gz-acc" {% if gz_open %}open{% endif %}>
+        <summary class="gz-acc__summary">
+          <span>{{ 'gadazor.product.care' | t }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </summary>
+        <div class="gz-acc__content">
+          <p>{{ gz_care | escape | newline_to_br }}</p>
+        </div>
+      </details>
+      {%- assign gz_open = false -%}
+    {%- endif -%}
+
+    {%- if gz_warnings != blank -%}
+      <details class="gz-acc" {% if gz_open %}open{% endif %}>
+        <summary class="gz-acc__summary">
+          <span>{{ 'gadazor.product.warnings' | t }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </summary>
+        <div class="gz-acc__content">
+          <p>{{ gz_warnings | escape | newline_to_br }}</p>
+        </div>
+      </details>
+      {%- assign gz_open = false -%}
+    {%- endif -%}
+
+    {%- if gz_has_policies -%}
+      <details class="gz-acc" {% if gz_open %}open{% endif %}>
+        <summary class="gz-acc__summary">
+          <span>{{ 'gadazor.product.shipping_returns' | t }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </summary>
+        <div class="gz-acc__content">
+          <p>{{ 'gadazor.product.shipping_returns_text' | t }}</p>
+          <ul class="gz-pinfo__list gz-pinfo__list--links">
+            {%- if shop.shipping_policy != blank -%}
+              <li><a href="{{ shop.shipping_policy.url }}" class="link">{{ shop.shipping_policy.title | escape }}</a></li>
+            {%- endif -%}
+            {%- if shop.refund_policy != blank -%}
+              <li><a href="{{ shop.refund_policy.url }}" class="link">{{ shop.refund_policy.title | escape }}</a></li>
+            {%- endif -%}
+          </ul>
+        </div>
+      </details>
+    {%- endif -%}
+  </div>
+
+  {%- if request.design_mode and gz_has_specs == false and gz_box == blank and gz_care == blank and gz_compat == blank and gz_warnings == blank and gz_benefits == blank -%}
+    <p class="gz-placeholder-note">{{ 'gadazor.product.editor_no_metafields' | t }}</p>
+  {%- endif -%}
+</div>

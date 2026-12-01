@@ -107,6 +107,8 @@ if (!customElements.get('product-form')) {
           })
           .catch((e) => {
             console.error(e);
+            // GADAZOR: Dawn no mostraba nada al cliente si fallaba la red
+            if (this.dataset.networkError) this.handleErrorMessage(this.dataset.networkError);
             this.dispatchCartErrorEvent(e.message || 'Network error', 'SERVICE_UNAVAILABLE');
             linesUpdateDeferred?.reject(e);
           })

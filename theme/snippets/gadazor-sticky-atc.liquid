@@ -1,0 +1,34 @@
+{% doc %}
+  CTA fijo inferior para móvil en la ficha de producto.
+  - Envía el formulario REAL de Dawn (`form="product-form-{section.id}"`); no tiene lógica de carrito propia.
+  - Su texto, estado (activo, desactivado o agotado) y precio se copian del botón y del precio principales (assets/gadazor-sticky-atc.js).
+  - Oculto sin JS, en escritorio, mientras el botón principal está a la vista, con el teclado abierto o con el carrito abierto.
+
+  @param {product} product - Producto actual.
+  @param {object} section - Sección de producto (para enlazar con su formulario).
+
+  @example
+  {% render 'gadazor-sticky-atc', product: product, section: section %}
+{% enddoc %}
+{%- unless product.gift_card? -%}
+  <script src="{{ 'gadazor-sticky-atc.js' | asset_url }}" defer="defer"></script>
+  <gz-sticky-atc
+    class="gz-sticky-atc color-{{ section.settings.color_scheme }} gradient"
+    data-section-id="{{ section.id }}"
+    hidden
+  >
+    <div class="gz-sticky-atc__info" aria-hidden="true">
+      <span class="gz-sticky-atc__title">{{ product.title | escape }}</span>
+      <span class="gz-sticky-atc__price"></span>
+    </div>
+    <button
+      type="submit"
+      name="add"
+      form="product-form-{{ section.id }}"
+      class="button gz-sticky-atc__button"
+    >
+      <span class="gz-sticky-atc__label">{{ 'products.product.add_to_cart' | t }}</span>
+      <span class="visually-hidden">: {{ product.title | escape }}</span>
+    </button>
+  </gz-sticky-atc>
+{%- endunless -%}

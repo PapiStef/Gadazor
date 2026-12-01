@@ -7,8 +7,8 @@
 | 03 — Navegación, header y footer | ✅ Completada en local (preview real: ver «Conexión Shopify») | 2026-12-01 |
 | 04 — Homepage | ✅ Completada en local (preview real pendiente) | 2026-12-01 |
 | 05 — Catálogo | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
-| 06 — Producto | ⏸ Pendiente de autorización del usuario | — |
-| 07 — Carrito | Pendiente | — |
+| 06 — Producto | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
+| 07 — Carrito | ⏸ Pendiente de autorización del usuario | — |
 | 08 — Confianza | Pendiente | — |
 | 09 — Rendimiento | Pendiente | — |
 | 10 — Entrega | Pendiente | — |
@@ -281,6 +281,44 @@ Todas las secciones nuevas tienen schema con `presets` (se pueden añadir, mover
 
 ### Siguiente fase
 **06 — Producto** (`prompts/06-producto.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Fase 06 — Página de producto (PDP)
+
+### Base reutilizada de Dawn (verificada, no reescrita)
+- Galería con zoom en lightbox (diálogo accesible).
+- Selector de variantes: sincroniza ID, URL, precio, disponibilidad y medios (solo se muestran los de la variante: `hide_variants`).
+- Cantidad, formulario nativo `/cart/add`, botones de pago dinámico configurables y estados «Agotado» / «No disponible».
+- Recomendaciones nativas: se ocultan si Shopify no tiene recomendaciones.
+- Bloques `@app` (reseñas de apps) admitidos. No se ha añadido el bloque de valoraciones (no hay reseñas reales).
+
+### Archivos
+| Ruta | Cambio |
+|---|---|
+| `theme/snippets/gadazor-product-info.liquid` | Nuevo. Lee los metafields `gadazor.*`: beneficios confirmados, especificaciones («Nombre: valor» → tabla), material, medidas, contenido del paquete, compatibilidad, cuidados, advertencias, guía de tallas (página) y envíos y devoluciones (enlaces a las políticas reales). Acordeones `<details>` que funcionan sin JS. Cada apartado se oculta si está vacío; aviso de látex automático si `contiene_latex` = true |
+| `theme/snippets/gadazor-sticky-atc.liquid` + `theme/assets/gadazor-sticky-atc.js` | Nuevos. CTA fijo en móvil que envía el **formulario real** (`form="product-form-…"`) y copia texto, estado y precio del botón principal (MutationObserver). Aparece solo cuando el botón principal se ha pasado de largo; se oculta al escribir (teclado) y con el carrito abierto; reserva su espacio; si hay error, lleva la vista al mensaje. Sin JS no aparece |
+| `theme/sections/main-product.liquid` (Dawn) | Bloque `gz_product_info`, ajuste `gz_sticky_atc` y **corrección de accesibilidad**: el campo de cantidad no tenía nombre accesible (el `<label>` de Dawn tiene todo su texto en `aria-hidden`) → `aria-labelledby` al texto oculto que ya genera Dawn |
+| `theme/snippets/buy-buttons.liquid` (Dawn) | «Agregar al carrito» siempre primario (Volt), también con pago dinámico; texto de error de red traducido |
+| `theme/assets/product-form.js` (Dawn) | Si falla la red al añadir, se muestra un mensaje (Dawn solo lo registraba en consola) |
+| `theme/templates/product.json` | Sin la marca encima del título (sugería fabricación propia); bloque de información tras la descripción; «Compartir»; «También te puede interesar»; CTA fijo activado |
+| `theme/assets/gadazor.css` §14 | Título contenido (máx. 40 px), precio, variante seleccionada, error del formulario con estilo de marca, acordeones, especificaciones, CTA fijo |
+| `tools/preview/check-pdp.mjs` | 43 pruebas contra la preview real (`npm run preview:pdp`) |
+| `tools/preview/test-snippets.mjs` | +6 pruebas del bloque de información con fixtures `[PRUEBA]` (18 en total) |
+
+### Comandos y resultados reales
+| Prueba | Resultado |
+|---|---|
+| `npm run theme:compare` | SIN REGRESIONES |
+| `npm run test:snippets` | 18/18: sin metafields → solo envíos y devoluciones; sin políticas → nada; todos los metafields → 6 acordeones, beneficios y guía de tallas; «10:30 h» conserva sus «:»; aviso de látex solo con true; HTML escapado |
+| `npm run preview:pdp` (Shopify real, 2 productos, 1440 y 390 px) | 1.ª pasada **38/43**: axe detectó el campo de cantidad sin nombre accesible (fallo de Dawn) → corregido. El 422 simulado provoca un rechazo de promesa no capturado **en Dawn** (`linesUpdateDeferred`); no afecta al cliente, que ve el mensaje, y queda documentado. Además, esperas de red frágiles en la prueba (Shopify mantiene conexiones abiertas) → robustecidas. Final **43/43**: un H1; sin la marca encima del título; precio y comparativo reales; botón primario Volt; pago dinámico; solo «Envíos y devoluciones» con enlaces a políticas reales; cambio de variante → ID y `?variant=`; cantidad +; zoom en diálogo con Escape; error 422 visible con role=alert; fallo de red visible y botón reutilizable; añadir real actualiza el contador (carrito anónimo, sin pedido); título ≤ 3 líneas en móvil; CTA fijo oculto/visible según el botón principal, con el mismo texto, precio y formulario; reserva 67 px; refleja «agotado» (estado simulado en el DOM); se oculta al escribir; axe 0; sin scroll horizontal |
+| Resto de baterías | snippets 18/18 · navegación 39/39 · portada 43/43 · catálogo real 34/34 |
+
+### No verificado con datos reales
+- **Agotado real**, sin imagen, metafields y guía de tallas: ningún producto actual tiene esos datos. Los metafields se probaron con fixtures locales y el «agotado» del CTA simulando el estado del botón.
+
+### Siguiente fase
+**07 — Carrito** (`prompts/07-carrito.md`). No se inicia hasta que el usuario lo indique.
 
 ---
 

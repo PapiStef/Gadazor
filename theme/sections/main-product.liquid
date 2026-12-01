@@ -274,6 +274,11 @@
                           type="number"
                           name="quantity"
                           id="Quantity-{{ section.id }}"
+                          {%- comment -%}
+                            GADAZOR: el <label> de Dawn tiene todo su texto en aria-hidden, así que el
+                            campo quedaba sin nombre accesible. Se usa el texto oculto que Dawn ya genera.
+                          {%- endcomment %}
+                          aria-labelledby="quantity-label-{{ section.id }}"
                           data-cart-quantity="{{ cart_qty }}"
                           data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
                           min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
@@ -685,6 +690,9 @@
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'gz_product_info' -%}
+                  {%- comment -%} GADAZOR: información verificada desde metafields gadazor.* {%- endcomment -%}
+                  {%- render 'gadazor-product-info', product: product, block: block -%}
               {%- endcase -%}
             {%- endfor -%}
             <a href="{{ product.url }}" class="link product__view-details animate-arrow">
@@ -749,6 +757,11 @@
     </div>
   </product-component>
 </product-info>
+
+{%- comment -%} GADAZOR: CTA fijo inferior en móvil, sincronizado con el formulario real {%- endcomment -%}
+{%- if section.settings.gz_sticky_atc -%}
+  {%- render 'gadazor-sticky-atc', product: product, section: section -%}
+{%- endif -%}
 
 {% schema %}
 {
@@ -2148,6 +2161,30 @@
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
       ]
+    },
+    {
+      "type": "gz_product_info",
+      "name": "t:sections.main-product.blocks.gz_product_info.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.gz_product_info.settings.paragraph.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_policies",
+          "default": true,
+          "label": "t:sections.main-product.blocks.gz_product_info.settings.show_policies.label",
+          "info": "t:sections.main-product.blocks.gz_product_info.settings.show_policies.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_first",
+          "default": false,
+          "label": "t:sections.main-product.blocks.gz_product_info.settings.open_first.label"
+        }
+      ]
     }
   ],
   "settings": [
@@ -2156,6 +2193,13 @@
       "id": "enable_sticky_info",
       "default": true,
       "label": "t:sections.main-product.settings.enable_sticky_info.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "gz_sticky_atc",
+      "default": true,
+      "label": "t:sections.main-product.settings.gz_sticky_atc.label",
+      "info": "t:sections.main-product.settings.gz_sticky_atc.info"
     },
     {
       "type": "color_scheme",

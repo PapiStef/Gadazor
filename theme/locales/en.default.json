@@ -67,6 +67,23 @@
       "see_all_products": "See full catalog",
       "search_empty_text": "Check the spelling, try a more general word or browse the full catalog.",
       "search_empty_title": "No results for “{{ terms }}”"
+    },
+    "product": {
+      "latex_title": "Contains latex",
+      "latex_text": "Do not use if you are allergic to latex. Stop using it if irritation occurs.",
+      "benefits": "Confirmed features",
+      "size_guide": "Size guide",
+      "specs": "Specifications",
+      "material": "Material",
+      "dimensions": "Dimensions",
+      "box": "In the box",
+      "compatibility": "Compatibility",
+      "care": "Care",
+      "warnings": "Warnings",
+      "shipping_returns": "Shipping and returns",
+      "shipping_returns_text": "See the store's current terms:",
+      "editor_no_metafields": "No gadazor.* metafields on this product: only “Shipping and returns” is shown. Fill them in the Admin (docs/CATALOG.md §4).",
+      "add_network_error": "We couldn't add the product because of a connection problem. Check your connection and try again."
     }
   },
   "general": {

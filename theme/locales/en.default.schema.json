@@ -2182,6 +2182,21 @@
     "main-product": {
       "name": "Product information",
       "blocks": {
+        "gz_product_info": {
+          "name": "GADAZOR: product information",
+          "settings": {
+            "paragraph": {
+              "content": "Shows gadazor.* metafields (specifications, material, dimensions, box contents, compatibility, care, warnings, size guide and confirmed features). Each part is hidden when empty."
+            },
+            "show_policies": {
+              "label": "Show “Shipping and returns”",
+              "info": "Links to the store's shipping and refund policies, if they exist."
+            },
+            "open_first": {
+              "label": "Open the first item"
+            }
+          }
+        },
         "text": {
           "name": "Text",
           "settings": {
@@ -2585,6 +2600,10 @@
         }
       },
       "settings": {
+        "gz_sticky_atc": {
+          "label": "Sticky mobile add-to-cart",
+          "info": "Sticky “Add to cart” button while scrolling the product page on mobile. Uses the real product form."
+        },
         "header": {
           "content": "Media"
         },

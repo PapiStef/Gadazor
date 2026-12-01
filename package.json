@@ -14,7 +14,8 @@
     "preview:nav": "node tools/preview/check-nav.mjs",
     "preview:home": "node tools/preview/check-home.mjs",
     "theme:push:dev": "shopify theme push --path theme --store h7d6-r18mgk-nt.myshopify.com --theme 190503485574",
-    "preview:real": "node tools/preview/check-real.mjs"
+    "preview:real": "node tools/preview/check-real.mjs",
+    "preview:pdp": "node tools/preview/check-pdp.mjs"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

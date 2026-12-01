@@ -1,7 +1,7 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 05 (2026-12-01).
+> Última actualización: fase 06 (2026-12-01).
 
 ## Críticos
 
@@ -17,6 +17,8 @@
 | B-08 | Pasarela de pago sin verificar en Admin | Comerciante | Abierto |
 | B-09 | Envíos México (zonas, tarifas, plazos) sin configurar/verificar; «envío gratis» sin confirmar | Comerciante | Abierto |
 | B-12 | Precios comparativos actuales (botella 882.99 frente a 588.95; rodillera 587.99 frente a 391.95) mostrados como «Oferta»: confirmar que son precios anteriores reales o eliminarlos (PROFECO) | Comerciante | Abierto |
+| B-13 | Las descripciones de los 2 productos dicen «Envío gratis a todo México» y «Garantía de 14 días»: confirmar que el envío gratis está configurado en Envíos y que la garantía figura en la política de reembolsos; si no, quitarlo del texto | Comerciante | Abierto |
+| B-14 | La descripción de la manga dice «La manga de compresión Gadazor» (sugiere fabricación propia): cambiar a «La manga de compresión» salvo que sea marca propia verificada | Comerciante | Abierto |
 | B-10 | Producto oculto con título en inglés en la tienda («Magnetic Water Bottle Holder…»): traducir o retirar antes de mostrarlo | Comerciante | Abierto |
 
 
@@ -32,6 +34,8 @@
 | I-16 | Crear las 6 colecciones de GADAZOR (hoy solo existe `frontpage` «Home page», con nombre en inglés: renombrar u ocultar) | Abierto |
 | I-17 | Completar `private/catalogo-trabajo-NO-IMPORTAR.csv` (12 artículos) antes de importar; nombres es-MX (no «braga»); el artículo 11 no coincide con el candidato | Abierto |
 | I-18 | Repositorio GitHub **público**: valorar hacerlo privado (contiene la configuración del tema y la documentación del negocio) | Abierto |
+| I-19 | Manga: la opción «Color y talla» combina 9 valores; separarla en «Color» y «Talla» en el Admin mejora la elección en móvil | Abierto |
+| I-20 | Crear las definiciones de metafields `gadazor.*` (docs/CATALOG.md §4) y rellenarlas por producto | Abierto |
 | I-15 | Revisar el contenido de las políticas existentes (privacidad, reembolso, términos, envío, contacto, aviso legal) frente a las condiciones reales del proveedor | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
 | I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09). Fase 02: verificado en renderizado local, pendiente en preview real |
