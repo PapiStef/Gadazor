@@ -186,3 +186,14 @@ Tras corregirlos se repitieron todas las pruebas de la fase 02: siguen en verde.
 
 ### Siguiente fase
 **04 — Homepage** (`prompts/04-homepage.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Conexión Shopify y repositorio remoto
+
+| Elemento | Estado (2026-12-01) |
+|---|---|
+| Autorización del usuario | ✅ Concedida para conectar con Shopify y subir a su repositorio Git |
+| Login Shopify CLI (código de dispositivo) | ⏳ Esperando confirmación del usuario en accounts.shopify.com. No hay sesión guardada |
+| Tema de desarrollo | Pendiente. Plan: `shopify theme push --unpublished --theme "GADAZOR dev"` (crea un tema NUEVO no publicado; el tema activo no se toca) |
+| Repositorio GitHub | ⛔ Bloqueado: la sesión no tiene cuenta de GitHub conectada (token no válido) y falta el nombre `usuario/repositorio`. El trabajo solo está en Git local (rama `gadazor/desarrollo`) |
