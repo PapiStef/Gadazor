@@ -467,5 +467,7 @@ export async function renderTemplate(templateName, overrides = {}) {
   }
   const layout = engine.parse(themeFs.readFileSync(path.join(THEME, 'layout/theme.liquid')));
   const html = await engine.render(layout, { content_for_layout: content }, { globals: scope });
-  return { html, missing: [...missingTranslations] };
+  // El módulo de eventos estándar de Shopify vive en su CDN (bloqueado en el simulador): se usa un sustituto local
+  const htmlLocal = html.replaceAll('https://cdn.shopify.com/storefront/standard-events.js', '/__stubs/standard-events.js');
+  return { html: htmlLocal, missing: [...missingTranslations] };
 }

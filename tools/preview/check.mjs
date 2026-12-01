@@ -25,6 +25,7 @@ const server = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   let file = null;
   if (url.startsWith('/assets/')) file = path.join(THEME, 'assets', path.basename(url));
+  else if (url.startsWith('/__stubs/')) file = path.join(ROOT, 'tools/preview/stubs', path.basename(url));
   else if (url.startsWith('/fonts/')) file = path.join(ROOT, 'node_modules/@fontsource', url.slice('/fonts/'.length));
   if (file && !path.resolve(file).startsWith(ROOT)) file = null;
   if (file && fs.existsSync(file)) {

@@ -8,8 +8,8 @@
 | 04 — Homepage | ✅ Completada en local (preview real pendiente) | 2026-12-01 |
 | 05 — Catálogo | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
 | 06 — Producto | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
-| 07 — Carrito | ⏸ Pendiente de autorización del usuario | — |
-| 08 — Confianza | Pendiente | — |
+| 07 — Carrito | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
+| 08 — Confianza | ⏸ Pendiente de autorización del usuario | — |
 | 09 — Rendimiento | Pendiente | — |
 | 10 — Entrega | Pendiente | — |
 
@@ -319,6 +319,45 @@ Todas las secciones nuevas tienen schema con `presets` (se pueden añadir, mover
 
 ### Siguiente fase
 **07 — Carrito** (`prompts/07-carrito.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Fase 07 — Carrito y conversión
+
+### Base reutilizada de Dawn (verificada)
+Cajón de carrito (foco atrapado, Escape, retorno del foco) y página `/cart` con Ajax Cart API (`/cart/add`, `/cart/change`) y Section Rendering API. Además:
+- espera a que terminen los guardados antes de ir al checkout;
+- doble clic en «Agregar» bloqueado con `aria-disabled`;
+- regiones vivas (`role="status"`) y spinner por línea;
+- formulario funcional sin JS;
+- checkout nativo (`name="checkout"`);
+- textos de Shopify: «Total estimado» y «Descuentos y envío calculados en la pantalla de pago».
+
+### Cambios
+| Ruta | Cambio |
+|---|---|
+| `theme/config/settings_data.json` | `cart_type`: notificación → **cajón** |
+| `theme/assets/cart.js` (Dawn) | (1) Línea identificada por su **clave** (`id`) cuando existe, como recomienda Shopify; con una clave caducada Shopify responde 400 sin modificar nada (con el índice se podría modificar otra línea sin avisar). (2) **Peticiones solapadas**: una respuesta obsoleta no se pinta; la lista se desbloquea cuando no queda ninguna en vuelo; al terminar se **resincroniza con el servidor** (`?sections=` + `/cart.js`). (3) **Clave caducada (400)**: mensaje comprensible y resincronización para obtener claves nuevas |
+| `theme/layout/theme.liquid` (Dawn) | `window.cartStrings.gzStaleLine` traducido |
+| `theme/locales/es.json` (Dawn) | Errata: «Tu carrito esta vacío» → «está» |
+| `theme/assets/gadazor.css` §15 | Contraste AA del precio tachado (Dawn: opacity 0.7, señalado por axe), títulos y totales con la tipografía de marca, total de línea sin partir el «$» |
+| `tools/preview/check-cart.mjs` | 24 pruebas contra Shopify real (`npm run preview:cart`) |
+| `tools/preview/stubs/standard-events.js` + `render.mjs`/`serve.mjs`/`check.mjs` | Sustituto local del módulo de eventos estándar del CDN de Shopify (el simulador bloquea recursos externos; con el cajón activo `cart.js` se carga en todas las páginas) |
+
+### Comandos y resultados reales
+| Prueba | Resultado |
+|---|---|
+| `npm run preview:cart` (Shopify real) | 1.ª pasada 19/22: (a) selector de mi prueba (el layout también contiene el título vacío del cajón); (b) **mi protección contra carreras era incorrecta**: descartaba la respuesta «antigua» aunque fuese la última en llegar al servidor → sustituida por resincronización con el servidor; (c) contraste del precio tachado → corregido. Shopify limitó después las peticiones de carrito (HTTP 429) durante unos 20 min; se esperó sin reintentos en bucle. Final **24/24**: vacío (página y cajón); cajón con foco, Escape y retorno del foco; añadir abre el cajón; 2 variantes = 2 líneas; cantidad, contador y subtotal idénticos al servidor; petición por clave; «Total estimado» y envío en el checkout; sin códigos, umbrales, temporizadores ni upsells; eliminar; red lenta (lista bloqueada y spinner); 422 con error en la línea y región viva; fallo de red con mensaje y desbloqueo; **carreras en los dos sentidos** con interfaz, contador y claves = servidor; recarga = servidor; checkout nativo alcanzado sin rellenar nada; móvil sin desbordamiento; sin JS, añadir lleva a `/cart`; axe 0 |
+| Clave de línea (Ajax API real) | Estable al cambiar solo la cantidad. Según shopify.dev, «no es un identificador estable» (cambia con descuentos o propiedades) |
+| Resto de baterías | Tras el sustituto del CDN: snippets 18/18 · navegación 39/39 · portada 43/43 · guía de estilos sin errores JS, axe 0 |
+
+### Limitaciones
+- En la carrera inversa simulada, Shopify rechazó el segundo cambio (400): el tema avisó y mostró el estado real. El cliente debe repetir ese último cambio.
+- No se ha hecho ningún pedido: el pedido de prueba de extremo a extremo depende del comerciante (I-21).
+- El rechazo de la promesa interna de eventos estándar de Dawn ante errores del servidor queda como aviso en la consola, sin efecto visible.
+
+### Siguiente fase
+**08 — Confianza** (`prompts/08-confianza.md`). No se inicia hasta que el usuario lo indique.
 
 ---
 
