@@ -10,7 +10,7 @@
 | Base | **Dawn 16.2.0 oficial** — `github.com/Shopify/dawn`, etiqueta `v16.2.0`, commit `5b0862a30e0f4dd4663d685815b02192263d2efe` (2026-11-16) |
 | Tema en el repo | `theme/` (es lo único que se sube a Shopify) |
 | Herramientas | Shopify CLI 5.1.0 como dependencia **local** (`node_modules/`, no global). Node 22.23, npm 10.9, Git 2.43, Python 3.13 |
-| Control de versiones | Git local. `main` = Dawn intacto; `gadazor/desarrollo` = trabajo de GADAZOR. Sin remoto configurado, sin push |
+| Control de versiones | GitHub `PapiStef/Gadazor`. `main` = Dawn intacto; `gadazor/desarrollo` = trabajo de GADAZOR (se sube al final de cada fase) |
 | Tienda | `h7d6-r18mgk-nt.myshopify.com` (dato de la cuenta del curso, no verificado vía CLI). **Sin sesión de Shopify CLI** |
 | Idioma / mercado | `es` (español neutro Latinoamérica) / México / MXN — la moneda se configura en Shopify, nunca en el tema |
 | Excluido | React/headless, checkout propio, apps, scripts externos, cambios en el tema publicado |
@@ -18,7 +18,7 @@
 ## 2. Árbol real del proyecto
 
 ```
-gadazor-kit/                      ← raíz del proyecto (repo Git)
+gadazor/                          ← raíz del proyecto · repo https://github.com/PapiStef/Gadazor
 ├── CLAUDE.md                     instrucciones permanentes (no editar sin acuerdo)
 ├── README.md                     cómo trabajar con el proyecto
 ├── package.json                  scripts npm + @shopify/cli local

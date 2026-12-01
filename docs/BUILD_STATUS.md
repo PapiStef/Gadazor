@@ -255,7 +255,7 @@ Todas las secciones nuevas tienen schema con `presets` (se pueden añadir, mover
 | Subida | `theme push --unpublished --theme "GADAZOR dev"` → 1.ª subida *partial*: Shopify rechazó `settings_schema.json` porque `theme_author` superaba 25 caracteres (Theme Check no lo detecta) → corregido a «GADAZOR» y resubido con `--theme 190503485574` → **success**, 0 incidencias. Nunca se usó `--publish` ni `--allow-live` |
 | Para volver a subir | `npm run theme:push:dev` (solo apunta al tema de desarrollo por ID) |
 | Preview | https://h7d6-r18mgk-nt.myshopify.com?preview_theme_id=190503485574 · Editor: https://h7d6-r18mgk-nt.myshopify.com/admin/themes/190503485574/editor |
-| Repositorio GitHub | ⛔ Bloqueado: la sesión no tiene cuenta de GitHub conectada (token no válido) y falta el nombre `usuario/repositorio`. El trabajo solo está en Git local (rama `gadazor/desarrollo`) |
+| Repositorio GitHub | ✅ https://github.com/PapiStef/Gadazor (estaba vacío). Ramas: `main` = Dawn 16.2.0 original (base); `gadazor/desarrollo` = todo el trabajo. Antes de subir se buscaron secretos y datos personales en los archivos versionados (ninguno). Corregido después: se había versionado `scripts/__pycache__` (sin datos sensibles), retirado e ignorado. Carpeta local renombrada de `gadazor-kit` a `gadazor` |
 
 ### Verificación en Shopify real (tema GADAZOR dev)
 | Prueba | Resultado |

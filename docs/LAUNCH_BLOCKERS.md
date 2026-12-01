@@ -17,7 +17,7 @@
 | B-08 | Pasarela de pago sin verificar en Admin | Comerciante | Abierto |
 | B-09 | Envíos México (zonas, tarifas, plazos) sin configurar/verificar; «envío gratis» sin confirmar | Comerciante | Abierto |
 | B-10 | Producto oculto con título en inglés en la tienda («Magnetic Water Bottle Holder…»): traducir o retirar antes de mostrarlo | Comerciante | Abierto |
-| B-11 | Repositorio sin copia remota: el contenedor de trabajo es efímero | Comerciante (autorizar remoto) | Abierto |
+
 
 ## Importantes (no bloquean una preview, sí el lanzamiento)
 
@@ -51,3 +51,4 @@
 | # | Pendiente | Cierre |
 |---|---|---|
 | I-07 | Textos por defecto de Dawn en inglés en header/footer | Fase 03: anuncio desactivado con texto en español; titular de suscripción en español |
+| B-11 | Repositorio sin copia remota | Subido a https://github.com/PapiStef/Gadazor (ramas `main` y `gadazor/desarrollo`) |
