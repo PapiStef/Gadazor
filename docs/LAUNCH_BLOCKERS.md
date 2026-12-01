@@ -1,14 +1,14 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 01 (2026-12-01).
+> Última actualización: fase 02 (2026-12-01).
 
 ## Críticos
 
 | # | Bloqueo | Responsable | Estado |
 |---|---|---|---|
 | B-01 | Sin autenticación de Shopify CLI ni tema de desarrollo no publicado: no hay preview real ni pruebas en tienda | Comerciante (autorizar) | Abierto |
-| B-02 | Tema GADAZOR aún sin diseño ni secciones propias (fase 01 = base Dawn) | Desarrollo (fases 02–08) | Abierto |
+| B-02 | Tema GADAZOR incompleto: sistema visual listo (fase 02); faltan navegación, homepage, catálogo, producto, carrito y confianza | Desarrollo (fases 03–08) | Abierto (parcial) |
 | B-03 | Proveedor y condiciones de dropshipping sin confirmar por escrito (tiempos, devoluciones, defectos) | Comerciante | Abierto |
 | B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones | Comerciante | Abierto |
 | B-05 | Datos de contacto y del responsable comercial sin definir | Comerciante | Abierto |
@@ -28,11 +28,16 @@
 | I-03 | Materiales (látex), precauciones y guías de tallas por producto | Abierto |
 | I-04 | Menús principal y de footer configurados en Admin | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
-| I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09) |
+| I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09). Fase 02: verificado en renderizado local, pendiente en preview real |
+| I-07 | Textos por defecto de Dawn en inglés en header/footer («Welcome to our store», «Subscribe to our emails») | Abierto (fase 03) |
+| I-08 | Plantilla `page.gadazor-guia-estilos`: asignarla solo a una página oculta, sin enlazar, o eliminarla antes de lanzar | Abierto |
+| I-09 | Wordmark provisional activo mientras no se suba un logo definitivo (ver I-01) | Abierto |
 
 ## Informativos
 
 - Theme Check: el baseline de Dawn 16.2.0 tiene **0 errores y 9 advertencias** heredadas (ver `reports/theme-check-baseline.txt`). No bloquean; el criterio es no introducir incidencias nuevas.
+- Fase 02: Theme Check sin regresiones (0 errores, 9 advertencias heredadas); axe-core sin violaciones en el renderizado local.
+- Corregido un fallo de accesibilidad heredado de Dawn: el foco era invisible en esquemas oscuros.
 - CLAUDE.md indica idioma `es-MX`; la cuenta del curso indica `es` (neutro). El tema usa `locales/es.json`, válido para ambos. Confirmar el idioma configurado en Admin.
 
 ## Cerrados

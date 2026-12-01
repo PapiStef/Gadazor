@@ -12,3 +12,7 @@ Thumbs.db
 .idea/
 # Salidas temporales de comprobaciones
 reports/tmp/
+
+# Capturas de previsualización (se regeneran con npm run preview:check)
+reports/preview/**/*.png
+reports/theme-check-actual.json

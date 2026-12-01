@@ -106,6 +106,11 @@
   }
 }
 
+/* Cuerpo de texto a 16 px también en móvil (Dawn: 15 px por debajo de 750 px) */
+body.gadazor {
+  font-size: var(--gz-text-md);
+}
+
 /* Títulos editoriales condensados */
 .gadazor :is(h1, h2, .h0, .h1, .h2, .hxl, .hxxl) {
   letter-spacing: var(--gz-tracking-display);
@@ -189,9 +194,11 @@
   transform: translateY(0.1rem);
 }
 
-/* Área táctil mínima de 44 px en la variante terciaria de Dawn (39 px de serie) */
+/* Variante terciaria de Dawn: área táctil de 44 px (39 px de serie) y 14 px de
+   texto, porque a 12 px la fuente condensada en mayúsculas pierde legibilidad */
 .gadazor .button--tertiary {
   min-height: var(--gz-touch-target);
+  font-size: var(--gz-text-sm);
 }
 
 /* Foco de botón: anillo separado del relleno, visible en cualquier esquema */
@@ -484,6 +491,11 @@
 
 .gz-wordmark--accent .gz-wordmark__mark {
   display: inline-block;
+}
+
+/* Dawn atenúa el nombre de la tienda al 75 % en el header; la marca va a color pleno */
+.gadazor .header__heading-link .gz-wordmark {
+  color: rgb(var(--color-foreground));
 }
 
 /* =============================================================

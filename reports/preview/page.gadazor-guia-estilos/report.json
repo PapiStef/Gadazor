@@ -1,0 +1,2396 @@
+{
+  "template": "page.gadazor-guia-estilos",
+  "date": "2026-12-01T20:47:19.194Z",
+  "missingTranslations": [],
+  "viewports": {
+    "360": {
+      "overflow": {
+        "scrollWidth": 360,
+        "viewport": 360,
+        "hasHorizontalScroll": false,
+        "offenders": []
+      },
+      "typography": {
+        "barlowLoaded": true,
+        "interLoaded": true,
+        "h1": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "52px",
+          "transform": "uppercase",
+          "lineHeight": "54.6px"
+        },
+        "body": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "28.8px"
+        },
+        "button": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "16px",
+          "transform": "uppercase",
+          "lineHeight": "19.2px"
+        },
+        "productTitle": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "21.6px"
+        }
+      },
+      "touchTargets": {
+        "checked": 27,
+        "belowMinimum": []
+      }
+    },
+    "390": {
+      "overflow": {
+        "scrollWidth": 390,
+        "viewport": 390,
+        "hasHorizontalScroll": false,
+        "offenders": []
+      },
+      "typography": {
+        "barlowLoaded": true,
+        "interLoaded": true,
+        "h1": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "52px",
+          "transform": "uppercase",
+          "lineHeight": "54.6px"
+        },
+        "body": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "28.8px"
+        },
+        "button": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "16px",
+          "transform": "uppercase",
+          "lineHeight": "19.2px"
+        },
+        "productTitle": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "21.6px"
+        }
+      },
+      "touchTargets": {
+        "checked": 27,
+        "belowMinimum": []
+      },
+      "axe": {
+        "passes": 30,
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 5
+          }
+        ]
+      }
+    },
+    "768": {
+      "overflow": {
+        "scrollWidth": 768,
+        "viewport": 768,
+        "hasHorizontalScroll": false,
+        "offenders": []
+      },
+      "typography": {
+        "barlowLoaded": true,
+        "interLoaded": true,
+        "h1": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "67.6px",
+          "transform": "uppercase",
+          "lineHeight": "70.98px"
+        },
+        "body": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "28.8px"
+        },
+        "button": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "16px",
+          "transform": "uppercase",
+          "lineHeight": "19.2px"
+        },
+        "productTitle": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "21.6px"
+        }
+      },
+      "touchTargets": {
+        "checked": 27,
+        "belowMinimum": []
+      }
+    },
+    "1024": {
+      "overflow": {
+        "scrollWidth": 1024,
+        "viewport": 1024,
+        "hasHorizontalScroll": false,
+        "offenders": []
+      },
+      "typography": {
+        "barlowLoaded": true,
+        "interLoaded": true,
+        "h1": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "67.6px",
+          "transform": "uppercase",
+          "lineHeight": "70.98px"
+        },
+        "body": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "28.8px"
+        },
+        "button": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "16px",
+          "transform": "uppercase",
+          "lineHeight": "19.2px"
+        },
+        "productTitle": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "21.6px"
+        }
+      },
+      "touchTargets": {
+        "checked": 27,
+        "belowMinimum": []
+      }
+    },
+    "1440": {
+      "overflow": {
+        "scrollWidth": 1440,
+        "viewport": 1440,
+        "hasHorizontalScroll": false,
+        "offenders": []
+      },
+      "typography": {
+        "barlowLoaded": true,
+        "interLoaded": true,
+        "h1": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "67.6px",
+          "transform": "uppercase",
+          "lineHeight": "70.98px"
+        },
+        "body": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "28.8px"
+        },
+        "button": {
+          "font": "\"Barlow Condensed\", sans-serif",
+          "weight": "800",
+          "size": "16px",
+          "transform": "uppercase",
+          "lineHeight": "19.2px"
+        },
+        "productTitle": {
+          "font": "Inter, sans-serif",
+          "weight": "400",
+          "size": "16px",
+          "transform": "none",
+          "lineHeight": "21.6px"
+        }
+      },
+      "touchTargets": {
+        "checked": 27,
+        "belowMinimum": []
+      },
+      "axe": {
+        "passes": 30,
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 4
+          }
+        ]
+      }
+    }
+  },
+  "consoleErrors": [],
+  "focus": [
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    }
+  ],
+  "focusControlDawn": [
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 1,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 1.5,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 1,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 1.5,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 1,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 1.5,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 1,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 1.5,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-3",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(16, 18, 20)",
+      "contrast": 1,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 12.52,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-4",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(48, 52, 58)",
+      "contrast": 1.5,
+      "visible": false
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-5",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(200, 250, 50)",
+      "contrast": 15.35,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-1",
+      "el": "gz-link-button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(255, 255, 255)",
+      "contrast": 18.77,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--secondary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    },
+    {
+      "scheme": "color-scheme-2",
+      "el": "button button--tertiary",
+      "outlineColor": "rgb(16, 18, 20)",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "panelBg": "rgb(233, 236, 239)",
+      "contrast": 15.83,
+      "visible": true
+    }
+  ],
+  "reducedMotion": {
+    "buttonTransition": "0s, 0s, 0s",
+    "cardImageTransform": "0s"
+  }
+}

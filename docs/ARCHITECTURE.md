@@ -1,6 +1,6 @@
 # GADAZOR — Arquitectura del proyecto
 
-> Última actualización: fase 01 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
+> Última actualización: fase 02 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
 
 ## 1. Resumen
 
@@ -26,15 +26,22 @@ gadazor-kit/                      ← raíz del proyecto (repo Git)
 ├── .gitignore                    excluye node_modules, .shopify/, .env, tokens
 ├── prompts/                      kit original: README + fases 01–10
 ├── scripts/
-│   └── theme_check_compare.py    compara Theme Check actual vs baseline
+│   ├── theme_check_compare.py    compara Theme Check actual vs baseline
+│   └── gadazor_locales.py        inserta traducciones gadazor.* sin reformatear Dawn
+├── tools/preview/                SOLO desarrollo (no se sube a Shopify)
+│   ├── render.mjs                renderiza el tema real con LiquidJS + objetos Shopify simulados
+│   ├── check.mjs                 Playwright + axe-core: 5 anchos, foco, táctil, reduced motion
+│   └── test-snippets.mjs         pruebas de casos límite de snippets gadazor-*
 ├── reports/
 │   ├── theme-check-baseline.txt  salida legible del baseline (Dawn 16.2.0)
-│   └── theme-check-baseline.json salida JSON del baseline (rutas relativas)
+│   ├── theme-check-baseline.json salida JSON del baseline (rutas relativas)
+│   └── preview/<plantilla>/      summary.txt + report.json (capturas .png ignoradas en Git)
 ├── docs/
 │   ├── ARCHITECTURE.md           este documento
 │   ├── BUILD_STATUS.md           estado por fase, comandos y resultados
 │   ├── LAUNCH_BLOCKERS.md        bloqueos para publicar
-│   └── CONTENT_REQUIREMENTS.md   contenido y datos que debe aportar el comerciante
+│   ├── CONTENT_REQUIREMENTS.md   contenido y datos que debe aportar el comerciante
+│   └── DESIGN_SYSTEM.md          tokens, componentes y reglas (fase 02)
 └── theme/                        tema Shopify (404 archivos, 5,4 MB)
     ├── assets/      191  CSS (65), JS (36), SVG/iconos — Dawn
     ├── config/        2  settings_schema.json (theme_info = GADAZOR), settings_data.json (preset "Dawn")
@@ -46,7 +53,8 @@ gadazor-kit/                      ← raíz del proyecto (repo Git)
     ├── LICENSE.md, README.md, release-notes.md   (Dawn, se conservan)
 ```
 
-Los únicos cambios sobre Dawn en la fase 01 son los metadatos `theme_info` de `config/settings_schema.json` (nombre, versión, autor). Ningún archivo de Liquid, CSS, JS o plantilla se ha modificado.
+Archivos de GADAZOR dentro de `theme/` (fase 02): `assets/gadazor.css`, `snippets/gadazor-{wordmark,tag,message,empty-state}.liquid`, `sections/gadazor-style-guide.liquid`, `templates/page.gadazor-guia-estilos.json`.
+Archivos de Dawn modificados (cambios mínimos y comentados): `config/settings_schema.json` (theme_info + grupo GADAZOR), `config/settings_data.json` (preset GADAZOR), `layout/theme.liquid` y `layout/password.liquid` (carga de `gadazor.css` + clases en `<body>`), `sections/header.liquid` y `sections/main-password-header.liquid` (wordmark cuando no hay logo), `locales/{es,en.default}{,.schema}.json` (bloques `gadazor`).
 
 ## 3. Dónde vive cada componente (plan)
 
@@ -54,9 +62,10 @@ Regla general: **extender Dawn, no reescribirlo**. Las piezas nuevas llevan pref
 
 | Componente | Ubicación | Fase |
 |---|---|---|
-| Tokens de diseño (color, tipografía, espaciado, radios) | `assets/gadazor-tokens.css`, cargado en `layout/theme.liquid` tras `base.css`; colores como **esquemas de color** de Dawn en `settings_data.json` | 02 |
-| Componentes (botones Volt/contorno, etiquetas, estados vacíos, errores) | `assets/gadazor-components.css` + snippets `snippets/gadazor-*.liquid` cuando no baste con los de Dawn (`card-product`, `card-collection`, `price`, `buy-buttons` se reutilizan) | 02 |
-| Wordmark provisional | `snippets/gadazor-wordmark.liquid`, usado solo si `settings.logo` está vacío | 02 |
+| Tokens de diseño y componentes (✅ fase 02) | **Un solo archivo** `assets/gadazor.css` (tokens + componentes; una petición menos), cargado en ambos layouts tras `base.css`; colores editables como **esquemas de color** de Dawn en `settings_data.json`. Ver `docs/DESIGN_SYSTEM.md` | 02 |
+| Etiquetas, mensajes, estados vacíos (✅) | `snippets/gadazor-tag`, `gadazor-message`, `gadazor-empty-state`; cards y precios reutilizan `card-product`, `card-collection`, `price` de Dawn | 02 |
+| Wordmark provisional (✅) | `snippets/gadazor-wordmark.liquid`, renderizado por `header.liquid` y `main-password-header.liquid` solo si `settings.logo` está vacío | 02 |
+| Guía de estilos QA (✅) | `sections/gadazor-style-guide.liquid` + `templates/page.gadazor-guia-estilos.json` (solo `page`, asignar a página oculta) | 02 |
 | Header, menú móvil, búsqueda, carrito | `sections/header.liquid` + `snippets/header-drawer.liquid`, `header-search.liquid`, `cart-icon-bubble` (Dawn), ajustes por schema; grupo `sections/header-group.json` | 03 |
 | Footer | `sections/footer.liquid` + `footer-group.json`; menús desde Admin (`linklists`) | 03 |
 | Homepage | `templates/index.json` + secciones nuevas `sections/gadazor-*.liquid` (hero, categorías, beneficios) junto a secciones Dawn | 04 |
@@ -134,6 +143,10 @@ Prohibido sin permiso explícito: `theme publish`, `push` sin `--unpublished`/`-
 |---|---|---|---|
 | Dawn | 16.2.0 | código del tema | base OS 2.0 oficial |
 | @shopify/cli | 5.1.0 (exacta) | dev, local | Theme Check, preview, push a tema no publicado |
+| liquidjs | 10.31.0 (exacta) | dev | renderizado local para pruebas |
+| axe-core | 4.14.1 (exacta) | dev | auditoría de accesibilidad |
+| @fontsource/barlow-condensed, @fontsource/inter | 5.3.0 (exacta) | dev | fuentes en el renderizado local (en la tienda las sirve Shopify) |
+| Playwright | 1.63 (preinstalado en el entorno, no en package.json) | dev | navegador para pruebas |
 | Python 3 | 3.13 | dev | script de comparación (sin dependencias externas) |
 
 El tema en sí no tiene dependencias de terceros ni scripts externos.
@@ -144,4 +157,6 @@ El tema en sí no tiene dependencias de terceros ni scripts externos.
 2. **Actualizaciones de Dawn**: al no ser un tema de la Theme Store, no se actualiza solo; el prefijo `gadazor-` y los commits pequeños permiten fusionar versiones futuras desde `main`.
 3. **Contenedor efímero**: el repo vive en un contenedor en la nube sin remoto; si no se sube a un repositorio Git, el trabajo se pierde al reciclarse.
 4. **Advertencias heredadas** de Dawn (9) en el baseline; no se corregirán salvo que se toque esos archivos.
+6. **Renderizado local ≠ Shopify**: `tools/preview` emula filtros y objetos; sirve para CSS/marcado/accesibilidad, no para validar lógica de Shopify (variantes, carrito, apps).
+7. **Cambios en archivos de Dawn**: localizados y documentados arriba; revisar en cada actualización de la base.
 5. **Datos de plataforma no verificados** (precios sugeridos, «envío gratis», días de envío) provienen de la cuenta del curso; no se usan en el tema hasta que el comerciante los confirme.
