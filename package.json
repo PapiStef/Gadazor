@@ -11,7 +11,8 @@
     "preview:check": "node tools/preview/check.mjs",
     "test:snippets": "node tools/preview/test-snippets.mjs",
     "locales:sync": "python3 -I scripts/gadazor_locales.py theme",
-    "preview:nav": "node tools/preview/check-nav.mjs"
+    "preview:nav": "node tools/preview/check-nav.mjs",
+    "preview:home": "node tools/preview/check-home.mjs"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

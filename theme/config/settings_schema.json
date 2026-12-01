@@ -173,6 +173,17 @@
         "id": "gz_wordmark_accent",
         "default": true,
         "label": "t:settings_schema.gadazor.settings.gz_wordmark_accent.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.gadazor.settings.header_seo.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "gz_logo_h1_on_home",
+        "default": false,
+        "label": "t:settings_schema.gadazor.settings.gz_logo_h1_on_home.label",
+        "info": "t:settings_schema.gadazor.settings.gz_logo_h1_on_home.info"
       }
     ]
   },

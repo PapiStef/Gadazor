@@ -1,0 +1,335 @@
+{
+  "storefront": {
+    "brand": {
+      "tagline": "Supera tus límites",
+      "tagline_secondary": "Equípate. Entrena. Evoluciona."
+    },
+    "style_guide": {
+      "eyebrow": "Uso interno · QA",
+      "title": "Sistema de diseño",
+      "lead": "Tokens y componentes de GADAZOR aplicados sobre el tema. Revisa cada esquema de color, estado e interacción antes de lanzar.",
+      "internal_note": "Página interna: no enlazar en menús ni mostrar a clientes",
+      "palette": "Paleta",
+      "swatch_carbon": "Fondos oscuros y texto principal",
+      "swatch_volt": "Acento y botón primario. Nunca como texto sobre fondo claro",
+      "swatch_white": "Fondo principal y texto sobre oscuro",
+      "swatch_silver": "Fondos secundarios y separadores",
+      "swatch_graphite": "Footer y superficies oscuras secundarias",
+      "typography": "Tipografía",
+      "eyebrow_sample": "Antetítulo",
+      "heading_sample": "Título de sección",
+      "body_sample": "Texto de ejemplo para revisar la legibilidad del cuerpo de texto: longitud de línea, interlineado y contraste sobre cada fondo.",
+      "body_sample_short": "Texto de ejemplo sobre este esquema de color.",
+      "caption_sample": "Texto auxiliar de ejemplo",
+      "schemes": "Componentes por esquema de color",
+      "scheme_label": "Esquema {{ number }}",
+      "button_primary": "Primario",
+      "button_secondary": "Secundario",
+      "button_disabled": "Deshabilitado",
+      "button_tertiary": "Terciario",
+      "button_link": "Enlace",
+      "tag_outline": "Etiqueta",
+      "tag_subtle": "Suave",
+      "tag_inverse": "Inversa",
+      "tag_accent": "Acento",
+      "messages": "Mensajes",
+      "message_title": "No se pudo completar la acción",
+      "message_error": "Mensaje de error de ejemplo. Explica qué ocurrió y cómo resolverlo.",
+      "message_success": "Mensaje de confirmación de ejemplo.",
+      "message_warning": "Mensaje de aviso de ejemplo.",
+      "message_info": "Mensaje informativo de ejemplo.",
+      "empty_states": "Estado vacío",
+      "empty_title": "No hay resultados",
+      "empty_text": "Ejemplo de estado vacío: indica qué pasó y ofrece una salida.",
+      "empty_secondary": "Buscar",
+      "cards": "Cards de colección y producto",
+      "cards_placeholder_note": "Placeholders de Dawn: elige una colección en el editor para ver productos reales"
+    },
+    "search": {
+      "predictive_error": "No pudimos cargar las sugerencias. Pulsa Intro o el botón de búsqueda para ver todos los resultados."
+    },
+    "footer": {
+      "privacy_link": "Aviso de privacidad",
+      "empty_menu_editor": "Menú sin enlaces: asigna o completa un menú en Tienda online › Navegación. Esta columna no se muestra en la tienda.",
+      "newsletter_hidden_editor": "Suscripción oculta: falta el aviso de privacidad (Configuración › Políticas). Puedes desactivar este requisito en los ajustes del footer."
+    },
+    "home": {
+      "editor_pick_collection": "Elige una colección con productos. Sin ella, esta sección no se muestra en la tienda (este aviso solo se ve en el editor).",
+      "editor_pick_collections": "Elige al menos una colección. Sin colecciones, esta sección no se muestra en la tienda (este aviso solo se ve en el editor).",
+      "editor_placeholder_block": "Bloque sin colección: no se muestra en la tienda",
+      "editor_hero_no_image": "Sin foto: se muestra el fondo gráfico. Sube una imagen con licencia (escritorio y, opcionalmente, móvil).",
+      "editor_info_strip_empty": "Franja sin texto: añade solo datos verificados. Sin texto, la franja no se muestra en la tienda.",
+      "editor_benefits_empty": "Añade un título a cada beneficio. Los bloques sin título no se muestran."
+    }
+  },
+  "settings_schema": {
+    "name": "GADAZOR",
+    "settings": {
+      "header_typography": {
+        "content": "Tipografía de marca"
+      },
+      "gz_heading_uppercase": {
+        "label": "Títulos principales en mayúsculas",
+        "info": "Afecta a los títulos H1 y H2. Los títulos de producto conservan su capitalización."
+      },
+      "header_wordmark": {
+        "content": "Wordmark provisional"
+      },
+      "wordmark_paragraph": {
+        "content": "Si no hay logotipo en Logo, el header muestra el nombre de la tienda como wordmark tipográfico. Al subir un logo, este lo sustituye automáticamente."
+      },
+      "gz_wordmark_accent": {
+        "label": "Mostrar acento diagonal Volt en el wordmark"
+      },
+      "header_seo": {
+        "content": "Estructura de títulos"
+      },
+      "gz_logo_h1_on_home": {
+        "label": "Usar el logo como H1 en la portada",
+        "info": "Desactivado por defecto: el hero GADAZOR ya lleva el H1. Actívalo solo si la portada no tiene un título H1 propio."
+      }
+    }
+  },
+  "sections": {
+    "gadazor_style_guide": {
+      "name": "GADAZOR: guía de estilos (QA)",
+      "settings": {
+        "paragraph": {
+          "content": "Sección interna para revisar el sistema de diseño. Asigna esta plantilla solo a una página oculta y no la enlaces en menús."
+        },
+        "collection": {
+          "label": "Colección para las cards",
+          "info": "Muestra productos reales. Sin colección se ven los placeholders de Dawn."
+        },
+        "image_ratio": {
+          "label": "Proporción de imagen",
+          "options__1": {
+            "label": "Adaptar a la imagen"
+          },
+          "options__2": {
+            "label": "Vertical"
+          },
+          "options__3": {
+            "label": "Cuadrada"
+          }
+        }
+      }
+    },
+    "gadazor_hero": {
+      "name": "GADAZOR: hero",
+      "presets": {
+        "name": "GADAZOR: hero"
+      },
+      "settings": {
+        "image": {
+          "label": "Imagen (escritorio)",
+          "info": "Recomendado: 2400 × 1200 px o mayor, con licencia de uso. Se carga sin lazy load."
+        },
+        "image_mobile": {
+          "label": "Imagen (móvil, opcional)",
+          "info": "Recomendado: 1100 × 1400 px. Si no se elige, se usa la de escritorio."
+        },
+        "overlay_opacity": {
+          "label": "Opacidad del velo sobre la imagen",
+          "info": "Aumenta el contraste del texto. Recomendado: 40 % o más con texto blanco."
+        },
+        "height": {
+          "label": "Altura",
+          "options__1": {
+            "label": "Adaptar a la imagen"
+          },
+          "options__2": {
+            "label": "Baja"
+          },
+          "options__3": {
+            "label": "Media"
+          },
+          "options__4": {
+            "label": "Alta"
+          }
+        },
+        "content_position": {
+          "label": "Posición del contenido",
+          "options__1": {
+            "label": "Izquierda"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "color_scheme": {
+          "info": "Con imagen, usa un esquema de texto claro (Carbon o Grafito)."
+        },
+        "header_text": {
+          "content": "Texto"
+        },
+        "eyebrow": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "heading_tag": {
+          "label": "Nivel del título",
+          "info": "Usa H1 solo en una sección por página (normalmente el hero de la portada)."
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "header_buttons": {
+          "content": "Botones"
+        },
+        "button_label": {
+          "label": "Texto del botón"
+        },
+        "collection": {
+          "label": "Colección del botón",
+          "info": "Sin colección, el botón lleva al catálogo completo."
+        },
+        "secondary_label": {
+          "label": "Texto del botón secundario"
+        },
+        "secondary_link": {
+          "label": "Enlace del botón secundario"
+        }
+      }
+    },
+    "gadazor_categories": {
+      "name": "GADAZOR: categorías",
+      "presets": {
+        "name": "GADAZOR: categorías"
+      },
+      "settings": {
+        "eyebrow": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "columns_desktop": {
+          "label": "Columnas en escritorio",
+          "info": "En móvil siempre se muestran 2 columnas."
+        },
+        "view_all_label": {
+          "label": "Texto del botón «Ver todas»",
+          "info": "Enlaza a la lista de colecciones. Déjalo vacío para ocultarlo."
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Colección",
+          "settings": {
+            "collection": {
+              "label": "Colección"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_editorial": {
+      "name": "GADAZOR: banner editorial",
+      "presets": {
+        "name": "GADAZOR: banner editorial"
+      },
+      "settings": {
+        "image": {
+          "label": "Imagen (opcional)",
+          "info": "Sin imagen se muestra una banda gráfica a todo el ancho."
+        },
+        "image_position": {
+          "label": "Posición de la imagen en escritorio",
+          "options__1": {
+            "label": "Izquierda"
+          },
+          "options__2": {
+            "label": "Derecha"
+          }
+        },
+        "button_link": {
+          "label": "Enlace del botón",
+          "info": "Vacío: lleva al catálogo completo."
+        },
+        "diagonal": {
+          "label": "Borde inferior diagonal",
+          "info": "Solo se aplica a la banda sin imagen."
+        }
+      }
+    },
+    "gadazor_info_strip": {
+      "name": "GADAZOR: franja informativa",
+      "presets": {
+        "name": "GADAZOR: franja informativa"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Solo datos verificados y configurados en Shopify. No anuncies envío gratis, plazos ni garantías que no estén confirmados."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Dato",
+          "settings": {
+            "text": {
+              "label": "Texto",
+              "info": "Vacío: el bloque no se muestra."
+            },
+            "link": {
+              "label": "Enlace (opcional)"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_benefits": {
+      "name": "GADAZOR: beneficios",
+      "presets": {
+        "name": "GADAZOR: beneficios"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Solo afirmaciones demostrables. No prometas resultados deportivos, beneficios médicos ni condiciones no verificadas."
+        }
+      },
+      "icons": {
+        "none": "Ninguno",
+        "lightning": "Rayo",
+        "check": "Marca de verificación",
+        "stopwatch": "Cronómetro",
+        "box": "Caja",
+        "heart": "Corazón",
+        "map_pin": "Ubicación",
+        "truck": "Camión",
+        "lock": "Candado",
+        "return": "Devolución",
+        "chat": "Mensaje"
+      },
+      "blocks": {
+        "benefit": {
+          "name": "Beneficio",
+          "settings": {
+            "icon": {
+              "label": "Icono"
+            },
+            "title": {
+              "label": "Título"
+            },
+            "text": {
+              "label": "Texto"
+            }
+          }
+        }
+      }
+    }
+  },
+  "footer_settings": {
+    "gz_newsletter_consent": {
+      "label": "Texto de consentimiento",
+      "info": "Se muestra bajo el campo de correo. Si existe aviso de privacidad, se añade un enlace automáticamente.",
+      "default": "Al suscribirte aceptas recibir correos con novedades de la tienda. Puedes darte de baja en cualquier momento desde el enlace incluido en cada correo."
+    },
+    "gz_newsletter_require_privacy": {
+      "label": "Mostrar la suscripción solo si existe aviso de privacidad",
+      "info": "Recomendado: la suscripción recoge datos personales (LFPDPPP)."
+    }
+  }
+}

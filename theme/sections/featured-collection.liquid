@@ -1,3 +1,15 @@
+{%- comment -%}
+  GADAZOR: sin colección asignada (o vacía), Dawn mostraba productos de ejemplo
+  también en la tienda pública. Ahora la sección solo se muestra en el editor
+  (con un aviso) hasta que tenga una colección con productos.
+{%- endcomment -%}
+{%- liquid
+  assign gz_fc_empty = false
+  if section.settings.collection == blank or section.settings.collection.all_products_count == 0
+    assign gz_fc_empty = true
+  endif
+-%}
+{%- unless gz_fc_empty and request.design_mode == false -%}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
@@ -73,6 +85,9 @@
     data-id="{{ section.id }}"
   >
     <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
+      {%- if gz_fc_empty -%}
+        <p class="gz-placeholder-note">{{ 'gadazor.home.editor_pick_collection' | t }}</p>
+      {%- endif -%}
       {%- if section.settings.title != blank -%}
         <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           {{ section.settings.title }}
@@ -214,6 +229,8 @@
     {%- endif -%}
   </div>
 </div>
+
+{%- endunless -%}
 
 {% schema %}
 {

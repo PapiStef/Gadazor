@@ -114,6 +114,48 @@ const BASE_LINKLISTS = {
 
 let LINKLISTS = BASE_LINKLISTS;
 
+// ---------- Imágenes, productos y colecciones de PRUEBA (solo simulador) ----------
+export const FIXTURES = path.join(here, 'fixtures');
+function fixtureSvg(name, w, h, label) {
+  fs.mkdirSync(FIXTURES, { recursive: true });
+  const file = path.join(FIXTURES, `${name}.svg`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48 48 0" stroke="#4a4f57" stroke-width="2"/></pattern></defs><rect width="100%" height="100%" fill="#5b6068"/><rect width="100%" height="100%" fill="url(#p)"/><text x="50%" y="50%" text-anchor="middle" font-family="sans-serif" font-size="${Math.round(Math.min(w, h) / 14)}" fill="#e9ecef">[PRUEBA] ${label}</text></svg>`;
+  fs.writeFileSync(file, svg);
+  return { src: `/fixtures/${name}.svg`, width: w, height: h, aspect_ratio: w / h, alt: `[PRUEBA] ${label}`, presentation: { focal_point: '50% 40%' }, toString: () => `/fixtures/${name}.svg` };
+}
+export const TEST_IMAGES = {
+  hero_desktop: () => fixtureSvg('hero-desktop', 2400, 1200, 'Foto hero escritorio'),
+  hero_mobile: () => fixtureSvg('hero-mobile', 1100, 1400, 'Foto hero móvil'),
+  editorial: () => fixtureSvg('editorial', 1600, 1200, 'Foto editorial'),
+  collection: () => fixtureSvg('collection', 800, 800, 'Colección'),
+  product: () => fixtureSvg('product', 800, 800, 'Producto'),
+};
+const mockProduct = (i, opts = {}) => {
+  const img = opts.image ? TEST_IMAGES.product() : null;
+  const price = 100000 + i * 100; // precios ficticios solo para el simulador
+  const variant = { id: 9000 + i, price, compare_at_price: opts.compareAt || null, available: true, title: 'Default Title', unit_price_measurement: null };
+  return {
+    id: 8000 + i, title: `[PRUEBA] Producto ${i}`, handle: `prueba-${i}`, url: `/products/prueba-${i}`, available: true,
+    price, price_min: price, price_max: price, price_varies: false, compare_at_price: opts.compareAt || null, compare_at_price_varies: false,
+    featured_media: img ? { preview_image: img, alt: img.alt, media_type: 'image', aspect_ratio: 1, ...img } : null,
+    media: img ? [{ preview_image: img, alt: img.alt, media_type: 'image', ...img }] : [],
+    selected_or_first_available_variant: variant, variants: [variant], has_only_default_variant: true,
+    metafields: {}, vendor: 'GADAZOR', options: [], quantity_price_breaks_configured: false,
+  };
+};
+const mockCollection = (handle, title, { image = false, products = 0, firstImage = true } = {}) => {
+  const list = Array.from({ length: products }, (_, i) => mockProduct(i + 1, { image: firstImage || i > 0, compareAt: i === 1 ? 150000 : null }));
+  return { id: handle, handle, title: `[PRUEBA] ${title}`, url: `/collections/${handle}`, description: '', featured_image: image ? TEST_IMAGES.collection() : null,
+    products: list, products_count: products, all_products_count: products, toString: () => handle };
+};
+export const TEST_COLLECTIONS = {
+  'entrenamiento-fitness': () => mockCollection('entrenamiento-fitness', 'Entrenamiento y fitness', { image: true, products: 4 }),
+  'soporte-confort': () => mockCollection('soporte-confort', 'Soporte y confort', { image: true, products: 2 }),
+  'tecnologia-deportiva': () => mockCollection('tecnologia-deportiva', 'Tecnología deportiva', { image: false, products: 1 }),
+};
+let COLLECTIONS = {};
+let IMAGES = {};
+
 function globals(settings, extra = {}) {
   return {
     settings,
@@ -201,10 +243,20 @@ export function createEngine() {
     const cls = plain(args)[0] || '';
     return `<svg class="${cls}" viewBox="0 0 525 525" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder ${name}"><rect width="525" height="525" fill="#E9ECEF"/><path d="M0 525 525 0" stroke="#C9CDD2" stroke-width="2"/><text x="50%" y="52%" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#30343A">PLACEHOLDER</text></svg>`;
   });
-  engine.registerFilter('image_url', () => '/assets/square.svg');
+  engine.registerFilter('image_url', (img) => {
+    const src = img?.src || (typeof img === 'string' && img.startsWith('/') ? img : '/assets/square.svg');
+    return { src, img: typeof img === 'object' ? img : null, toString: () => src };
+  });
+  // Emula image_tag: width/height de la imagen original, srcset desde `widths`, atributos extra
   engine.registerFilter('image_tag', (url, ...args) => {
     const h = hash(args);
-    return `<img src="${url}" alt="${h.alt || ''}" class="${h.class || ''}" loading="${h.loading || 'lazy'}" width="${h.width || ''}" height="${h.height || ''}">`;
+    const img = url?.img;
+    const src = String(url);
+    const attrs = { src, alt: h.alt ?? img?.alt ?? '', width: h.width ?? img?.width ?? '', height: h.height ?? img?.height ?? '' };
+    if (h.widths) attrs.srcset = String(h.widths).split(',').map((w) => `${src}?width=${w.trim()} ${w.trim()}w`).join(', ');
+    for (const k of ['sizes', 'class', 'loading', 'fetchpriority', 'style', 'id']) if (h[k] != null) attrs[k] = h[k];
+    const esc = (v) => String(v).replace(/"/g, '&quot;');
+    return `<img ${Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ')}>`;
   });
   const money = (cents) => {
     const n = Number(cents || 0) / 100;
@@ -346,7 +398,9 @@ function sectionSchema(type) {
 
 function resolveSetting(def, value, ctxSettings) {
   if (def?.type === 'link_list') return value ? LINKLISTS[value] || null : null;
-  if (['collection', 'product', 'image_picker', 'video'].includes(def?.type)) return null; // sin catálogo local
+  if (def?.type === 'collection') return (value && COLLECTIONS[value]) || null;
+  if (def?.type === 'image_picker') return (value && IMAGES[value]) || null;
+  if (['product', 'video'].includes(def?.type)) return null; // sin catálogo local
   return value;
 }
 
@@ -395,10 +449,22 @@ export async function renderTemplate(templateName, overrides = {}) {
   const settings = buildSettings();
   Object.assign(settings, overrides.settings || {});
   LINKLISTS = { ...BASE_LINKLISTS, ...(overrides.linklists || {}) };
+  COLLECTIONS = Object.fromEntries(Object.entries(overrides.collections || {}).map(([k, f]) => [k, typeof f === 'function' ? f() : f]));
+  IMAGES = Object.fromEntries(Object.entries(overrides.images || {}).map(([k, f]) => [k, typeof f === 'function' ? f() : f]));
   const scope = globals(settings, overrides);
+  scope.request = { ...scope.request, page_type: templateName.split('.')[0], design_mode: Boolean(overrides.designMode) };
   const tpl = readJson(path.join(THEME, 'templates', `${templateName}.json`));
   let content = '';
-  for (const id of tpl.order) content += await renderSection(engine, scope, id, tpl.sections[id]);
+  for (const id of tpl.order) {
+    const conf = structuredClone(tpl.sections[id]);
+    const ov = overrides.sectionSettings?.[id];
+    if (ov) {
+      Object.assign(conf.settings ||= {}, ov.settings || {});
+      for (const [bid, bs] of Object.entries(ov.blocks || {})) Object.assign(conf.blocks[bid].settings ||= {}, bs);
+      if ('disabled' in ov) conf.disabled = ov.disabled;
+    }
+    content += await renderSection(engine, scope, id, conf);
+  }
   const layout = engine.parse(themeFs.readFileSync(path.join(THEME, 'layout/theme.liquid')));
   const html = await engine.render(layout, { content_for_layout: content }, { globals: scope });
   return { html, missing: [...missingTranslations] };

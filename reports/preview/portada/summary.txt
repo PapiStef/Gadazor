@@ -1,0 +1,45 @@
+✓ H0 360: sin scroll horizontal — 0px
+✓ H0 390: axe sin violaciones
+✓ H0 390: el hero deja ver el inicio del contenido siguiente (≤ 80 % del viewport bajo el header) — 440px
+✓ H0 390: sin scroll horizontal — 0px
+✓ H0 768: sin scroll horizontal — 0px
+✓ H0 1024: sin scroll horizontal — 0px
+✓ H0: sin traducciones faltantes
+✓ H0: un único H1 en la portada, el del hero — SUPERA TUS LÍMITES.
+✓ H0: texto del hero
+✓ H0: CTA del hero al catálogo real (sin colección elegida)
+✓ H0: sin foto → fondo gráfico CSS, sin <img> en el hero
+✓ H0: categorías ocultas al no haber colecciones
+✓ H0: productos destacados ocultos (Dawn mostraba productos de ejemplo)
+✓ H0: franja informativa desactivada
+✓ H0: preguntas frecuentes desactivadas
+✓ H0: banner editorial «Tu movimiento. Tus reglas.» con CTA al catálogo — {"title":"TU MOVIMIENTO. TUS REGLAS.","href":"/collections/all","graphic":true}
+✓ H0: 3 beneficios sin promesas (títulos) — EQUIPO FUNCIONAL | TODO EN UN LUGAR | CHECKOUT DE SHOPIFY
+✓ H0: ningún aviso de placeholder visible en la tienda
+✓ H0: sin reseñas, «más vendidos», envío gratis, garantías ni urgencia
+✓ H0 1440: axe sin violaciones
+✓ H0 1440: sin scroll horizontal — 0px
+✓ H1 (editor): avisos identificables para hero sin foto, categorías y destacados — SIN FOTO: SE MUESTRA EL FONDO GRÁFICO. SUBE UNA IM | ELIGE AL MENOS UNA COLECCIÓN. SIN COLECCIONES, EST | BLOQUE SIN COLECCIÓN: NO SE MUESTRA EN LA TIENDA | BLOQUE SIN COLECCIÓN: NO SE MUESTRA EN LA TIENDA | BLOQUE SIN COLECCIÓN: NO SE MUESTRA EN LA TIENDA | BLOQUE SIN COLECCIÓN: NO SE MUESTRA EN LA TIENDA | BLOQUE SIN COLECCIÓN: NO SE MUESTRA EN LA TIENDA | BLOQUE SIN COLECCIÓN: NO SE MUESTRA EN LA TIENDA | ELIGE UNA COLECCIÓN CON PRODUCTOS. SIN ELLA, ESTA  | SUSCRIPCIÓN OCULTA: FALTA EL AVISO DE PRIVACIDAD (
+✓ H1 (editor): 6 placeholders de categoría identificados
+✓ H1 (editor): destacados visibles con aviso para elegir colección
+✓ H2 390: en móvil se carga la imagen móvil — hero-mobile.svg
+✓ H2 390: categorías en 2 columnas
+✓ H2 390: destacados en 2 columnas
+✓ H2 390: axe sin violaciones
+✓ H2 390: sin scroll horizontal — 0px
+✓ H2: imagen hero sin lazy, fetchpriority=high, sizes=100vw, srcset ≥ 5 anchos, width/height — {"loading":"eager","fp":"high","sizes":"100vw","srcset":9,"w":"2400","h":"1200","pos":"50% 40%"}
+✓ H2: punto focal de la imagen aplicado (object-position) — 50% 40%
+✓ H2: <source> para móvil con media query — (max-width: 749px)
+✓ H2: CTA del hero a la colección elegida
+✓ H2: imagen editorial con lazy load (bajo el primer viewport)
+✓ H2: solo se muestran las 3 categorías con colección — [PRUEBA] ENTRENAMIENTO Y FITNESS | [PRUEBA] SOPORTE Y CONFORT | [PRUEBA] TECNOLOGÍA DEPORTIVA
+✓ H2: categorías en 3 columnas en escritorio
+✓ H2: productos destacados de la colección (4) — 4
+✓ H2: destacados en 4 columnas en escritorio
+✓ H2: badge «Oferta» solo donde hay compare_at_price real (1 producto de prueba) — OFERTA | Oferta
+✓ H2: sin valoraciones (show_rating desactivado)
+✓ H2 1440: axe sin violaciones
+✓ H2 1440: sin scroll horizontal — 0px
+✓ Sin errores de JavaScript
+
+43/43 comprobaciones superadas

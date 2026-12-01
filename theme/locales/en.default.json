@@ -52,6 +52,14 @@
       "privacy_link": "Privacy policy",
       "empty_menu_editor": "Menu without links: assign or complete a menu in Online Store › Navigation. This column is hidden on the storefront.",
       "newsletter_hidden_editor": "Newsletter hidden: the privacy policy is missing (Settings › Policies). You can turn off this requirement in the footer settings."
+    },
+    "home": {
+      "editor_pick_collection": "Choose a collection with products. Without one, this section is hidden on the storefront (this notice only shows in the editor).",
+      "editor_pick_collections": "Choose at least one collection. Without collections, this section is hidden on the storefront (this notice only shows in the editor).",
+      "editor_placeholder_block": "Block without a collection: hidden on the storefront",
+      "editor_hero_no_image": "No photo: the graphic background is shown. Upload a licensed image (desktop and, optionally, mobile).",
+      "editor_info_strip_empty": "Strip without text: add verified facts only. Without text, the strip is hidden on the storefront.",
+      "editor_benefits_empty": "Add a title to each benefit. Blocks without a title are hidden."
     }
   },
   "general": {

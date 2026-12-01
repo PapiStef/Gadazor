@@ -5,8 +5,8 @@
 | 01 — Inicialización y arquitectura | ✅ Completada (local, sin conexión a Shopify) | 2026-12-01 |
 | 02 — Sistema visual y componentes | ✅ Completada (local; preview real pendiente) | 2026-12-01 |
 | 03 — Navegación, header y footer | ✅ Completada en local (preview real: ver «Conexión Shopify») | 2026-12-01 |
-| 04 — Homepage | ⏸ Pendiente de autorización del usuario | — |
-| 05 — Catálogo | Pendiente | — |
+| 04 — Homepage | ✅ Completada en local (preview real pendiente) | 2026-12-01 |
+| 05 — Catálogo | ⏸ Pendiente de autorización del usuario | — |
 | 06 — Producto | Pendiente | — |
 | 07 — Carrito | Pendiente | — |
 | 08 — Confianza | Pendiente | — |
@@ -186,6 +186,62 @@ Tras corregirlos se repitieron todas las pruebas de la fase 02: siguen en verde.
 
 ### Siguiente fase
 **04 — Homepage** (`prompts/04-homepage.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Fase 04 — Homepage editorial
+
+### Estructura de `templates/index.json`
+| Orden | Sección | Tipo | Estado por defecto |
+|---|---|---|---|
+| 1 | Hero «Supera tus límites.» / «Equípate para tu próximo desafío.» | `gadazor-hero` (nueva) | Activa. Sin foto → fondo gráfico CSS |
+| 2 | Franja de información verificable | `gadazor-info-strip` (nueva) | **Desactivada**; 3 bloques sin texto |
+| 3 | Categorías (6 bloques con selector de colección) | `gadazor-categories` (nueva) | Activa; oculta en la tienda hasta asignar colecciones |
+| 4 | Equipo destacado (8 productos, 4 columnas en escritorio y 2 en móvil, sin slider) | `featured-collection` (Dawn + protección) | Activa; oculta en la tienda hasta asignar una colección con productos |
+| 5 | Banner «Tu movimiento. Tus reglas.» + CTA | `gadazor-editorial` (nueva) | Activa; banda Volt con borde diagonal (sin foto) |
+| 6 | Beneficios (3) sin promesas | `gadazor-benefits` (nueva) | Activa; textos pendientes de validación del comerciante |
+| 7 | Preguntas frecuentes | `collapsible-content` (Dawn) | **Desactivada**, sin preguntas (solo respuestas verificadas) |
+| — | Newsletter | footer (fase 03) | Con consentimiento y requisito de aviso de privacidad. No se duplica en la portada |
+
+Todas las secciones nuevas tienen schema con `presets` (se pueden añadir, mover y desactivar desde el editor), `disabled_on` para header y footer, `color_scheme` y espaciado editables, y textos traducibles.
+
+### Archivos
+| Ruta | Cambio |
+|---|---|
+| `theme/sections/gadazor-hero.liquid` | Nueva. `<picture>` con imagen de escritorio + `<source>` móvil; `loading=eager`, `fetchpriority=high`, `sizes=100vw`, 9 anchos y punto focal. Velo configurable (0–90 %). Altura (adaptar, baja, media o alta) con espacio reservado. Posición izquierda o centro. H1 o H2. CTA a la colección elegida o a `routes.all_products_collection_url`. Botón secundario opcional. Sin vídeo |
+| `theme/sections/gadazor-categories.liquid` | Nueva. Hasta 6 bloques de colección con la card nativa `card-collection`. Un bloque vacío se oculta en la tienda y se ve como placeholder identificado en el editor. 2 columnas en móvil y 3 o 4 en escritorio |
+| `theme/sections/gadazor-editorial.liquid` | Nueva. Con imagen: dos columnas (imagen lazy a la izquierda o derecha). Sin imagen: banda gráfica con diagonal opcional. CTA con URL configurable o, por defecto, el catálogo |
+| `theme/sections/gadazor-benefits.liquid`, `gadazor-info-strip.liquid` | Nuevas. Bloques icono + texto; los bloques vacíos se ocultan; la sección se oculta si no queda contenido (aviso en el editor) |
+| `theme/snippets/gadazor-icon.liquid` | Nuevo. Iconos de Dawn con `currentColor`, siempre `aria-hidden` |
+| `theme/sections/featured-collection.liquid` (Dawn) | Sin colección (o con colección vacía), **ya no muestra productos de ejemplo en la tienda pública**: solo en el editor, con aviso |
+| `theme/sections/header.liquid` (Dawn, 4 líneas) | El logo solo es `<h1>` en la portada si se activa `gz_logo_h1_on_home` (desactivado: el hero lleva el H1; antes había dos H1) |
+| `theme/config/settings_schema.json` | Ajuste `gz_logo_h1_on_home` en el grupo GADAZOR |
+| `theme/assets/gadazor.css` | Contorno del botón primario siempre carbón (antes: anillo blanco en el botón carbón sobre Volt). Tile gráfico para colecciones sin imagen. Títulos de card de colección a 19,5 px en móvil. `.gz-edge-diagonal` superpuesto a la sección siguiente. Cabecera y pie de sección compartidos. Iconos |
+| `scripts/locales/gadazor.{es,en}.json` + `scripts/gadazor_locales.py` | Los textos de traducción pasan a archivos JSON de datos; el script los inserta sin reformatear Dawn (refactor verificado: diff nulo) |
+| `tools/preview/render.mjs`, `serve.mjs`, `check-home.mjs` | Colecciones, productos e imágenes **de prueba** (SVG «[PRUEBA]»), `page_type`, `design_mode`, `image_tag` con srcset y dimensiones; 43 comprobaciones de portada |
+
+### Decisiones
+1. **Un solo H1** por portada (el del hero). El logo deja de ser H1 en la portada, con opción para restaurarlo.
+2. **Nada de contenido de ejemplo en la tienda pública**: categorías, destacados, franja y beneficios se ocultan si están vacíos; en el editor muestran avisos identificables.
+3. **Sin foto no hay imagen inventada**: el hero y el banner usan un fondo gráfico CSS. Las colecciones sin imagen usan un tile Carbon con franja Volt.
+4. **Beneficios con afirmaciones comprobables** («Equipo funcional», «Todo en un lugar», «Checkout de Shopify con los métodos que la tienda tenga habilitados»). Requieren validación del comerciante (ver LAUNCH_BLOCKERS).
+5. Destacados con `show_rating` desactivado (no hay reseñas reales) y sin slider automático. El badge «Oferta» solo aparece con un `compare_at_price` real (lógica de Dawn).
+
+### Comandos y resultados reales
+| Prueba | Resultado |
+|---|---|
+| `npm run theme:compare` | 1.ª pasada: **REGRESIÓN** (`MissingRenderSnippetArguments` en el placeholder de categoría) → corregida. Final: **SIN REGRESIONES** |
+| `npm run preview:home` (H0 sin catálogo ni fotos, H1 editor, H2 catálogo de prueba) | **43/43**. Entre ellas: un único H1; CTA a `/collections/all` o a la colección elegida; sin `<img>` en el hero sin foto; secciones vacías ocultas; sin avisos de placeholder en la tienda; sin textos de reseñas, «más vendidos», envío gratis, garantías ni urgencia; hero eager + fetchpriority + 9 anchos + width/height + punto focal; `<source>` móvil (en 390 px carga la imagen móvil); editorial lazy; categorías en 2 columnas (móvil) y 3 (escritorio); destacados en 2 y 4; badge de oferta solo con compare_at; sin scroll horizontal en 360/390/768/1024/1440; axe sin violaciones en 4 estados |
+| Revisión visual de las capturas | Corregidos: anillo blanco del botón sobre Volt; tile de colección sin imagen (texto flotante y palabra partida «TECNOLOGÍ/A»); cuña blanca bajo el borde diagonal; título del hero más grande en móvil; títulos de card de colección más contenidos en móvil |
+| Resto de baterías repetidas | `test:snippets` 12/12 · `preview:check` axe 0 y foco 80/80 · `preview:nav` 39/39 |
+
+### Pendiente / no verificable aquí
+- **Foto del hero y del banner editorial** (con licencia): hasta tenerlas se muestra el fondo gráfico.
+- Asignar colecciones en Personalizar › Portada (categorías y destacados) cuando existan en el Admin.
+- Las capturas en navegador son del **simulador local** (Chromium), no de Shopify. La preview real sigue pendiente del login de Shopify CLI.
+
+### Siguiente fase
+**05 — Catálogo** (`prompts/05-catalogo.md`). No se inicia hasta que el usuario lo indique.
 
 ---
 

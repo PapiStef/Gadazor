@@ -1,7 +1,7 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 03 (2026-12-01).
+> Última actualización: fase 04 (2026-12-01).
 
 ## Críticos
 
@@ -32,6 +32,10 @@
 
 | I-08 | Plantilla `page.gadazor-guia-estilos`: asignarla solo a una página oculta, sin enlazar, o eliminarla antes de lanzar | Abierto |
 | I-09 | Wordmark provisional activo mientras no se suba un logo definitivo (ver I-01) | Abierto |
+| I-10 | Foto del hero (escritorio y móvil) y del banner editorial con licencia: hasta entonces, fondo gráfico | Abierto |
+| I-11 | Validar los textos de «Por qué GADAZOR» (Equipo funcional · Todo en un lugar · Checkout de Shopify) | Abierto |
+| I-12 | Asignar colecciones a las categorías y a «Equipo destacado» en Personalizar › Portada (ocultas mientras estén vacías) | Abierto |
+| I-13 | Preguntas frecuentes: activar solo con respuestas verificadas (sección desactivada y sin preguntas) | Abierto |
 
 ## Informativos
 

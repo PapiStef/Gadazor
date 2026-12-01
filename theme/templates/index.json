@@ -1,75 +1,216 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "gadazor-hero",
+      "settings": {
+        "overlay_opacity": 50,
+        "height": "medium",
+        "content_position": "left",
+        "color_scheme": "scheme-3",
+        "eyebrow": "",
+        "heading": "Supera tus límites.",
+        "heading_tag": "h1",
+        "text": "Equípate para tu próximo desafío.",
+        "button_label": "Explorar equipo",
+        "secondary_label": "",
+        "secondary_link": ""
+      }
+    },
+    "info_strip": {
+      "type": "gadazor-info-strip",
+      "disabled": true,
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "item_1": {
+          "type": "item",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "icon": "lock",
+            "text": "",
+            "link": ""
           }
         },
-        "button": {
-          "type": "buttons",
+        "item_2": {
+          "type": "item",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "icon": "truck",
+            "text": "",
+            "link": ""
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "text": "",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "item_1",
+        "item_2",
+        "item_3"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 16
       }
     },
-    "featured_collection": {
+    "categories": {
+      "type": "gadazor-categories",
+      "blocks": {
+        "cat_1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "cat_2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "cat_3": {
+          "type": "collection",
+          "settings": {}
+        },
+        "cat_4": {
+          "type": "collection",
+          "settings": {}
+        },
+        "cat_5": {
+          "type": "collection",
+          "settings": {}
+        },
+        "cat_6": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5",
+        "cat_6"
+      ],
+      "settings": {
+        "eyebrow": "Categorías",
+        "heading": "Compra por categoría",
+        "columns_desktop": "3",
+        "image_ratio": "square",
+        "view_all_label": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 32
+      }
+    },
+    "featured": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
         "products_to_show": 8,
+        "title": "Equipo destacado",
+        "heading_size": "h1",
+        "show_description": false,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
+        "view_all_style": "outline",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "swipe_on_mobile": false,
+        "padding_top": 32,
+        "padding_bottom": 64
+      }
+    },
+    "editorial": {
+      "type": "gadazor-editorial",
+      "settings": {
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Tu movimiento. Tus reglas.",
+        "text": "<p>Entrena a tu ritmo, en el gimnasio, en la calle o en la montaña.</p>",
+        "button_label": "Ver todo el equipo",
+        "button_link": "",
+        "color_scheme": "scheme-5",
+        "diagonal": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "benefits": {
+      "type": "gadazor-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "lightning",
+            "title": "Equipo funcional",
+            "text": "Accesorios pensados para entrenar, hidratarte, medir tu actividad y salir a rodar."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Todo en un lugar",
+            "text": "Fitness, soporte, tecnología, hidratación, ciclismo y recreación, organizados por categoría."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "lock",
+            "title": "Checkout de Shopify",
+            "text": "Pagas en el checkout de Shopify con los métodos que la tienda tenga habilitados."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Por qué GADAZOR",
+        "columns_desktop": "3",
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "disabled": true,
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "caption": "",
+        "heading": "Preguntas frecuentes",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "info_strip",
+    "categories",
+    "featured",
+    "editorial",
+    "benefits",
+    "faq"
   ]
 }

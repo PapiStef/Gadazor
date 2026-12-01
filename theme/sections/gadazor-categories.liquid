@@ -1,0 +1,206 @@
+{% comment %}
+  GADAZOR — Categorías (hasta 6 colecciones elegidas en el editor)
+  - Reutiliza la card nativa de Dawn (snippets/card-collection).
+  - Bloque sin colección: no se muestra en la tienda; en el editor se ve un
+    placeholder identificado. Si ningún bloque tiene colección, la sección
+    completa se oculta en la tienda.
+  - Rejilla: 2 columnas en móvil, 3 o 4 en escritorio (sin slider automático).
+{% endcomment %}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign gz_valid = 0
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign gz_valid = gz_valid | plus: 1
+    endif
+  endfor
+  assign gz_show = false
+  if gz_valid > 0 or request.design_mode
+    assign gz_show = true
+  endif
+-%}
+
+{%- if gz_show -%}
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="gz-categories color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width section-{{ section.id }}-padding">
+      {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
+        <div class="gz-section-head">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="gz-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="h1 gz-section-head__title">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if gz_valid == 0 -%}
+        <p class="gz-placeholder-note">{{ 'gadazor.home.editor_pick_collections' | t }}</p>
+      {%- endif -%}
+
+      <ul
+        class="grid grid--2-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop contains-card contains-card--collection{% if settings.collection_card_style == 'standard' %} contains-card--standard{% endif %} gz-categories__grid"
+        role="list"
+      >
+        {%- for block in section.blocks -%}
+          {%- if block.settings.collection != blank -%}
+            <li class="grid__item" {{ block.shopify_attributes }}>
+              {%- render 'card-collection',
+                card_collection: block.settings.collection,
+                media_aspect_ratio: section.settings.image_ratio,
+                columns: section.settings.columns_desktop
+              -%}
+            </li>
+          {%- elsif request.design_mode -%}
+            <li class="grid__item gz-categories__placeholder" {{ block.shopify_attributes }}>
+              {%- render 'card-collection',
+                card_collection: nil,
+                media_aspect_ratio: section.settings.image_ratio,
+                columns: section.settings.columns_desktop
+              -%}
+              <p class="gz-placeholder-note">{{ 'gadazor.home.editor_placeholder_block' | t }}</p>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if section.settings.view_all_label != blank -%}
+        <div class="gz-section-foot">
+          <a href="{{ routes.collections_url }}" class="button button--secondary">
+            {{- section.settings.view_all_label | escape -}}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .gz-categories__placeholder .gz-placeholder-note {
+    margin-top: var(--gz-space-2);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.gadazor_categories.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.gadazor_categories.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Compra por categoría",
+      "label": "t:sections.gadazor_categories.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3",
+      "label": "t:sections.gadazor_categories.settings.columns_desktop.label",
+      "info": "t:sections.gadazor_categories.settings.columns_desktop.info"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        { "value": "adapt", "label": "t:sections.gadazor_style_guide.settings.image_ratio.options__1.label" },
+        { "value": "portrait", "label": "t:sections.gadazor_style_guide.settings.image_ratio.options__2.label" },
+        { "value": "square", "label": "t:sections.gadazor_style_guide.settings.image_ratio.options__3.label" }
+      ],
+      "default": "square",
+      "label": "t:sections.gadazor_style_guide.settings.image_ratio.label"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "t:sections.gadazor_categories.settings.view_all_label.label",
+      "info": "t:sections.gadazor_categories.settings.view_all_label.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:sections.gadazor_categories.blocks.collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.gadazor_categories.blocks.collection.settings.collection.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.gadazor_categories.presets.name",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

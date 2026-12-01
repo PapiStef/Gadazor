@@ -1,0 +1,335 @@
+{
+  "storefront": {
+    "brand": {
+      "tagline": "Push your limits",
+      "tagline_secondary": "Gear up. Train. Evolve."
+    },
+    "style_guide": {
+      "eyebrow": "Internal use · QA",
+      "title": "Design system",
+      "lead": "GADAZOR tokens and components applied to the theme. Review every color scheme, state and interaction before launch.",
+      "internal_note": "Internal page: do not link in menus or show to customers",
+      "palette": "Palette",
+      "swatch_carbon": "Dark backgrounds and primary text",
+      "swatch_volt": "Accent and primary button. Never as text on light backgrounds",
+      "swatch_white": "Main background and text on dark",
+      "swatch_silver": "Secondary backgrounds and dividers",
+      "swatch_graphite": "Footer and secondary dark surfaces",
+      "typography": "Typography",
+      "eyebrow_sample": "Eyebrow",
+      "heading_sample": "Section heading",
+      "body_sample": "Sample text to review body copy legibility: line length, line height and contrast on every background.",
+      "body_sample_short": "Sample text on this color scheme.",
+      "caption_sample": "Sample helper text",
+      "schemes": "Components by color scheme",
+      "scheme_label": "Scheme {{ number }}",
+      "button_primary": "Primary",
+      "button_secondary": "Secondary",
+      "button_disabled": "Disabled",
+      "button_tertiary": "Tertiary",
+      "button_link": "Link",
+      "tag_outline": "Label",
+      "tag_subtle": "Subtle",
+      "tag_inverse": "Inverse",
+      "tag_accent": "Accent",
+      "messages": "Messages",
+      "message_title": "The action could not be completed",
+      "message_error": "Sample error message. Explain what happened and how to fix it.",
+      "message_success": "Sample confirmation message.",
+      "message_warning": "Sample warning message.",
+      "message_info": "Sample informational message.",
+      "empty_states": "Empty state",
+      "empty_title": "No results",
+      "empty_text": "Sample empty state: say what happened and offer a way forward.",
+      "empty_secondary": "Search",
+      "cards": "Collection and product cards",
+      "cards_placeholder_note": "Dawn placeholders: pick a collection in the editor to see real products"
+    },
+    "search": {
+      "predictive_error": "We couldn't load suggestions. Press Enter or the search button to see all results."
+    },
+    "footer": {
+      "privacy_link": "Privacy policy",
+      "empty_menu_editor": "Menu without links: assign or complete a menu in Online Store › Navigation. This column is hidden on the storefront.",
+      "newsletter_hidden_editor": "Newsletter hidden: the privacy policy is missing (Settings › Policies). You can turn off this requirement in the footer settings."
+    },
+    "home": {
+      "editor_pick_collection": "Choose a collection with products. Without one, this section is hidden on the storefront (this notice only shows in the editor).",
+      "editor_pick_collections": "Choose at least one collection. Without collections, this section is hidden on the storefront (this notice only shows in the editor).",
+      "editor_placeholder_block": "Block without a collection: hidden on the storefront",
+      "editor_hero_no_image": "No photo: the graphic background is shown. Upload a licensed image (desktop and, optionally, mobile).",
+      "editor_info_strip_empty": "Strip without text: add verified facts only. Without text, the strip is hidden on the storefront.",
+      "editor_benefits_empty": "Add a title to each benefit. Blocks without a title are hidden."
+    }
+  },
+  "settings_schema": {
+    "name": "GADAZOR",
+    "settings": {
+      "header_typography": {
+        "content": "Brand typography"
+      },
+      "gz_heading_uppercase": {
+        "label": "Uppercase main headings",
+        "info": "Applies to H1 and H2 headings. Product titles keep their original casing."
+      },
+      "header_wordmark": {
+        "content": "Provisional wordmark"
+      },
+      "wordmark_paragraph": {
+        "content": "When no logo is set under Logo, the header shows the store name as a typographic wordmark. Uploading a logo replaces it automatically."
+      },
+      "gz_wordmark_accent": {
+        "label": "Show Volt diagonal accent in the wordmark"
+      },
+      "header_seo": {
+        "content": "Heading structure"
+      },
+      "gz_logo_h1_on_home": {
+        "label": "Use the logo as H1 on the homepage",
+        "info": "Off by default: the GADAZOR hero already has the H1. Turn on only if the homepage has no H1 of its own."
+      }
+    }
+  },
+  "sections": {
+    "gadazor_style_guide": {
+      "name": "GADAZOR: style guide (QA)",
+      "settings": {
+        "paragraph": {
+          "content": "Internal section to review the design system. Assign this template only to a hidden page and do not link it in menus."
+        },
+        "collection": {
+          "label": "Collection for cards",
+          "info": "Shows real products. Without a collection, Dawn placeholders are shown."
+        },
+        "image_ratio": {
+          "label": "Image ratio",
+          "options__1": {
+            "label": "Adapt to image"
+          },
+          "options__2": {
+            "label": "Portrait"
+          },
+          "options__3": {
+            "label": "Square"
+          }
+        }
+      }
+    },
+    "gadazor_hero": {
+      "name": "GADAZOR: hero",
+      "presets": {
+        "name": "GADAZOR: hero"
+      },
+      "settings": {
+        "image": {
+          "label": "Image (desktop)",
+          "info": "Recommended: 2400 × 1200 px or larger, licensed. Loaded without lazy loading."
+        },
+        "image_mobile": {
+          "label": "Image (mobile, optional)",
+          "info": "Recommended: 1100 × 1400 px. Falls back to the desktop image."
+        },
+        "overlay_opacity": {
+          "label": "Image overlay opacity",
+          "info": "Improves text contrast. Recommended: 40% or more with white text."
+        },
+        "height": {
+          "label": "Height",
+          "options__1": {
+            "label": "Adapt to image"
+          },
+          "options__2": {
+            "label": "Small"
+          },
+          "options__3": {
+            "label": "Medium"
+          },
+          "options__4": {
+            "label": "Large"
+          }
+        },
+        "content_position": {
+          "label": "Content position",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Center"
+          }
+        },
+        "color_scheme": {
+          "info": "With an image, use a light-text scheme (Carbon or Graphite)."
+        },
+        "header_text": {
+          "content": "Text"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_tag": {
+          "label": "Heading level",
+          "info": "Use H1 in only one section per page (usually the homepage hero)."
+        },
+        "text": {
+          "label": "Text"
+        },
+        "header_buttons": {
+          "content": "Buttons"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "collection": {
+          "label": "Button collection",
+          "info": "Without a collection, the button links to the full catalog."
+        },
+        "secondary_label": {
+          "label": "Secondary button label"
+        },
+        "secondary_link": {
+          "label": "Secondary button link"
+        }
+      }
+    },
+    "gadazor_categories": {
+      "name": "GADAZOR: categories",
+      "presets": {
+        "name": "GADAZOR: categories"
+      },
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "columns_desktop": {
+          "label": "Desktop columns",
+          "info": "Mobile always shows 2 columns."
+        },
+        "view_all_label": {
+          "label": "“View all” button label",
+          "info": "Links to the collections list. Leave empty to hide."
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Collection",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_editorial": {
+      "name": "GADAZOR: editorial banner",
+      "presets": {
+        "name": "GADAZOR: editorial banner"
+      },
+      "settings": {
+        "image": {
+          "label": "Image (optional)",
+          "info": "Without an image, a full-width graphic band is shown."
+        },
+        "image_position": {
+          "label": "Desktop image position",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Right"
+          }
+        },
+        "button_link": {
+          "label": "Button link",
+          "info": "Empty: links to the full catalog."
+        },
+        "diagonal": {
+          "label": "Diagonal bottom edge",
+          "info": "Applies only to the band without an image."
+        }
+      }
+    },
+    "gadazor_info_strip": {
+      "name": "GADAZOR: info strip",
+      "presets": {
+        "name": "GADAZOR: info strip"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Verified facts configured in Shopify only. Do not advertise free shipping, delivery times or guarantees that are not confirmed."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Fact",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "info": "Empty: the block is hidden."
+            },
+            "link": {
+              "label": "Link (optional)"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_benefits": {
+      "name": "GADAZOR: benefits",
+      "presets": {
+        "name": "GADAZOR: benefits"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Provable claims only. Do not promise athletic results, medical benefits or unverified conditions."
+        }
+      },
+      "icons": {
+        "none": "None",
+        "lightning": "Lightning",
+        "check": "Check mark",
+        "stopwatch": "Stopwatch",
+        "box": "Box",
+        "heart": "Heart",
+        "map_pin": "Map pin",
+        "truck": "Truck",
+        "lock": "Lock",
+        "return": "Return",
+        "chat": "Chat"
+      },
+      "blocks": {
+        "benefit": {
+          "name": "Benefit",
+          "settings": {
+            "icon": {
+              "label": "Icon"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    }
+  },
+  "footer_settings": {
+    "gz_newsletter_consent": {
+      "label": "Consent text",
+      "info": "Shown below the email field. A privacy policy link is added automatically when one exists.",
+      "default": "By subscribing you agree to receive emails with store news. You can unsubscribe at any time using the link in every email."
+    },
+    "gz_newsletter_require_privacy": {
+      "label": "Show signup only when a privacy policy exists",
+      "info": "Recommended: the signup collects personal data."
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # GADAZOR — Configuración en el Admin de Shopify
 
 > Lo que el tema **no** puede configurar por sí mismo. Se hace en el Admin de Shopify; el tema lo muestra automáticamente.
-> Última actualización: fase 03 (2026-12-01).
+> Última actualización: fase 04 (2026-12-01).
 
 ## 1. Menús (Tienda online › Navegación)
 
@@ -77,3 +77,17 @@ Si fallan las sugerencias de búsqueda, se muestra un aviso y el formulario sigu
 
 - El tema usa `locales/es.json`. Comprueba en Configuración › Idiomas que el español es el idioma principal publicado.
 - La moneda (MXN) se configura en Configuración › Mercados. El tema nunca fija la moneda.
+
+## 7. Portada (Tienda online › Personalizar › Página de inicio)
+
+| Sección | Qué configurar | Si se deja vacía |
+|---|---|---|
+| GADAZOR: hero | Imagen de escritorio (≥ 2400 × 1200 px) y móvil (≥ 1100 × 1400 px) con licencia, velo, colección del botón | Fondo gráfico Carbon; el botón lleva al catálogo completo |
+| GADAZOR: franja informativa | Solo datos verificados (p. ej. pagos realmente habilitados) | Desactivada / oculta |
+| GADAZOR: categorías | Una colección por bloque (hasta 6) | Oculta en la tienda; placeholders solo en el editor |
+| Equipo destacado | Colección con productos, número de productos y columnas | Oculta en la tienda; aviso solo en el editor |
+| GADAZOR: banner editorial | Imagen opcional, texto y enlace del botón | Banda Volt gráfica; el botón lleva al catálogo |
+| GADAZOR: beneficios | Revisar los 3 textos (deben ser comprobables) | Los bloques sin título se ocultan |
+| Preguntas frecuentes | Activar y añadir filas solo con respuestas reales | Desactivada |
+
+Las secciones se pueden reordenar, ocultar o añadir desde el editor (todas tienen preset).

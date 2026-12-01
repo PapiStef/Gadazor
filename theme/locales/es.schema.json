@@ -18,6 +18,13 @@
         },
         "gz_wordmark_accent": {
           "label": "Mostrar acento diagonal Volt en el wordmark"
+        },
+        "header_seo": {
+          "content": "Estructura de títulos"
+        },
+        "gz_logo_h1_on_home": {
+          "label": "Usar el logo como H1 en la portada",
+          "info": "Desactivado por defecto: el hero GADAZOR ya lleva el H1. Actívalo solo si la portada no tiene un título H1 propio."
         }
       }
     },
@@ -396,6 +403,211 @@
     }
   },
   "sections": {
+    "gadazor_benefits": {
+      "name": "GADAZOR: beneficios",
+      "presets": {
+        "name": "GADAZOR: beneficios"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Solo afirmaciones demostrables. No prometas resultados deportivos, beneficios médicos ni condiciones no verificadas."
+        }
+      },
+      "icons": {
+        "none": "Ninguno",
+        "lightning": "Rayo",
+        "check": "Marca de verificación",
+        "stopwatch": "Cronómetro",
+        "box": "Caja",
+        "heart": "Corazón",
+        "map_pin": "Ubicación",
+        "truck": "Camión",
+        "lock": "Candado",
+        "return": "Devolución",
+        "chat": "Mensaje"
+      },
+      "blocks": {
+        "benefit": {
+          "name": "Beneficio",
+          "settings": {
+            "icon": {
+              "label": "Icono"
+            },
+            "title": {
+              "label": "Título"
+            },
+            "text": {
+              "label": "Texto"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_info_strip": {
+      "name": "GADAZOR: franja informativa",
+      "presets": {
+        "name": "GADAZOR: franja informativa"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Solo datos verificados y configurados en Shopify. No anuncies envío gratis, plazos ni garantías que no estén confirmados."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Dato",
+          "settings": {
+            "text": {
+              "label": "Texto",
+              "info": "Vacío: el bloque no se muestra."
+            },
+            "link": {
+              "label": "Enlace (opcional)"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_editorial": {
+      "name": "GADAZOR: banner editorial",
+      "presets": {
+        "name": "GADAZOR: banner editorial"
+      },
+      "settings": {
+        "image": {
+          "label": "Imagen (opcional)",
+          "info": "Sin imagen se muestra una banda gráfica a todo el ancho."
+        },
+        "image_position": {
+          "label": "Posición de la imagen en escritorio",
+          "options__1": {
+            "label": "Izquierda"
+          },
+          "options__2": {
+            "label": "Derecha"
+          }
+        },
+        "button_link": {
+          "label": "Enlace del botón",
+          "info": "Vacío: lleva al catálogo completo."
+        },
+        "diagonal": {
+          "label": "Borde inferior diagonal",
+          "info": "Solo se aplica a la banda sin imagen."
+        }
+      }
+    },
+    "gadazor_categories": {
+      "name": "GADAZOR: categorías",
+      "presets": {
+        "name": "GADAZOR: categorías"
+      },
+      "settings": {
+        "eyebrow": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "columns_desktop": {
+          "label": "Columnas en escritorio",
+          "info": "En móvil siempre se muestran 2 columnas."
+        },
+        "view_all_label": {
+          "label": "Texto del botón «Ver todas»",
+          "info": "Enlaza a la lista de colecciones. Déjalo vacío para ocultarlo."
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Colección",
+          "settings": {
+            "collection": {
+              "label": "Colección"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_hero": {
+      "name": "GADAZOR: hero",
+      "presets": {
+        "name": "GADAZOR: hero"
+      },
+      "settings": {
+        "image": {
+          "label": "Imagen (escritorio)",
+          "info": "Recomendado: 2400 × 1200 px o mayor, con licencia de uso. Se carga sin lazy load."
+        },
+        "image_mobile": {
+          "label": "Imagen (móvil, opcional)",
+          "info": "Recomendado: 1100 × 1400 px. Si no se elige, se usa la de escritorio."
+        },
+        "overlay_opacity": {
+          "label": "Opacidad del velo sobre la imagen",
+          "info": "Aumenta el contraste del texto. Recomendado: 40 % o más con texto blanco."
+        },
+        "height": {
+          "label": "Altura",
+          "options__1": {
+            "label": "Adaptar a la imagen"
+          },
+          "options__2": {
+            "label": "Baja"
+          },
+          "options__3": {
+            "label": "Media"
+          },
+          "options__4": {
+            "label": "Alta"
+          }
+        },
+        "content_position": {
+          "label": "Posición del contenido",
+          "options__1": {
+            "label": "Izquierda"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "color_scheme": {
+          "info": "Con imagen, usa un esquema de texto claro (Carbon o Grafito)."
+        },
+        "header_text": {
+          "content": "Texto"
+        },
+        "eyebrow": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "heading_tag": {
+          "label": "Nivel del título",
+          "info": "Usa H1 solo en una sección por página (normalmente el hero de la portada)."
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "header_buttons": {
+          "content": "Botones"
+        },
+        "button_label": {
+          "label": "Texto del botón"
+        },
+        "collection": {
+          "label": "Colección del botón",
+          "info": "Sin colección, el botón lleva al catálogo completo."
+        },
+        "secondary_label": {
+          "label": "Texto del botón secundario"
+        },
+        "secondary_link": {
+          "label": "Enlace del botón secundario"
+        }
+      }
+    },
     "gadazor_style_guide": {
       "name": "GADAZOR: guía de estilos (QA)",
       "settings": {

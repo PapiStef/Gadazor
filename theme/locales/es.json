@@ -52,6 +52,14 @@
       "privacy_link": "Aviso de privacidad",
       "empty_menu_editor": "Menú sin enlaces: asigna o completa un menú en Tienda online › Navegación. Esta columna no se muestra en la tienda.",
       "newsletter_hidden_editor": "Suscripción oculta: falta el aviso de privacidad (Configuración › Políticas). Puedes desactivar este requisito en los ajustes del footer."
+    },
+    "home": {
+      "editor_pick_collection": "Elige una colección con productos. Sin ella, esta sección no se muestra en la tienda (este aviso solo se ve en el editor).",
+      "editor_pick_collections": "Elige al menos una colección. Sin colecciones, esta sección no se muestra en la tienda (este aviso solo se ve en el editor).",
+      "editor_placeholder_block": "Bloque sin colección: no se muestra en la tienda",
+      "editor_hero_no_image": "Sin foto: se muestra el fondo gráfico. Sube una imagen con licencia (escritorio y, opcionalmente, móvil).",
+      "editor_info_strip_empty": "Franja sin texto: añade solo datos verificados. Sin texto, la franja no se muestra en la tienda.",
+      "editor_benefits_empty": "Añade un título a cada beneficio. Los bloques sin título no se muestran."
     }
   },
   "general": {

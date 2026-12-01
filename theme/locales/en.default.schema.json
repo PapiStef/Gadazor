@@ -18,6 +18,13 @@
         },
         "gz_wordmark_accent": {
           "label": "Show Volt diagonal accent in the wordmark"
+        },
+        "header_seo": {
+          "content": "Heading structure"
+        },
+        "gz_logo_h1_on_home": {
+          "label": "Use the logo as H1 on the homepage",
+          "info": "Off by default: the GADAZOR hero already has the H1. Turn on only if the homepage has no H1 of its own."
         }
       }
     },
@@ -396,6 +403,211 @@
     }
   },
   "sections": {
+    "gadazor_benefits": {
+      "name": "GADAZOR: benefits",
+      "presets": {
+        "name": "GADAZOR: benefits"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Provable claims only. Do not promise athletic results, medical benefits or unverified conditions."
+        }
+      },
+      "icons": {
+        "none": "None",
+        "lightning": "Lightning",
+        "check": "Check mark",
+        "stopwatch": "Stopwatch",
+        "box": "Box",
+        "heart": "Heart",
+        "map_pin": "Map pin",
+        "truck": "Truck",
+        "lock": "Lock",
+        "return": "Return",
+        "chat": "Chat"
+      },
+      "blocks": {
+        "benefit": {
+          "name": "Benefit",
+          "settings": {
+            "icon": {
+              "label": "Icon"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_info_strip": {
+      "name": "GADAZOR: info strip",
+      "presets": {
+        "name": "GADAZOR: info strip"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Verified facts configured in Shopify only. Do not advertise free shipping, delivery times or guarantees that are not confirmed."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Fact",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "info": "Empty: the block is hidden."
+            },
+            "link": {
+              "label": "Link (optional)"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_editorial": {
+      "name": "GADAZOR: editorial banner",
+      "presets": {
+        "name": "GADAZOR: editorial banner"
+      },
+      "settings": {
+        "image": {
+          "label": "Image (optional)",
+          "info": "Without an image, a full-width graphic band is shown."
+        },
+        "image_position": {
+          "label": "Desktop image position",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Right"
+          }
+        },
+        "button_link": {
+          "label": "Button link",
+          "info": "Empty: links to the full catalog."
+        },
+        "diagonal": {
+          "label": "Diagonal bottom edge",
+          "info": "Applies only to the band without an image."
+        }
+      }
+    },
+    "gadazor_categories": {
+      "name": "GADAZOR: categories",
+      "presets": {
+        "name": "GADAZOR: categories"
+      },
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "columns_desktop": {
+          "label": "Desktop columns",
+          "info": "Mobile always shows 2 columns."
+        },
+        "view_all_label": {
+          "label": "“View all” button label",
+          "info": "Links to the collections list. Leave empty to hide."
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Collection",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_hero": {
+      "name": "GADAZOR: hero",
+      "presets": {
+        "name": "GADAZOR: hero"
+      },
+      "settings": {
+        "image": {
+          "label": "Image (desktop)",
+          "info": "Recommended: 2400 × 1200 px or larger, licensed. Loaded without lazy loading."
+        },
+        "image_mobile": {
+          "label": "Image (mobile, optional)",
+          "info": "Recommended: 1100 × 1400 px. Falls back to the desktop image."
+        },
+        "overlay_opacity": {
+          "label": "Image overlay opacity",
+          "info": "Improves text contrast. Recommended: 40% or more with white text."
+        },
+        "height": {
+          "label": "Height",
+          "options__1": {
+            "label": "Adapt to image"
+          },
+          "options__2": {
+            "label": "Small"
+          },
+          "options__3": {
+            "label": "Medium"
+          },
+          "options__4": {
+            "label": "Large"
+          }
+        },
+        "content_position": {
+          "label": "Content position",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Center"
+          }
+        },
+        "color_scheme": {
+          "info": "With an image, use a light-text scheme (Carbon or Graphite)."
+        },
+        "header_text": {
+          "content": "Text"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_tag": {
+          "label": "Heading level",
+          "info": "Use H1 in only one section per page (usually the homepage hero)."
+        },
+        "text": {
+          "label": "Text"
+        },
+        "header_buttons": {
+          "content": "Buttons"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "collection": {
+          "label": "Button collection",
+          "info": "Without a collection, the button links to the full catalog."
+        },
+        "secondary_label": {
+          "label": "Secondary button label"
+        },
+        "secondary_link": {
+          "label": "Secondary button link"
+        }
+      }
+    },
     "gadazor_style_guide": {
       "name": "GADAZOR: style guide (QA)",
       "settings": {

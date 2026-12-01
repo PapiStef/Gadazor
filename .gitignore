@@ -17,3 +17,6 @@ reports/tmp/
 reports/preview/**/*.png
 reports/theme-check-actual.json
 reports/preview/capturas-fase-02/
+
+# Imágenes de prueba generadas por el simulador
+tools/preview/fixtures/

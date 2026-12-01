@@ -175,9 +175,13 @@ body.gadazor {
   font-size: var(--gz-text-md);
 }
 
-/* Contorno del primario (Dawn lo oculta cuando el borde está al 100 %) */
+/* Contorno del primario, siempre carbón: se ve donde hace falta (Volt sobre
+   blanco o plata) y es invisible donde no (sobre carbón, o en el botón carbón
+   del esquema Volt). Con el color de la etiqueta salía un anillo blanco en
+   el botón carbón sobre Volt. */
 .gadazor .button:not(.button--secondary):not(.button--tertiary)::after {
-  --border-opacity: 1;
+  box-shadow: 0 0 0 calc(var(--buttons-border-width) + var(--border-offset)) rgb(var(--gz-carbon)),
+    0 0 0 var(--buttons-border-width) rgba(var(--color-button), var(--alpha-button-background));
 }
 
 /* Hover: velo del color del texto del botón (oscurece Volt, aclara carbón) */
@@ -308,10 +312,53 @@ body.gadazor {
 
 .gadazor .collection-card-wrapper .card__heading,
 .gadazor .collection-list .card__heading {
-  font-size: calc(var(--font-heading-scale) * 2rem);
+  font-size: calc(var(--font-heading-scale) * 1.5rem);
   letter-spacing: var(--gz-tracking-display);
   line-height: 1.05;
   text-transform: uppercase;
+}
+
+@media screen and (min-width: 750px) {
+  .gadazor .collection-card-wrapper .card__heading,
+  .gadazor .collection-list .card__heading {
+    font-size: calc(var(--font-heading-scale) * 2rem);
+  }
+}
+
+/* Colección sin imagen (Dawn: solo texto flotante) → tile gráfico Carbon con
+   acento Volt, para que la rejilla mantenga forma mientras no haya fotos */
+.gadazor .collection-card-wrapper .card--text .card__inner {
+  --color-background: var(--gz-carbon);
+  --color-foreground: var(--gz-white);
+  /* Franja diagonal Volt como fondo (los pseudoelementos de .card__inner los usa Dawn) */
+  background-color: rgb(var(--gz-carbon));
+  background-image: linear-gradient(
+    104deg,
+    transparent 80%,
+    rgb(var(--gz-volt)) 80%,
+    rgb(var(--gz-volt)) 90%,
+    transparent 90%
+  );
+  border-radius: var(--gz-radius-sm);
+  overflow: hidden;
+}
+
+.gadazor .collection-card-wrapper .card--text .card__content {
+  justify-content: flex-start;
+  padding: var(--gz-space-4);
+  padding-right: 24%;
+  text-align: left;
+}
+
+.gadazor .collection-card-wrapper .card--text .card__heading {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.gadazor .collection-card-wrapper .card--text .card__heading,
+.gadazor .collection-card-wrapper .card--text .card__heading a {
+  color: rgb(var(--gz-white));
 }
 
 .gadazor .product-card-wrapper .card__heading {
@@ -525,8 +572,13 @@ body.gadazor {
   transform: skewX(var(--gz-skew));
 }
 
-/* Borde inferior diagonal muy contenido para bloques de color */
+/* Borde inferior diagonal muy contenido para bloques de color.
+   Se superpone a la sección siguiente (margen negativo + z-index) para que el
+   corte deje ver su color y no el fondo de la página. */
 .gz-edge-diagonal {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(var(--gz-diagonal-depth) * -1);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--gz-diagonal-depth)), 0 100%);
   padding-bottom: calc(var(--gz-diagonal-depth) + var(--gz-space-5));
 }
@@ -690,4 +742,43 @@ body.gadazor {
   color: rgb(var(--color-foreground));
   text-decoration: underline;
   text-underline-offset: 0.2rem;
+}
+
+/* =============================================================
+   12. Portada: cabecera y pie de sección compartidos (fase 04)
+   ============================================================= */
+.gz-section-head {
+  margin-bottom: var(--gz-space-6);
+  max-width: 72rem;
+}
+
+.gz-section-head__title {
+  margin: 0;
+}
+
+.gz-section-head--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.gz-section-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--gz-space-6);
+}
+
+/* Icono decorativo (snippets/gadazor-icon) */
+.gz-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  color: rgb(var(--color-foreground));
+}
+
+.gz-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
 }

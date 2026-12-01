@@ -1,0 +1,407 @@
+{% comment %}
+  GADAZOR — Hero de portada
+  - Imagen de escritorio + imagen opcional para móvil (<picture>), sin lazy load,
+    con fetchpriority alto, tamaños responsivos y espacio reservado.
+  - Sin imagen: fondo gráfico CSS neutro (Carbon + acento diagonal) con el texto funcional.
+  - CTA principal: colección elegida o, si no hay, el catálogo completo (ruta nativa).
+  - Sin vídeo ni autoplay.
+{% endcomment %}
+{%- liquid
+  assign gz_img_desktop = section.settings.image | default: section.settings.image_mobile
+  assign gz_img_mobile = section.settings.image_mobile
+  assign gz_has_image = false
+  if gz_img_desktop != blank
+    assign gz_has_image = true
+  endif
+
+  assign gz_cta_url = routes.all_products_collection_url
+  if section.settings.collection != blank
+    assign gz_cta_url = section.settings.collection.url
+  endif
+
+  assign gz_heading_tag = 'h1'
+  if section.settings.heading_tag == 'h2'
+    assign gz_heading_tag = 'h2'
+  endif
+-%}
+
+{%- style -%}
+  #GzHero-{{ section.id }} {
+    --gz-hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  }
+  {%- if section.settings.height == 'adapt' and gz_has_image -%}
+    #GzHero-{{ section.id }} .gz-hero__media {
+      aspect-ratio: {{ gz_img_desktop.aspect_ratio }};
+    }
+    {%- if gz_img_mobile != blank -%}
+      @media screen and (max-width: 749px) {
+        #GzHero-{{ section.id }} .gz-hero__media {
+          aspect-ratio: {{ gz_img_mobile.aspect_ratio }};
+        }
+      }
+    {%- endif -%}
+  {%- endif -%}
+{%- endstyle -%}
+
+<section
+  id="GzHero-{{ section.id }}"
+  class="gz-hero gz-hero--{{ section.settings.height }} gz-hero--{{ section.settings.content_position }}{% unless gz_has_image %} gz-hero--graphic{% endunless %} color-{{ section.settings.color_scheme }} gradient"
+  aria-labelledby="GzHeroTitle-{{ section.id }}"
+>
+  <div class="gz-hero__media">
+    {%- if gz_has_image -%}
+      <picture>
+        {%- if gz_img_mobile != blank and section.settings.image != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="
+              {%- if gz_img_mobile.width >= 375 -%}{{ gz_img_mobile | image_url: width: 375 }} 375w,{%- endif -%}
+              {%- if gz_img_mobile.width >= 550 -%}{{ gz_img_mobile | image_url: width: 550 }} 550w,{%- endif -%}
+              {%- if gz_img_mobile.width >= 750 -%}{{ gz_img_mobile | image_url: width: 750 }} 750w,{%- endif -%}
+              {%- if gz_img_mobile.width >= 1100 -%}{{ gz_img_mobile | image_url: width: 1100 }} 1100w,{%- endif -%}
+              {{ gz_img_mobile | image_url }} {{ gz_img_mobile.width }}w
+            "
+            sizes="100vw"
+            width="{{ gz_img_mobile.width }}"
+            height="{{ gz_img_mobile.height }}"
+          >
+        {%- endif -%}
+        {%- liquid
+          assign gz_focal = gz_img_desktop.presentation.focal_point | default: 'center center'
+          assign gz_alt = gz_img_desktop.alt | escape
+          assign gz_style = 'object-position: ' | append: gz_focal
+        -%}
+        {{
+          gz_img_desktop
+          | image_url: width: 3000
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            sizes: '100vw',
+            widths: '375, 550, 750, 1100, 1500, 1780, 2000, 2500, 3000',
+            class: 'gz-hero__image',
+            alt: gz_alt,
+            style: gz_style
+        }}
+      </picture>
+      <span class="gz-hero__overlay" aria-hidden="true"></span>
+    {%- else -%}
+      <span class="gz-hero__graphic" aria-hidden="true"></span>
+    {%- endif -%}
+  </div>
+
+  <div class="gz-hero__content page-width">
+    <div class="gz-hero__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="gz-eyebrow gz-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <{{ gz_heading_tag }} id="GzHeroTitle-{{ section.id }}" class="gz-hero__title">
+        {{- section.settings.heading | escape -}}
+      </{{ gz_heading_tag }}>
+      {%- if section.settings.text != blank -%}
+        <p class="gz-hero__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank or section.settings.secondary_label != blank -%}
+        <div class="gz-hero__actions">
+          {%- if section.settings.button_label != blank -%}
+            <a href="{{ gz_cta_url }}" class="button">{{ section.settings.button_label | escape }}</a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+            <a href="{{ section.settings.secondary_link }}" class="button button--secondary">
+              {{- section.settings.secondary_label | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if request.design_mode and gz_has_image == false -%}
+        <p class="gz-placeholder-note">{{ 'gadazor.home.editor_hero_no_image' | t }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .gz-hero {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .gz-hero > * {
+    grid-area: 1 / 1;
+  }
+
+  .gz-hero--small { min-height: 36rem; }
+  .gz-hero--medium { min-height: 44rem; }
+  .gz-hero--large { min-height: 52rem; }
+
+  @media screen and (min-width: 750px) {
+    .gz-hero--small { min-height: 44rem; }
+    .gz-hero--medium { min-height: 56rem; }
+    .gz-hero--large { min-height: 72rem; }
+  }
+
+  /* Sin imagen, «adaptar» usa la altura mediana */
+  .gz-hero--adapt.gz-hero--graphic { min-height: 44rem; }
+
+  @media screen and (min-width: 750px) {
+    .gz-hero--adapt.gz-hero--graphic { min-height: 56rem; }
+  }
+
+  .gz-hero__media {
+    position: relative;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gz-hero__media picture,
+  .gz-hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gz-hero__image {
+    object-fit: cover;
+  }
+
+  .gz-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(var(--gz-carbon), var(--gz-hero-overlay));
+  }
+
+  /* Fondo gráfico neutro (sin foto): rejilla tenue + franja diagonal Volt */
+  .gz-hero__graphic {
+    position: absolute;
+    inset: 0;
+    background-color: rgb(var(--color-background));
+    background-image: linear-gradient(rgba(var(--color-foreground), 0.05) 0.1rem, transparent 0.1rem),
+      linear-gradient(90deg, rgba(var(--color-foreground), 0.05) 0.1rem, transparent 0.1rem);
+    background-size: 4.8rem 4.8rem;
+  }
+
+  .gz-hero__graphic::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    right: 8%;
+    width: clamp(4rem, 9vw, 14rem);
+    background-color: rgb(var(--gz-volt));
+    transform: skewX(var(--gz-skew));
+  }
+
+  @media screen and (max-width: 749px) {
+    .gz-hero__graphic::after {
+      right: -2rem;
+      width: 6.4rem;
+      opacity: 0.9;
+    }
+  }
+
+  .gz-hero__content {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    padding-top: var(--gz-space-8);
+    padding-bottom: var(--gz-space-7);
+  }
+
+  @media screen and (min-width: 750px) {
+    .gz-hero__content {
+      align-items: center;
+      padding-top: var(--gz-space-8);
+      padding-bottom: var(--gz-space-8);
+    }
+  }
+
+  .gz-hero__inner {
+    max-width: 72rem;
+  }
+
+  .gz-hero--center .gz-hero__content {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gz-hero--center .gz-hero__actions {
+    justify-content: center;
+  }
+
+  /* Deja libre la franja diagonal en el fondo gráfico */
+  .gz-hero--graphic .gz-hero__inner {
+    padding-right: 6rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .gz-hero--graphic .gz-hero__inner {
+      padding-right: 0;
+      max-width: min(72rem, 70%);
+    }
+  }
+
+  .gz-hero__title {
+    margin: 0;
+    font-size: clamp(5.2rem, 13vw, 11.2rem);
+    line-height: 0.95;
+    letter-spacing: var(--gz-tracking-display);
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground));
+  }
+
+  .gz-hero__text {
+    margin: var(--gz-space-4) 0 0;
+    max-width: 48rem;
+    font-size: var(--gz-text-lg);
+    line-height: 1.5;
+    color: rgb(var(--color-foreground));
+  }
+
+  .gz-hero--center .gz-hero__text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .gz-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gz-space-3);
+    margin-top: var(--gz-space-6);
+  }
+
+  .gz-hero .gz-placeholder-note {
+    margin-top: var(--gz-space-5);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.gadazor_hero.name",
+  "tag": "div",
+  "class": "section gz-hero-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.gadazor_hero.settings.image.label",
+      "info": "t:sections.gadazor_hero.settings.image.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.gadazor_hero.settings.image_mobile.label",
+      "info": "t:sections.gadazor_hero.settings.image_mobile.info"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 10,
+      "unit": "%",
+      "default": 50,
+      "label": "t:sections.gadazor_hero.settings.overlay_opacity.label",
+      "info": "t:sections.gadazor_hero.settings.overlay_opacity.info"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "options": [
+        { "value": "adapt", "label": "t:sections.gadazor_hero.settings.height.options__1.label" },
+        { "value": "small", "label": "t:sections.gadazor_hero.settings.height.options__2.label" },
+        { "value": "medium", "label": "t:sections.gadazor_hero.settings.height.options__3.label" },
+        { "value": "large", "label": "t:sections.gadazor_hero.settings.height.options__4.label" }
+      ],
+      "default": "medium",
+      "label": "t:sections.gadazor_hero.settings.height.label"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "options": [
+        { "value": "left", "label": "t:sections.gadazor_hero.settings.content_position.options__1.label" },
+        { "value": "center", "label": "t:sections.gadazor_hero.settings.content_position.options__2.label" }
+      ],
+      "default": "left",
+      "label": "t:sections.gadazor_hero.settings.content_position.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.gadazor_hero.settings.color_scheme.info",
+      "default": "scheme-3"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.gadazor_hero.settings.header_text.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.gadazor_hero.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Supera tus límites.",
+      "label": "t:sections.gadazor_hero.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1",
+      "label": "t:sections.gadazor_hero.settings.heading_tag.label",
+      "info": "t:sections.gadazor_hero.settings.heading_tag.info"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "default": "Equípate para tu próximo desafío.",
+      "label": "t:sections.gadazor_hero.settings.text.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.gadazor_hero.settings.header_buttons.content"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Explorar equipo",
+      "label": "t:sections.gadazor_hero.settings.button_label.label"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.gadazor_hero.settings.collection.label",
+      "info": "t:sections.gadazor_hero.settings.collection.info"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "t:sections.gadazor_hero.settings.secondary_label.label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "t:sections.gadazor_hero.settings.secondary_link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.gadazor_hero.presets.name"
+    }
+  ]
+}
+{% endschema %}

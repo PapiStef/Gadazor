@@ -1,6 +1,6 @@
 # GADAZOR — Arquitectura del proyecto
 
-> Última actualización: fase 03 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
+> Última actualización: fase 04 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
 
 ## 1. Resumen
 
@@ -27,13 +27,15 @@ gadazor-kit/                      ← raíz del proyecto (repo Git)
 ├── prompts/                      kit original: README + fases 01–10
 ├── scripts/
 │   ├── theme_check_compare.py    compara Theme Check actual vs baseline
-│   └── gadazor_locales.py        inserta traducciones gadazor.* sin reformatear Dawn
+│   ├── gadazor_locales.py        inserta traducciones gadazor.* sin reformatear Dawn
+│   └── locales/gadazor.{es,en}.json  textos de traducción de GADAZOR (fuente)
 ├── tools/preview/                SOLO desarrollo (no se sube a Shopify)
 │   ├── render.mjs                renderiza el tema real con LiquidJS + objetos Shopify simulados
 │   ├── check.mjs                 Playwright + axe-core: 5 anchos, foco, táctil, reduced motion
 │   ├── test-snippets.mjs         pruebas de casos límite de snippets gadazor-*
 │   ├── serve.mjs                 servidor estático local
-│   └── check-nav.mjs             39 pruebas de header, menú móvil, búsqueda y footer
+│   ├── check-nav.mjs             39 pruebas de header, menú móvil, búsqueda y footer
+│   └── check-home.mjs            43 pruebas de portada (sin catálogo, editor, catálogo de prueba)
 ├── reports/
 │   ├── theme-check-baseline.txt  salida legible del baseline (Dawn 16.2.0)
 │   ├── theme-check-baseline.json salida JSON del baseline (rutas relativas)
@@ -71,7 +73,7 @@ Regla general: **extender Dawn, no reescribirlo**. Las piezas nuevas llevan pref
 | Guía de estilos QA (✅) | `sections/gadazor-style-guide.liquid` + `templates/page.gadazor-guia-estilos.json` (solo `page`, asignar a página oculta) | 02 |
 | Header, menú móvil, búsqueda, carrito (✅) | Dawn (`header.liquid`, `header-drawer`, `header-search`, `cart-icon-bubble`) configurado en `header-group.json` + estilos en `gadazor.css` §10; aviso de error en `predictive-search.js` | 03 |
 | Footer (✅) | `footer.liquid` (columnas vacías ocultas, suscripción con consentimiento y requisito de aviso de privacidad) + `footer-group.json`; menús desde Admin (`docs/ADMIN_SETUP.md`) | 03 |
-| Homepage | `templates/index.json` + secciones nuevas `sections/gadazor-*.liquid` (hero, categorías, beneficios) junto a secciones Dawn | 04 |
+| Homepage (✅) | `templates/index.json`: `gadazor-hero`, `gadazor-info-strip`, `gadazor-categories`, `featured-collection` (Dawn, protegida), `gadazor-editorial`, `gadazor-benefits`, `collapsible-content` (Dawn). Iconos: `snippets/gadazor-icon` | 04 |
 | Colección / búsqueda | `templates/collection.json`, `search.json`; `main-collection-product-grid`, `facets` (Dawn) | 05 |
 | Producto | `templates/product.json`, `sections/main-product.liquid` con bloques; datos extra por **metafields** | 06 |
 | Carrito | `templates/cart.json`, `cart-drawer` (Dawn, Ajax Cart API nativa) | 07 |

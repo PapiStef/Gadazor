@@ -12,12 +12,13 @@ export async function startServer(html) {
     let file = null;
     if (url.startsWith('/assets/')) file = path.join(THEME, 'assets', path.basename(url));
     else if (url.startsWith('/fonts/')) file = path.join(ROOT, 'node_modules/@fontsource', url.slice('/fonts/'.length));
+    else if (url.startsWith('/fixtures/')) file = path.join(ROOT, 'tools/preview/fixtures', path.basename(url));
     if (file && !path.resolve(file).startsWith(ROOT)) file = null;
     if (file && fs.existsSync(file)) {
       res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
       return fs.createReadStream(file).pipe(res);
     }
-    if (url === '/' || url.startsWith('/pages/')) {
+    if (url === '/' || url.startsWith('/pages/') || url === '/index') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
       return res.end(html);
     }

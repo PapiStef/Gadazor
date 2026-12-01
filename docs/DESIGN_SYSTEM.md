@@ -47,7 +47,7 @@ Contraste medido (WCAG 2.x):
 | Grafito | 12,52 | 7,79 | 15,35 | 12,52 |
 | Volt | 15,35 | 7,62 | 18,77 | 15,35 |
 
-El relleno Volt contrasta poco con el blanco (1,22:1) y el plata (1,03:1). Por eso **el botón primario lleva siempre un contorno de 2 px del color de su texto**, para que la forma se distinga en fondos claros.
+El relleno Volt contrasta poco con el blanco (1,22:1) y el plata (1,03:1). Por eso **el botón primario lleva siempre un contorno carbón de 2 px**: se ve en fondos claros y es invisible sobre carbón o en el botón carbón del esquema Volt. En la fase 02 era del color del texto del botón, lo que creaba un anillo blanco sobre Volt; se corrigió en la fase 04.
 
 Badges de Dawn: oferta → `scheme-5` (Volt), agotado → `scheme-3` (Carbon).
 
@@ -113,6 +113,9 @@ Ambas fuentes son gratuitas para tiendas Shopify según shopify.dev (página «F
 | Regla de acento | `<span class="gz-accent-rule" aria-hidden="true">` | Barra Volt diagonal bajo un título |
 | Borde diagonal | `.gz-edge-diagonal` | Corte inferior de 24 px (12 px en móvil) para bandas de color |
 | Nota de placeholder | `.gz-placeholder-note` | Señala contenido provisional; nunca debe llegar a producción |
+| Icono | `{% render 'gadazor-icon', name: %}` | Iconos de Dawn (`truck`, `lock`, `return`, `chat`, `lightning`, `check`, `stopwatch`, `box`, `heart`, `map_pin`) con `currentColor` y `aria-hidden` |
+| Cabecera de sección | `.gz-section-head` (+ `--center`), `.gz-section-head__title`, `.gz-section-foot` | Antetítulo + H2 y botón final de sección |
+| Tile de colección sin imagen | Automático en `.collection-card-wrapper .card--text` | Bloque Carbon con franja diagonal Volt mientras no haya foto |
 
 Imágenes: la proporción se configura por sección con los ajustes de Dawn (`image_ratio`: adaptar, vertical o cuadrada). No se añaden fotos al tema; sin imagen se muestran los placeholders nativos de Shopify.
 

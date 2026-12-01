@@ -1,0 +1,39 @@
+{% doc %}
+  Icono decorativo de la biblioteca de Dawn (assets/icon-*.svg), heredando el
+  color del texto. Siempre aria-hidden: el significado lo da el texto que lo acompaña.
+
+  @param {string} name - `truck`, `lock`, `return`, `chat`, `lightning`, `check`,
+    `stopwatch`, `box`, `heart`, `map_pin`. Valores desconocidos o `none` no renderizan nada.
+
+  @example
+  {% render 'gadazor-icon', name: block.settings.icon %}
+{% enddoc %}
+{%- liquid
+  case name
+    when 'truck'
+      assign gz_icon_file = 'icon-truck.svg'
+    when 'lock'
+      assign gz_icon_file = 'icon-lock.svg'
+    when 'return'
+      assign gz_icon_file = 'icon-return.svg'
+    when 'chat'
+      assign gz_icon_file = 'icon-chat-bubble.svg'
+    when 'lightning'
+      assign gz_icon_file = 'icon-lightning-bolt.svg'
+    when 'check'
+      assign gz_icon_file = 'icon-check-mark.svg'
+    when 'stopwatch'
+      assign gz_icon_file = 'icon-stopwatch.svg'
+    when 'box'
+      assign gz_icon_file = 'icon-box.svg'
+    when 'heart'
+      assign gz_icon_file = 'icon-heart.svg'
+    when 'map_pin'
+      assign gz_icon_file = 'icon-map-pin.svg'
+    else
+      assign gz_icon_file = blank
+  endcase
+-%}
+{%- if gz_icon_file != blank -%}
+  <span class="gz-icon" aria-hidden="true">{{- gz_icon_file | inline_asset_content -}}</span>
+{%- endif -%}
