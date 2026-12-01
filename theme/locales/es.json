@@ -84,6 +84,9 @@
       "shipping_returns_text": "Consulta las condiciones vigentes de la tienda:",
       "editor_no_metafields": "Sin metafields gadazor.* en este producto: solo se muestran «Envíos y devoluciones». Complétalos en el Admin (docs/CATALOG.md §4).",
       "add_network_error": "No pudimos agregar el producto por un problema de conexión. Revisa tu conexión e inténtalo de nuevo."
+    },
+    "cart": {
+      "stale_line": "Tu carrito cambió mientras lo editabas. Lo hemos actualizado: revisa las cantidades e inténtalo de nuevo."
     }
   },
   "general": {

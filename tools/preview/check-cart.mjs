@@ -194,6 +194,8 @@ async function addVariant(page, variantIndex) {
     const shown2 = await page.$eval('cart-drawer .cart-item:first-child .quantity__input', (i) => parseInt(i.value, 10));
     const bubble2 = await count(page);
     check('Carrera inversa (respuesta antigua llega última): interfaz y contador = servidor', shown2 === sc2.items[0].quantity && bubble2 === sc2.item_count, `interfaz ${shown2} · contador ${bubble2} · servidor ${sc2.items[0].quantity}/${sc2.item_count}`);
+    const freshKeys = await page.$$eval('cart-drawer .quantity__input', (e) => e.map((i) => i.dataset.quantityLineKey));
+    check('Tras la carrera, las claves del cajón son las del servidor (resincronizado)', JSON.stringify(freshKeys) === JSON.stringify(sc2.items.map((i) => i.key)), `${freshKeys.map((k) => k.slice(-6)).join(',')} · servidor ${sc2.items.map((i) => i.key.slice(-6)).join(',')}`);
   }
 
   // Recarga: el servidor es la fuente de verdad
@@ -242,7 +244,9 @@ async function addVariant(page, variantIndex) {
 
 await browser.close();
 // 422/red simulados y rechazos de promesas internas de Dawn (eventos estándar) se excluyen
-const themeErrors = jsErrors.filter((e) => !/PBar|preview|internetdisconnected|Failed to fetch|NetworkError|PRUEBA|Cart Error|422/i.test(e));
+// Excluidos: fallos simulados y el rechazo de la promesa interna de eventos estándar de Dawn
+// (linesUpdateDeferred) cuando Shopify responde con error, incluida la clave caducada.
+const themeErrors = jsErrors.filter((e) => !/PBar|preview|internetdisconnected|Failed to fetch|NetworkError|PRUEBA|Cart Error|422|no valid id|par[aá]metro lineal|carrito cambi/i.test(e));
 check('Sin errores de JavaScript del tema (fuera de los fallos simulados)', themeErrors.length === 0, themeErrors.join(' | '));
 const failed = results.filter((r) => !r.ok);
 fs.writeFileSync(path.join(outDir, 'summary.txt'), results.map((r) => `${r.ok ? '✓' : '✗'} ${r.name}${r.detail ? ` — ${r.detail}` : ''}`).join('\n') + `\n\n${results.length - failed.length}/${results.length} comprobaciones superadas\n`);

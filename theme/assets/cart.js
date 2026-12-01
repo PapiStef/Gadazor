@@ -258,6 +258,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     const lineKey = quantityInput?.dataset.quantityLineKey;
     const linesUpdateDeferred = this.createCartLinesUpdateEvent(action, lineVariantId, quantity, lineKey);
     let saved = false;
+    let gzStatus = 0;
 
     // Cache sections before the fetch so we read dataset.id while elements still exist in the DOM
     const sectionsToRender = this.getSectionsToRender();
@@ -274,10 +275,19 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     const save = fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
       .then((response) => {
         saved = response.ok;
+        gzStatus = response.status;
         return response.text();
       })
       .then((state) => {
         const parsedState = JSON.parse(state);
+        // GADAZOR: la clave de una línea no es estable (Shopify la cambia con descuentos, propiedades…).
+        // Una clave caducada devuelve 400 sin modificar nada: se resincroniza con el servidor para
+        // obtener claves nuevas y se muestra un mensaje comprensible en lugar del texto técnico.
+        const gzStaleKey = gzStatus === 400 && Boolean(lineKey) && Boolean(parsedState.errors || parsedState.description);
+        if (gzStaleKey) {
+          parsedState.errors = window.cartStrings.gzStaleLine || parsedState.errors || parsedState.description;
+          CartItems.gzOverlap = true;
+        }
 
         if (parsedState.errors) {
           saved = false;

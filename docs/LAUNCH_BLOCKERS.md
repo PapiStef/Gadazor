@@ -1,7 +1,7 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 06 (2026-12-01).
+> Última actualización: fase 07 (2026-12-01).
 
 ## Críticos
 
@@ -36,6 +36,7 @@
 | I-18 | Repositorio GitHub **público**: valorar hacerlo privado (contiene la configuración del tema y la documentación del negocio) | Abierto |
 | I-19 | Manga: la opción «Color y talla» combina 9 valores; separarla en «Color» y «Talla» en el Admin mejora la elección en móvil | Abierto |
 | I-20 | Crear las definiciones de metafields `gadazor.*` (docs/CATALOG.md §4) y rellenarlas por producto | Abierto |
+| I-21 | Pedido de prueba de extremo a extremo (checkout → AutoDS → proveedor): requiere que el comerciante active el modo de prueba de pagos o haga un pedido controlado (no lo hace el desarrollo) | Abierto |
 | I-15 | Revisar el contenido de las políticas existentes (privacidad, reembolso, términos, envío, contacto, aviso legal) frente a las condiciones reales del proveedor | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
 | I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09). Fase 02: verificado en renderizado local, pendiente en preview real |
