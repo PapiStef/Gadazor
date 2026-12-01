@@ -1,0 +1,147 @@
+# GADAZOR — Arquitectura del proyecto
+
+> Última actualización: fase 01 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
+
+## 1. Resumen
+
+| Elemento | Decisión |
+|---|---|
+| Plataforma | Shopify Online Store 2.0 (Liquid + JSON templates + CSS/JS nativos) |
+| Base | **Dawn 16.2.0 oficial** — `github.com/Shopify/dawn`, etiqueta `v16.2.0`, commit `5b0862a30e0f4dd4663d685815b02192263d2efe` (2026-11-16) |
+| Tema en el repo | `theme/` (es lo único que se sube a Shopify) |
+| Herramientas | Shopify CLI 5.1.0 como dependencia **local** (`node_modules/`, no global). Node 22.23, npm 10.9, Git 2.43, Python 3.13 |
+| Control de versiones | Git local. `main` = Dawn intacto; `gadazor/desarrollo` = trabajo de GADAZOR. Sin remoto configurado, sin push |
+| Tienda | `h7d6-r18mgk-nt.myshopify.com` (dato de la cuenta del curso, no verificado vía CLI). **Sin sesión de Shopify CLI** |
+| Idioma / mercado | `es` (español neutro Latinoamérica) / México / MXN — la moneda se configura en Shopify, nunca en el tema |
+| Excluido | React/headless, checkout propio, apps, scripts externos, cambios en el tema publicado |
+
+## 2. Árbol real del proyecto
+
+```
+gadazor-kit/                      ← raíz del proyecto (repo Git)
+├── CLAUDE.md                     instrucciones permanentes (no editar sin acuerdo)
+├── README.md                     cómo trabajar con el proyecto
+├── package.json                  scripts npm + @shopify/cli local
+├── package-lock.json
+├── .gitignore                    excluye node_modules, .shopify/, .env, tokens
+├── prompts/                      kit original: README + fases 01–10
+├── scripts/
+│   └── theme_check_compare.py    compara Theme Check actual vs baseline
+├── reports/
+│   ├── theme-check-baseline.txt  salida legible del baseline (Dawn 16.2.0)
+│   └── theme-check-baseline.json salida JSON del baseline (rutas relativas)
+├── docs/
+│   ├── ARCHITECTURE.md           este documento
+│   ├── BUILD_STATUS.md           estado por fase, comandos y resultados
+│   ├── LAUNCH_BLOCKERS.md        bloqueos para publicar
+│   └── CONTENT_REQUIREMENTS.md   contenido y datos que debe aportar el comerciante
+└── theme/                        tema Shopify (404 archivos, 5,4 MB)
+    ├── assets/      191  CSS (65), JS (36), SVG/iconos — Dawn
+    ├── config/        2  settings_schema.json (theme_info = GADAZOR), settings_data.json (preset "Dawn")
+    ├── layout/        2  theme.liquid, password.liquid
+    ├── locales/      92  46 idiomas × (storefront + schema); usamos es.json / es.schema.json
+    ├── sections/     49  47 .liquid + header-group.json + footer-group.json
+    ├── snippets/     40
+    ├── templates/    13  12 JSON + gift_card.liquid
+    ├── LICENSE.md, README.md, release-notes.md   (Dawn, se conservan)
+```
+
+Los únicos cambios sobre Dawn en la fase 01 son los metadatos `theme_info` de `config/settings_schema.json` (nombre, versión, autor). Ningún archivo de Liquid, CSS, JS o plantilla se ha modificado.
+
+## 3. Dónde vive cada componente (plan)
+
+Regla general: **extender Dawn, no reescribirlo**. Las piezas nuevas llevan prefijo `gadazor-` para distinguirlas de las de Dawn y facilitar futuras actualizaciones de la base.
+
+| Componente | Ubicación | Fase |
+|---|---|---|
+| Tokens de diseño (color, tipografía, espaciado, radios) | `assets/gadazor-tokens.css`, cargado en `layout/theme.liquid` tras `base.css`; colores como **esquemas de color** de Dawn en `settings_data.json` | 02 |
+| Componentes (botones Volt/contorno, etiquetas, estados vacíos, errores) | `assets/gadazor-components.css` + snippets `snippets/gadazor-*.liquid` cuando no baste con los de Dawn (`card-product`, `card-collection`, `price`, `buy-buttons` se reutilizan) | 02 |
+| Wordmark provisional | `snippets/gadazor-wordmark.liquid`, usado solo si `settings.logo` está vacío | 02 |
+| Header, menú móvil, búsqueda, carrito | `sections/header.liquid` + `snippets/header-drawer.liquid`, `header-search.liquid`, `cart-icon-bubble` (Dawn), ajustes por schema; grupo `sections/header-group.json` | 03 |
+| Footer | `sections/footer.liquid` + `footer-group.json`; menús desde Admin (`linklists`) | 03 |
+| Homepage | `templates/index.json` + secciones nuevas `sections/gadazor-*.liquid` (hero, categorías, beneficios) junto a secciones Dawn | 04 |
+| Colección / búsqueda | `templates/collection.json`, `search.json`; `main-collection-product-grid`, `facets` (Dawn) | 05 |
+| Producto | `templates/product.json`, `sections/main-product.liquid` con bloques; datos extra por **metafields** | 06 |
+| Carrito | `templates/cart.json`, `cart-drawer` (Dawn, Ajax Cart API nativa) | 07 |
+| Confianza / políticas / contacto | secciones configurables que se ocultan si no hay datos verificados; páginas `page.*.json` | 08 |
+| Rendimiento / QA / entrega | `docs/QA_REPORT.md`, ajustes de carga | 09–10 |
+
+## 4. Cómo se editará cada tipo de contenido
+
+### Secciones y bloques
+- Cada sección nueva incluye `{% schema %}` con `name`/`label` traducibles (`t:`), `presets` para que aparezca en el editor y `disabled_on` cuando corresponda.
+- Enlaces a colecciones y productos mediante settings `collection`, `product`, `url` o `link_list`: **nunca handles ni URLs fijas**.
+- Bloques opcionales (mensajes de envío, garantía, etc.) se ocultan si el campo está vacío.
+- JS por sección encapsulado en custom elements (patrón Dawn) que escuchan `shopify:section:load`/`unload` para el editor de temas.
+
+### Traducciones
+- Textos de tienda: `locales/es.json` (idioma de la tienda) **y** `locales/en.default.json` (archivo por defecto obligatorio; evita claves faltantes). Claves nuevas bajo el espacio `gadazor.*`.
+- Textos del editor: `locales/es.schema.json` y `locales/en.default.schema.json`.
+- Nada de texto visible fijo en Liquid salvo contenido editable por settings.
+- Pendiente de verificar en preview: que la tienda tenga `es` como idioma principal y se sirva `es.json` (la cuenta del curso indica `es`, pero no se ha comprobado en Admin).
+
+### Metafields (fase 06; se definen en Admin, no en el tema)
+Propuesta de definiciones de producto, namespace `custom` — **crearlas solo con aprobación del comerciante**:
+
+| Clave | Tipo | Uso |
+|---|---|---|
+| `custom.materiales` | texto multilínea | composición; mostrar aviso de látex solo si se confirma |
+| `custom.cuidados` | texto multilínea | instrucciones de uso/lavado |
+| `custom.precauciones` | texto multilínea | advertencias (látex, compresión, electrónica) |
+| `custom.contenido_paquete` | texto multilínea | qué incluye |
+| `custom.compatibilidad` | texto multilínea | p. ej. sensor cardiaco / reloj (solo datos del proveedor) |
+| `custom.guia_tallas` | referencia a página | tabla de tallas real |
+
+El tema los leerá con bloques de texto dinámico (`product.metafields.custom.*`) y ocultará el bloque si está vacío.
+
+### Ajustes globales
+- `config/settings_schema.json`: se añadirán grupos GADAZOR solo si los de Dawn no bastan (logo, colores, tipografía, redes ya existen).
+- `config/settings_data.json`: valores por defecto del preset. **Cuidado**: Shopify sobrescribe este archivo cuando el comerciante edita en el editor; en desarrollo con tienda conectada, usar `shopify theme pull --only config/settings_data.json` antes de editarlo.
+
+## 5. Colecciones (handles propuestos — no verificados en Admin)
+
+| Handle propuesto | Productos previstos | Candidatos en la cuenta del curso |
+|---|---|---|
+| `entrenamiento-fitness` | guantes de entrenamiento, cinta para cabello | sí (ambos) |
+| `soporte-confort` | manga de compresión de rodilla, plantillas de látex | sí (manga ya está en tienda) |
+| `tecnologia-deportiva` | reloj inteligente, sensor cardiaco | sí |
+| `hidratacion` | botella de muñeca | sí (ya está en tienda) |
+| `ciclismo-outdoor` | guante sin dedos, braga deportiva, braga polar | sí |
+| `deportes-recreacion` | pelotas de tenis de entrenamiento, balón flotante LED | sí (base de tenis, balón LED) |
+
+El tema **no depende de estos handles**: las secciones reciben la colección por setting. Las colecciones deben crearse en Admin por el comerciante.
+
+## 6. Flujo de trabajo y comandos
+
+```bash
+npm install                     # instala Shopify CLI local
+npm run theme:check             # Theme Check legible
+npx shopify theme check --path theme --output json > reports/theme-check-actual.json
+python3 -I scripts/theme_check_compare.py reports/theme-check-baseline.json reports/theme-check-actual.json
+```
+
+Con autenticación autorizada (pendiente):
+```bash
+npx shopify theme list --store h7d6-r18mgk-nt.myshopify.com
+npx shopify theme push --path theme --store h7d6-r18mgk-nt.myshopify.com --unpublished --theme "GADAZOR dev"
+npx shopify theme dev --path theme --store h7d6-r18mgk-nt.myshopify.com
+```
+Prohibido sin permiso explícito: `theme publish`, `push` sin `--unpublished`/`--theme <id no publicado>`, `push --live`, `theme delete`.
+
+## 7. Dependencias
+
+| Dependencia | Versión | Ámbito | Motivo |
+|---|---|---|---|
+| Dawn | 16.2.0 | código del tema | base OS 2.0 oficial |
+| @shopify/cli | 5.1.0 (exacta) | dev, local | Theme Check, preview, push a tema no publicado |
+| Python 3 | 3.13 | dev | script de comparación (sin dependencias externas) |
+
+El tema en sí no tiene dependencias de terceros ni scripts externos.
+
+## 8. Riesgos identificados
+
+1. **settings_data.json** se sobrescribe desde el editor: sincronizar antes de editar.
+2. **Actualizaciones de Dawn**: al no ser un tema de la Theme Store, no se actualiza solo; el prefijo `gadazor-` y los commits pequeños permiten fusionar versiones futuras desde `main`.
+3. **Contenedor efímero**: el repo vive en un contenedor en la nube sin remoto; si no se sube a un repositorio Git, el trabajo se pierde al reciclarse.
+4. **Advertencias heredadas** de Dawn (9) en el baseline; no se corregirán salvo que se toque esos archivos.
+5. **Datos de plataforma no verificados** (precios sugeridos, «envío gratis», días de envío) provienen de la cuenta del curso; no se usan en el tema hasta que el comerciante los confirme.

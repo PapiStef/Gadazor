@@ -1,0 +1,14 @@
+# Dependencias y herramientas locales
+node_modules/
+# Configuración/credenciales de Shopify CLI (nunca versionar)
+.shopify/
+.env
+.env.*
+*.token
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Salidas temporales de comprobaciones
+reports/tmp/

@@ -1,0 +1,14 @@
+{
+  "name": "gadazor-theme",
+  "private": true,
+  "description": "Tema Shopify Online Store 2.0 de GADAZOR, basado en Dawn oficial",
+  "scripts": {
+    "theme:check": "shopify theme check --path theme",
+    "theme:check:json": "shopify theme check --path theme --output json",
+    "theme:dev": "shopify theme dev --path theme",
+    "theme:list": "shopify theme list"
+  },
+  "devDependencies": {
+    "@shopify/cli": "5.1.0"
+  }
+}
