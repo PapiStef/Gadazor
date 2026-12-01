@@ -22,3 +22,7 @@ reports/preview/capturas-fase-02/
 tools/preview/fixtures/
 reports/preview/capturas-fase-04/
 reports/preview/shopify-real/
+
+# Python
+__pycache__/
+*.pyc
