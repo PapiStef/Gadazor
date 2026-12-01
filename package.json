@@ -6,13 +6,14 @@
     "theme:check": "shopify theme check --path theme",
     "theme:check:json": "shopify theme check --path theme --output json",
     "theme:dev": "shopify theme dev --path theme",
-    "theme:list": "shopify theme list",
+    "theme:list": "shopify theme list --store h7d6-r18mgk-nt.myshopify.com",
     "theme:compare": "shopify theme check --path theme --output json > reports/theme-check-actual.json; python3 -I scripts/theme_check_compare.py reports/theme-check-baseline.json reports/theme-check-actual.json",
     "preview:check": "node tools/preview/check.mjs",
     "test:snippets": "node tools/preview/test-snippets.mjs",
     "locales:sync": "python3 -I scripts/gadazor_locales.py theme",
     "preview:nav": "node tools/preview/check-nav.mjs",
-    "preview:home": "node tools/preview/check-home.mjs"
+    "preview:home": "node tools/preview/check-home.mjs",
+    "theme:push:dev": "shopify theme push --path theme --store h7d6-r18mgk-nt.myshopify.com --theme 190503485574"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

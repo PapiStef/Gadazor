@@ -7,7 +7,7 @@
 
 | # | Bloqueo | Responsable | Estado |
 |---|---|---|---|
-| B-01 | Sin autenticación de Shopify CLI ni tema de desarrollo no publicado: no hay preview real ni pruebas en tienda | Comerciante (autorizar) | Abierto |
+| B-01 | Validación completa en Shopify real (portada verificada; el resto de plantillas se revisan en sus fases) | Desarrollo | En curso: tema `GADAZOR dev` #190503485574 creado y verificado |
 | B-02 | Tema GADAZOR incompleto: sistema visual listo (fase 02); faltan navegación, homepage, catálogo, producto, carrito y confianza | Desarrollo (fases 03–08) | Abierto (parcial) |
 | B-03 | Proveedor y condiciones de dropshipping sin confirmar por escrito (tiempos, devoluciones, defectos) | Comerciante | Abierto |
 | B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones. Sin aviso de privacidad, la suscripción del footer permanece oculta | Comerciante | Abierto |
@@ -26,7 +26,9 @@
 | I-01 | Logotipo definitivo y favicon | Abierto |
 | I-02 | Colecciones creadas en Admin con handles confirmados | Abierto |
 | I-03 | Materiales (látex), precauciones y guías de tallas por producto | Abierto |
-| I-04 | Menús principal y de footer configurados en Admin (pasos en `docs/ADMIN_SETUP.md` §1) | Abierto |
+| I-04 | Menús principal y de footer configurados en Admin (pasos en `docs/ADMIN_SETUP.md` §1). El `main-menu` actual es el del tema de un solo producto (Inicio, Botella de muñeca, Cómo se usa, Opiniones, Contacto); el `footer` tiene «Search» en inglés → renombrar a «Buscar» | Abierto |
+| I-14 | El menú enlaza a «Opiniones»: verificar que esa página solo contiene opiniones reales y verificables | Abierto |
+| I-15 | Revisar el contenido de las políticas existentes (privacidad, reembolso, términos, envío, contacto, aviso legal) frente a las condiciones reales del proveedor | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
 | I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09). Fase 02: verificado en renderizado local, pendiente en preview real |
 

@@ -54,7 +54,7 @@
 
 | Dato | Estado | Notas |
 |---|---|---|
-| Pasarela(s) activas en Admin | ❌ | Los iconos de pago del footer se generan con `shop.enabled_payment_types` (dato real) |
+| Pasarela(s) activas en Admin | ⚠️ | Según el tema en Shopify: Apple Pay, Google Pay, Maestro, Mastercard, PayPal, Shop Pay, Visa. Los iconos del footer se generan con `shop.enabled_payment_types` (dato real). Confirmar que es lo deseado |
 | Meses sin intereses, OXXO, etc. | ❌ | No mencionarlos salvo que estén habilitados |
 
 ## 6. Contacto y atención
@@ -71,7 +71,7 @@
 
 | Documento | Estado | Notas |
 |---|---|---|
-| Aviso de privacidad (LFPDPPP) | ❌ | Admin › Configuración › Políticas |
+| Aviso de privacidad (LFPDPPP) | ⚠️ | Existe en Admin (detectado por el tema); revisar contenido |
 | Términos y condiciones | ❌ | |
 | Política de envíos | ❌ | |
 | Política de devoluciones y reembolsos | ❌ | Revisar lineamientos de PROFECO para tiendas virtuales |

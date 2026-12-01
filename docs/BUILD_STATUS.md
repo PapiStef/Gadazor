@@ -250,6 +250,17 @@ Todas las secciones nuevas tienen schema con `presets` (se pueden añadir, mover
 | Elemento | Estado (2026-12-01) |
 |---|---|
 | Autorización del usuario | ✅ Concedida para conectar con Shopify y subir a su repositorio Git |
-| Login Shopify CLI (código de dispositivo) | ⏳ Esperando confirmación del usuario en accounts.shopify.com. No hay sesión guardada |
-| Tema de desarrollo | Pendiente. Plan: `shopify theme push --unpublished --theme "GADAZOR dev"` (crea un tema NUEVO no publicado; el tema activo no se toca) |
+| Login Shopify CLI | ✅ Sesión iniciada con código de dispositivo (los dos primeros códigos caducaron sin confirmarse). La sesión se guarda en el contenedor, no en el repo |
+| Temas de la tienda | `Gadazor · Botella (Claude)` #190486806662 **live**: NO se ha tocado · `GADAZOR dev` #190503485574 **unpublished**: creado por mí |
+| Subida | `theme push --unpublished --theme "GADAZOR dev"` → 1.ª subida *partial*: Shopify rechazó `settings_schema.json` porque `theme_author` superaba 25 caracteres (Theme Check no lo detecta) → corregido a «GADAZOR» y resubido con `--theme 190503485574` → **success**, 0 incidencias. Nunca se usó `--publish` ni `--allow-live` |
+| Para volver a subir | `npm run theme:push:dev` (solo apunta al tema de desarrollo por ID) |
+| Preview | https://h7d6-r18mgk-nt.myshopify.com?preview_theme_id=190503485574 · Editor: https://h7d6-r18mgk-nt.myshopify.com/admin/themes/190503485574/editor |
 | Repositorio GitHub | ⛔ Bloqueado: la sesión no tiene cuenta de GitHub conectada (token no válido) y falta el nombre `usuario/repositorio`. El trabajo solo está en Git local (rama `gadazor/desarrollo`) |
+
+### Verificación en Shopify real (tema GADAZOR dev)
+| Prueba | Resultado |
+|---|---|
+| Portada renderizada por Shopify (390 y 1440 px, Playwright) | 200 · un único H1 «SUPERA TUS LÍMITES.» · Barlow Condensed desde el CDN de Shopify · `lang="es"` · sin scroll horizontal · 0 errores JS · axe: 1 incidencia (`frame-title` en `#PBarNextFrame`, la barra de preview que inyecta Shopify; no es del tema) |
+| Barrido de páginas: `/collections/all`, 2 productos, `/cart`, `/search` (con y sin resultados), `/search/suggest` (predictiva real), `/pages/contact`, `/policies/privacy-policy`, `/collections`, 404 | Todas 200 (404 en la inexistente), con `gadazor.css`, **0 «Liquid error», 0 «translation missing»** |
+| Datos reales leídos del Admin por el tema | Pagos habilitados: Apple Pay, Google Pay, Maestro, Mastercard, PayPal, Shop Pay, Visa · Políticas existentes: privacidad, reembolso, términos, envío, contacto, aviso legal → la suscripción del footer se muestra con consentimiento · Menú `main-menu` actual: Inicio, Botella de muñeca, Cómo se usa, Opiniones, Contacto · Menú `footer`: «Search» |
+| Capturas | `reports/preview/shopify-real/` (ignoradas en Git) |
