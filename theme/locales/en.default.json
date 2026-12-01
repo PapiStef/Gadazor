@@ -60,6 +60,13 @@
       "editor_hero_no_image": "No photo: the graphic background is shown. Upload a licensed image (desktop and, optionally, mobile).",
       "editor_info_strip_empty": "Strip without text: add verified facts only. Without text, the strip is hidden on the storefront.",
       "editor_benefits_empty": "Add a title to each benefit. Blocks without a title are hidden."
+    },
+    "catalog": {
+      "collection_empty_title": "This collection has no products yet",
+      "collection_empty_text": "We are preparing this category. In the meantime, you can browse the full catalog.",
+      "see_all_products": "See full catalog",
+      "search_empty_text": "Check the spelling, try a more general word or browse the full catalog.",
+      "search_empty_title": "No results for “{{ terms }}”"
     }
   },
   "general": {

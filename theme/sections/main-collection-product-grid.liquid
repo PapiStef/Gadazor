@@ -130,16 +130,35 @@
           {%- if collection.products.size == 0 -%}
             <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
               <div class="loading-overlay gradient"></div>
-              <div class="title-wrapper center">
-                <h2 class="title title--primary">
-                  {{ 'sections.collection_template.empty' | t -}}
-                  <br>
-                  {{
-                    'sections.collection_template.use_fewer_filters_html'
-                    | t: link: collection.url, class: 'underlined-link link'
-                  }}
-                </h2>
-              </div>
+              {%- comment -%}
+                GADAZOR: Dawn mostraba «usa menos filtros» también cuando la colección
+                no tiene productos (sin filtros aplicados). Se distinguen los dos casos.
+              {%- endcomment -%}
+              {%- if collection.all_products_count == 0 -%}
+                {%- liquid
+                  assign gz_empty_title = 'gadazor.catalog.collection_empty_title' | t
+                  assign gz_empty_text = 'gadazor.catalog.collection_empty_text' | t
+                  assign gz_empty_cta = 'gadazor.catalog.see_all_products' | t
+                -%}
+                {%- render 'gadazor-empty-state',
+                  title: gz_empty_title,
+                  text: gz_empty_text,
+                  icon: 'collection',
+                  primary_url: routes.all_products_collection_url,
+                  primary_label: gz_empty_cta
+                -%}
+              {%- else -%}
+                <div class="title-wrapper center">
+                  <h2 class="title title--primary">
+                    {{ 'sections.collection_template.empty' | t -}}
+                    <br>
+                    {{
+                      'sections.collection_template.use_fewer_filters_html'
+                      | t: link: collection.url, class: 'underlined-link link'
+                    }}
+                  </h2>
+                </div>
+              {%- endif -%}
             </div>
           {%- else -%}
             <div

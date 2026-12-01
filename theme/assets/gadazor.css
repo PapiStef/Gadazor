@@ -782,3 +782,57 @@ body.gadazor {
   height: 100%;
   fill: currentColor;
 }
+
+/* =============================================================
+   13. Catálogo: encabezado de colección, búsqueda y filtros (fase 05)
+   ============================================================= */
+.gadazor .collection-hero:not(.collection-hero--with-image) .collection-hero__inner {
+  padding-top: var(--gz-space-7);
+  padding-bottom: var(--gz-space-7);
+}
+
+.gadazor .collection-hero__title {
+  margin: 0;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.gadazor .collection-hero__description {
+  max-width: 64rem;
+  margin-top: var(--gz-space-4);
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.gadazor .template-search__header .h2,
+.gadazor .main-page-title {
+  text-transform: uppercase;
+}
+
+/* Filtros y ordenación: etiquetas con la tipografía de marca */
+.gadazor .facets__summary,
+.gadazor .facet-filters__label,
+.gadazor .product-count__text,
+.gadazor .mobile-facets__open-label {
+  font-family: var(--gz-font-text);
+  font-weight: var(--font-body-weight-bold);
+}
+
+.gadazor .facets__summary span,
+.gadazor .facet-filters__label {
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+  font-size: var(--gz-text-xs);
+}
+
+.gadazor .active-facets__button-inner {
+  border-radius: var(--gz-radius-sm);
+}
+
+/* Compra rápida en cards: una sola línea también en 2 columnas móviles */
+.gadazor .card-wrapper .quick-add__submit {
+  padding-left: var(--gz-space-2);
+  padding-right: var(--gz-space-2);
+  font-size: var(--gz-text-sm);
+  letter-spacing: 0.04em;
+}

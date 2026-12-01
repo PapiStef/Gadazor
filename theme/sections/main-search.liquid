@@ -141,7 +141,21 @@
           {%- endif -%}
         {%- endunless -%}
         {%- if search.results_count == 0 and search.filters == empty -%}
-          <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+          {%- comment -%} GADAZOR: estado vacío con salida real al catálogo {%- endcomment -%}
+          {%- liquid
+            assign gz_empty_title = 'gadazor.catalog.search_empty_title' | t: terms: search.terms
+            assign gz_empty_text = 'gadazor.catalog.search_empty_text' | t
+            assign gz_empty_cta = 'gadazor.catalog.see_all_products' | t
+          -%}
+          <div role="status">
+            {%- render 'gadazor-empty-state',
+              title: gz_empty_title,
+              text: gz_empty_text,
+              icon: 'search',
+              primary_url: routes.all_products_collection_url,
+              primary_label: gz_empty_cta
+            -%}
+          </div>
         {%- endif -%}
       {%- endif -%}
     </div>

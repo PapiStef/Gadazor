@@ -1,6 +1,6 @@
 # GADAZOR — Arquitectura del proyecto
 
-> Última actualización: fase 04 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
+> Última actualización: fase 05 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
 
 ## 1. Resumen
 
@@ -35,7 +35,9 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 │   ├── test-snippets.mjs         pruebas de casos límite de snippets gadazor-*
 │   ├── serve.mjs                 servidor estático local
 │   ├── check-nav.mjs             39 pruebas de header, menú móvil, búsqueda y footer
-│   └── check-home.mjs            43 pruebas de portada (sin catálogo, editor, catálogo de prueba)
+│   ├── check-home.mjs            43 pruebas de portada (sin catálogo, editor, catálogo de prueba)
+│   └── check-real.mjs            34 pruebas contra la PREVIEW REAL de Shopify (catálogo, búsqueda, compra rápida)
+├── private/                      NO versionado: CSV de trabajo con datos de proveedor
 ├── reports/
 │   ├── theme-check-baseline.txt  salida legible del baseline (Dawn 16.2.0)
 │   ├── theme-check-baseline.json salida JSON del baseline (rutas relativas)
@@ -46,7 +48,8 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 │   ├── LAUNCH_BLOCKERS.md        bloqueos para publicar
 │   ├── CONTENT_REQUIREMENTS.md   contenido y datos que debe aportar el comerciante
 │   ├── DESIGN_SYSTEM.md          tokens, componentes y reglas (fase 02)
-│   └── ADMIN_SETUP.md            configuración en el Admin: menús, políticas, anuncio (fase 03)
+│   ├── ADMIN_SETUP.md            configuración en el Admin: menús, políticas, anuncio (fase 03)
+│   └── CATALOG.md                12 artículos, metafields gadazor.*, importación segura (fase 05)
 └── theme/                        tema Shopify (404 archivos, 5,4 MB)
     ├── assets/      191  CSS (65), JS (36), SVG/iconos — Dawn
     ├── config/        2  settings_schema.json (theme_info = GADAZOR), settings_data.json (preset "Dawn")
@@ -74,7 +77,7 @@ Regla general: **extender Dawn, no reescribirlo**. Las piezas nuevas llevan pref
 | Header, menú móvil, búsqueda, carrito (✅) | Dawn (`header.liquid`, `header-drawer`, `header-search`, `cart-icon-bubble`) configurado en `header-group.json` + estilos en `gadazor.css` §10; aviso de error en `predictive-search.js` | 03 |
 | Footer (✅) | `footer.liquid` (columnas vacías ocultas, suscripción con consentimiento y requisito de aviso de privacidad) + `footer-group.json`; menús desde Admin (`docs/ADMIN_SETUP.md`) | 03 |
 | Homepage (✅) | `templates/index.json`: `gadazor-hero`, `gadazor-info-strip`, `gadazor-categories`, `featured-collection` (Dawn, protegida), `gadazor-editorial`, `gadazor-benefits`, `collapsible-content` (Dawn). Iconos: `snippets/gadazor-icon` | 04 |
-| Colección / búsqueda | `templates/collection.json`, `search.json`; `main-collection-product-grid`, `facets` (Dawn) | 05 |
+| Colección / búsqueda (✅) | Dawn `main-collection-banner`, `main-collection-product-grid`, `facets`, `main-search`, `main-list-collections`; estados vacíos con `gadazor-empty-state`; estilos en `gadazor.css` §13 | 05 |
 | Producto | `templates/product.json`, `sections/main-product.liquid` con bloques; datos extra por **metafields** | 06 |
 | Carrito | `templates/cart.json`, `cart-drawer` (Dawn, Ajax Cart API nativa) | 07 |
 | Confianza / políticas / contacto | secciones configurables que se ocultan si no hay datos verificados; páginas `page.*.json` | 08 |
@@ -94,19 +97,8 @@ Regla general: **extender Dawn, no reescribirlo**. Las piezas nuevas llevan pref
 - Nada de texto visible fijo en Liquid salvo contenido editable por settings.
 - Pendiente de verificar en preview: que la tienda tenga `es` como idioma principal y se sirva `es.json` (la cuenta del curso indica `es`, pero no se ha comprobado en Admin).
 
-### Metafields (fase 06; se definen en Admin, no en el tema)
-Propuesta de definiciones de producto, namespace `custom` — **crearlas solo con aprobación del comerciante**:
-
-| Clave | Tipo | Uso |
-|---|---|---|
-| `custom.materiales` | texto multilínea | composición; mostrar aviso de látex solo si se confirma |
-| `custom.cuidados` | texto multilínea | instrucciones de uso/lavado |
-| `custom.precauciones` | texto multilínea | advertencias (látex, compresión, electrónica) |
-| `custom.contenido_paquete` | texto multilínea | qué incluye |
-| `custom.compatibilidad` | texto multilínea | p. ej. sensor cardiaco / reloj (solo datos del proveedor) |
-| `custom.guia_tallas` | referencia a página | tabla de tallas real |
-
-El tema los leerá con bloques de texto dinámico (`product.metafields.custom.*`) y ocultará el bloque si está vacío.
+### Metafields (namespace `gadazor`; definiciones en `docs/CATALOG.md` §4)
+Se definen en el Admin, no en el tema, y **solo con aprobación del comerciante**. El tema los leerá en la ficha de producto (fase 06) con `product.metafields.gadazor.*` y ocultará cada bloque vacío. No se duplican datos nativos (peso, SKU, inventario, proveedor).
 
 ### Ajustes globales
 - `config/settings_schema.json`: se añadirán grupos GADAZOR solo si los de Dawn no bastan (logo, colores, tipografía, redes ya existen).

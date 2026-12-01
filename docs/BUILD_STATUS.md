@@ -6,8 +6,8 @@
 | 02 — Sistema visual y componentes | ✅ Completada (local; preview real pendiente) | 2026-12-01 |
 | 03 — Navegación, header y footer | ✅ Completada en local (preview real: ver «Conexión Shopify») | 2026-12-01 |
 | 04 — Homepage | ✅ Completada en local (preview real pendiente) | 2026-12-01 |
-| 05 — Catálogo | ⏸ Pendiente de autorización del usuario | — |
-| 06 — Producto | Pendiente | — |
+| 05 — Catálogo | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
+| 06 — Producto | ⏸ Pendiente de autorización del usuario | — |
 | 07 — Carrito | Pendiente | — |
 | 08 — Confianza | Pendiente | — |
 | 09 — Rendimiento | Pendiente | — |
@@ -242,6 +242,45 @@ Todas las secciones nuevas tienen schema con `presets` (se pueden añadir, mover
 
 ### Siguiente fase
 **05 — Catálogo** (`prompts/05-catalogo.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Fase 05 — Catálogo, colecciones y datos de dropshipping
+
+### Archivos
+| Ruta | Cambio |
+|---|---|
+| `theme/templates/collection.json` | Encabezado de colección en Carbon. Rejilla: 24 por página, imagen cuadrada, segunda imagen al pasar el ratón, compra rápida estándar, filtros y ordenación nativos, sin valoraciones |
+| `theme/templates/search.json`, `list-collections.json` | Imagen cuadrada y sin valoraciones · título «Colecciones» (antes «Collections») |
+| `theme/sections/main-collection-product-grid.liquid` (Dawn) | Colección **sin productos** → estado vacío con salida al catálogo. Dawn decía «usa menos filtros» aunque no hubiera filtros. Con filtros sin resultados se mantiene el mensaje de Dawn |
+| `theme/sections/main-search.liquid` (Dawn) | Búsqueda sin resultados → `gadazor-empty-state` en `role="status"`, título propio «Sin resultados para «…»» y salida al catálogo |
+| `theme/assets/gadazor.css` §13 | Encabezado de colección editorial, etiquetas de filtros y ordenación, botón de compra rápida en una línea |
+| `docs/CATALOG.md` | 12 artículos con nombre es-MX y colección, campos a verificar, metafields `gadazor.*` (tipo y comportamiento si está vacío), importación segura y control de pedidos y stock |
+| `private/catalogo-trabajo-NO-IMPORTAR.csv` | **No versionado** (repositorio público). 12 filas, columnas de proveedor y checklist; desconocidos vacíos; sin precios inventados; las cifras de la plataforma, como «referencia sin verificar». Entregado al usuario |
+| `tools/preview/check-real.mjs` | 34 pruebas contra la preview real (`npm run preview:real`) |
+
+### Decisiones
+1. **Todo nativo**: filtros (los que ofrece la tienda: Disponibilidad y Precio), ordenación y paginación de Dawn. Search & Discovery **no** se ha instalado.
+2. **Compra rápida estándar de Dawn**: con variantes → «Seleccionar opciones» abre el selector; nunca se añade una variante arbitraria.
+3. Nombres es-MX: «cubrecuello» en lugar de «braga» (en México significa ropa interior); «rodillera de compresión».
+4. Metafields con namespace `gadazor` (antes se proponía `custom`). No se crean definiciones remotas.
+
+### Comandos y resultados reales
+| Prueba | Resultado |
+|---|---|
+| `npm run theme:compare` | SIN REGRESIONES |
+| `npm run theme:push:dev` (solo tema #190503485574) | success |
+| `npm run preview:real` (Shopify real) | 1.ª pasada 32/34: los 2 «fallos» eran de mi prueba (Dawn traduce «Seleccionar opciones», no «Elegir opciones»). Además apareció un defecto real: el título de búsqueda vacía repetía «Revisa la ortografía». Corregidos ambos → **34/34**. Entre ellas: productos reales, precio «$ 588.95 MXN», srcset, «Oferta» solo con compare_at mayor, «Seleccionar opciones» en productos con variantes, modal con selector, foco dentro y Escape, ordenación por precio asc/desc verificada, búsqueda real, estado vacío con salida a `/collections/all`, lista «Colecciones», sin scroll horizontal, axe sin violaciones (excluida la barra de preview de Shopify), sin errores JS |
+| Revisión visual de capturas reales | Corregido: botón «Seleccionar opciones» partido en dos líneas en móvil → una línea, 49 px |
+
+### Pendiente
+- Crear las 6 colecciones y asignar los productos (el tema ya lo soporta).
+- Confirmar si los precios comparativos actuales son reales (B-12).
+- Completar el CSV privado (fila por fila) antes de importar.
+- Ficha de producto y metafields en la tienda: fase 06.
+
+### Siguiente fase
+**06 — Producto** (`prompts/06-producto.md`). No se inicia hasta que el usuario lo indique.
 
 ---
 

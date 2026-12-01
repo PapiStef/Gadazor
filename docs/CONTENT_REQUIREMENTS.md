@@ -17,6 +17,8 @@
 
 ## 2. Proveedor y producto
 
+> Detalle por artículo: `docs/CATALOG.md` y el CSV privado `private/catalogo-trabajo-NO-IMPORTAR.csv`.
+
 | Dato | Estado | Notas |
 |---|---|---|
 | Proveedor y acuerdo de dropshipping | ⚠️ | La cuenta del curso usa AutoDS; falta confirmar condiciones (tiempos, devoluciones, defectos) |

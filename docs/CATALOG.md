@@ -1,0 +1,96 @@
+# GADAZOR — Catálogo y datos de dropshipping
+
+> Fase 05 · 2026-12-01. Documento de trabajo: **ningún dato de aquí está verificado ni publicado**.
+> Los costes e identificadores del proveedor están solo en el CSV privado `private/catalogo-trabajo-NO-IMPORTAR.csv`, que **no se sube al repositorio** (el repositorio es público).
+
+## 1. Estado real de la tienda (leído hoy)
+
+| Dato | Valor |
+|---|---|
+| Productos publicados en la tienda online | 2: botella de agua para muñeca (3 variantes de color) y manga de compresión para rodilla (9 variantes de «Color y talla») |
+| Producto oculto | 1, con título en inglés («Magnetic Water Bottle Holder…»). No forma parte de los 12; traducir o retirar (bloqueo B-10) |
+| Colecciones | Solo `frontpage` («Home page»). Las 6 colecciones de GADAZOR **no existen** todavía |
+| Precio comparativo | Ambos productos tienen `compare_at_price` (882.99 frente a 588.95; 587.99 frente a 391.95). El tema los muestra como «Oferta». **Confirmar que son precios anteriores reales** (PROFECO: precio de referencia ficticio = publicidad engañosa) |
+| Filtros nativos disponibles | Disponibilidad y Precio (los que Shopify ofrece sin configurar nada). No se ha instalado Search & Discovery |
+| Proveedor | Plataforma AutoDS (según la cuenta del curso). Condiciones sin confirmar por escrito |
+
+## 2. Los 12 artículos
+
+Nombres comerciales propuestos en **es-MX**: descriptivos y sin afirmaciones no verificadas. No llevan «GADAZOR» en el nombre para no sugerir fabricación propia.
+
+| # | Artículo (brief) | Nombre comercial propuesto (es-MX) | Colección (handle propuesto) | ¿En la tienda? | Atención especial |
+|---|---|---|---|---|---|
+| 1 | Guantes de entrenamiento | Guantes de entrenamiento para gimnasio | `entrenamiento-fitness` | No | Verificar si incluyen muñequera antes de mencionarlo |
+| 2 | Cinta para cabello | Banda deportiva para el cabello | `entrenamiento-fitness` | No | Material y absorción: solo datos del proveedor |
+| 3 | Manga de compresión de rodilla | Rodillera de compresión con correas ajustables | `soporte-confort` | **Sí** («Manga de compresión para rodilla con correas ajustables») | Compresión: **sin** promesas de curación, prevención de lesiones ni tratamiento. Guía de tallas real obligatoria |
+| 4 | Plantillas deportivas de látex | Plantillas deportivas de látex | `soporte-confort` | No | **Aviso de látex** (alergias) si se confirma el material. Sin promesas terapéuticas. Tallas |
+| 5 | Reloj inteligente | Reloj inteligente deportivo | `tecnologia-deportiva` | No | **Sin precisión médica.** Pantalla, sensores, batería y compatibilidad solo si están verificados |
+| 6 | Sensor cardiaco | Sensor de frecuencia cardiaca | `tecnologia-deportiva` | No | Tipo (banda de pecho o brazo), protocolos (Bluetooth/ANT+) y apps compatibles: verificar. Sin uso médico |
+| 7 | Botella de muñeca | Botella de agua para muñeca | `hidratacion` | **Sí** («Botella de agua para muñeca: corre e hidrátate con las manos libres») | Capacidad y material (¿libre de BPA?) solo si está certificado |
+| 8 | Guante sin dedos | Guantes de ciclismo de medio dedo | `ciclismo-outdoor` | No | En la plataforma el enfoque sugerido es «gimnasio»; decidir el uso y describirlo con coherencia |
+| 9 | Braga deportiva | Cubrecuello deportivo | `ciclismo-outdoor` | No | ⚠️ **En México «braga» significa ropa interior**: usar «cubrecuello» o «bandana tubular» |
+| 10 | Braga polar | Cubrecuello de forro polar | `ciclismo-outdoor` | No | Igual que el 9. «Térmico» solo si el proveedor lo acredita |
+| 11 | Pelotas de tenis de entrenamiento | Pelotas de tenis para entrenamiento | `deportes-recreacion` | No | ⚠️ El candidato de la plataforma es una **base de entrenamiento de tenis** (con pelota de rebote), no un paquete de pelotas: confirmar qué producto es |
+| 12 | Balón flotante LED | Balón flotante con luz LED | `deportes-recreacion` | No | Pilas o batería, edad recomendada, superficies y advertencias de seguridad para niños |
+
+## 3. Campos que verificar por artículo
+
+Cada fila del CSV privado tiene estas columnas vacías hasta tener el dato confirmado por escrito:
+
+| Grupo | Campos |
+|---|---|
+| Proveedor | SKU del proveedor, ID en la plataforma, coste unitario, **moneda del coste**, coste y país de origen del envío, stock del proveedor |
+| Producto | Fotos y **licencia de uso**, dimensiones, peso (g), material (¿látex?), tallas y tabla de medidas, variantes (color/talla), compatibilidad, funciones verificadas, contenido de la caja, cuidados, advertencias |
+| Venta (México) | Precio de venta MXN (**lo decide el comerciante**), precio comparativo (solo si existe un precio anterior real), tiempo y costo de entrega **a México**, devoluciones, garantía |
+| Checklist | Proveedor verificado · fotos con licencia · textos sin promesas · precio decidido · metafields completos · pedido de prueba revisado |
+
+Las cifras de coste, envío y días que da la plataforma están **calculadas para Estados Unidos** y con moneda sin confirmar. En el CSV figuran como «referencia» y **no** sirven para fijar precios ni plazos en México.
+
+## 4. Metafields propuestos (namespace `gadazor`)
+
+**No se han creado definiciones en Shopify** (requiere autorización). Se crean en Admin › Configuración › Datos personalizados › Productos. El tema los mostrará en la ficha de producto (fase 06), ocultando cada bloque si el metafield está vacío.
+
+| Clave | Tipo de Shopify | Contenido | Si está vacío |
+|---|---|---|---|
+| `gadazor.especificaciones` | `multi_line_text_field` | Una especificación por línea, «Nombre: valor» (p. ej. «Capacidad: 300 ml») | Se oculta la tabla de especificaciones |
+| `gadazor.material` | `single_line_text_field` | Composición declarada por el proveedor | Se oculta |
+| `gadazor.contiene_latex` | `boolean` | `true` solo si se confirma | `false`/vacío: sin aviso. ⚠️ No publicar plantillas sin haber decidido este campo |
+| `gadazor.guia_tallas` | `page_reference` | Página con la tabla de tallas real | Sin enlace a guía de tallas |
+| `gadazor.contenido_caja` | `list.single_line_text_field` | Un elemento por entrada | Se oculta |
+| `gadazor.cuidados` | `multi_line_text_field` | Lavado y uso | Se oculta |
+| `gadazor.compatibilidad` | `multi_line_text_field` | Wearables: sistemas, apps, protocolos | Se oculta |
+| `gadazor.advertencias` | `multi_line_text_field` | Precauciones (compresión, electrónica, piezas pequeñas…) | Se oculta, salvo el aviso de látex automático si `contiene_latex` = true |
+| `gadazor.dimensiones` | `single_line_text_field` | «L × A × H cm» | Se oculta |
+
+Lo que ya existe de forma nativa en Shopify **no se duplica**: peso de la variante, SKU, código de barras, inventario, proveedor (`vendor`) y tipo de producto.
+
+## 5. Proceso manual de importación segura
+
+1. **Completar la fila del CSV privado** con datos confirmados por escrito (proveedor, fotos con licencia, medidas, material, tiempos y costos de envío a México, devoluciones y garantía). Mientras haya un campo crítico vacío, el producto no se importa.
+2. **Importar desde AutoDS como borrador** (estado *Draft*, sin publicar en el canal Tienda online).
+3. **Editar en el Admin** de Shopify:
+   - título con el nombre comercial es-MX;
+   - descripción sin promesas (ver CLAUDE.md › Veracidad);
+   - imágenes con texto alternativo;
+   - variantes y opciones en español;
+   - SKU y peso;
+   - metafields `gadazor.*`.
+4. **Precio**: lo fija el comerciante. Deja el precio comparativo **vacío** salvo que exista un precio anterior real y documentado.
+5. **Asignar la colección** que le corresponda (sección 2).
+6. **Revisar en la preview** del tema de desarrollo: ficha, colección, búsqueda, carrito, móvil y escritorio.
+7. **Publicar** en el canal Tienda online solo con el checklist completo.
+8. En la cuenta del curso, registrar los cambios de la tienda (nombre, precio, visible u oculto) con sus herramientas.
+
+### Comprobación de pedidos y stock del proveedor (antes y después del lanzamiento)
+- En AutoDS: monitorización de **stock** y de **precio** activa en cada producto. Decidir qué hacer si el proveedor se queda sin stock (p. ej. dejar de vender) y con qué margen.
+- **Pedido de prueba** de extremo a extremo antes del lanzamiento: el comerciante activa el modo de prueba de pagos (cambio en Pagos, solo con su autorización) o hace un pedido real controlado. Comprueba que AutoDS lo recibe, que se puede hacer con el proveedor, que el seguimiento llega al cliente y que la moneda es correcta (MXN).
+- **Revisión semanal**: pedidos en error en AutoDS, tiempos reales de entrega a México y devoluciones.
+- **Nunca** se simula la sincronización ni se modifica el catálogo de producción desde el tema.
+
+## 6. Comportamiento del tema en el catálogo (verificado en la preview real)
+
+- Colección y catálogo completo: rejilla de 2 columnas (móvil) y 4 (escritorio), imágenes cuadradas con `srcset`, 24 productos por página con paginación de Dawn.
+- Precio con el formato de moneda de la tienda («$ 588.95 MXN»). El precio comparativo y el badge «Oferta» solo aparecen cuando `compare_at_price` es mayor que el precio (lógica de Dawn). Badge «Agotado» si no hay disponibilidad.
+- Compra rápida: los productos con variantes muestran «Seleccionar opciones», que abre el selector; **nunca se añade una variante arbitraria**. Los productos de una sola variante la añaden directamente, y el botón se desactiva si está agotada.
+- Filtros: los nativos que ofrezca la tienda (hoy Disponibilidad y Precio). Ordenación nativa.
+- Estados vacíos: colección sin productos y búsqueda sin resultados, con salida al catálogo completo; con filtros, mensaje de Dawn para quitarlos.

@@ -60,6 +60,13 @@
       "editor_hero_no_image": "Sin foto: se muestra el fondo gráfico. Sube una imagen con licencia (escritorio y, opcionalmente, móvil).",
       "editor_info_strip_empty": "Franja sin texto: añade solo datos verificados. Sin texto, la franja no se muestra en la tienda.",
       "editor_benefits_empty": "Añade un título a cada beneficio. Los bloques sin título no se muestran."
+    },
+    "catalog": {
+      "collection_empty_title": "Esta colección aún no tiene productos",
+      "collection_empty_text": "Estamos preparando esta categoría. Mientras tanto, puedes ver todo el catálogo disponible.",
+      "see_all_products": "Ver todo el catálogo",
+      "search_empty_text": "Revisa la ortografía, prueba con una palabra más general o explora el catálogo completo.",
+      "search_empty_title": "Sin resultados para «{{ terms }}»"
     }
   },
   "general": {

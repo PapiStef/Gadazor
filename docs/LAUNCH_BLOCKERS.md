@@ -1,7 +1,7 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 04 (2026-12-01).
+> Última actualización: fase 05 (2026-12-01).
 
 ## Críticos
 
@@ -16,6 +16,7 @@
 | B-07 | Fotografías de producto y marca sin licencia/autorización confirmada | Comerciante | Abierto |
 | B-08 | Pasarela de pago sin verificar en Admin | Comerciante | Abierto |
 | B-09 | Envíos México (zonas, tarifas, plazos) sin configurar/verificar; «envío gratis» sin confirmar | Comerciante | Abierto |
+| B-12 | Precios comparativos actuales (botella 882.99 frente a 588.95; rodillera 587.99 frente a 391.95) mostrados como «Oferta»: confirmar que son precios anteriores reales o eliminarlos (PROFECO) | Comerciante | Abierto |
 | B-10 | Producto oculto con título en inglés en la tienda («Magnetic Water Bottle Holder…»): traducir o retirar antes de mostrarlo | Comerciante | Abierto |
 
 
@@ -28,6 +29,9 @@
 | I-03 | Materiales (látex), precauciones y guías de tallas por producto | Abierto |
 | I-04 | Menús principal y de footer configurados en Admin (pasos en `docs/ADMIN_SETUP.md` §1). El `main-menu` actual es el del tema de un solo producto (Inicio, Botella de muñeca, Cómo se usa, Opiniones, Contacto); el `footer` tiene «Search» en inglés → renombrar a «Buscar» | Abierto |
 | I-14 | El menú enlaza a «Opiniones»: verificar que esa página solo contiene opiniones reales y verificables | Abierto |
+| I-16 | Crear las 6 colecciones de GADAZOR (hoy solo existe `frontpage` «Home page», con nombre en inglés: renombrar u ocultar) | Abierto |
+| I-17 | Completar `private/catalogo-trabajo-NO-IMPORTAR.csv` (12 artículos) antes de importar; nombres es-MX (no «braga»); el artículo 11 no coincide con el candidato | Abierto |
+| I-18 | Repositorio GitHub **público**: valorar hacerlo privado (contiene la configuración del tema y la documentación del negocio) | Abierto |
 | I-15 | Revisar el contenido de las políticas existentes (privacidad, reembolso, términos, envío, contacto, aviso legal) frente a las condiciones reales del proveedor | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
 | I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09). Fase 02: verificado en renderizado local, pendiente en preview real |

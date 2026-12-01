@@ -26,3 +26,6 @@ reports/preview/shopify-real/
 # Python
 __pycache__/
 *.pyc
+
+# Datos de trabajo privados (costes e IDs de proveedor): NO subir, el repositorio es público
+private/
