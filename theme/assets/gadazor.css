@@ -1,0 +1,541 @@
+/*
+  GADAZOR — sistema visual
+  -------------------------------------------------------------
+  Capa de marca sobre Dawn 16.2.0. Se carga después de base.css.
+  - Los colores editables viven en los esquemas de color del tema
+    (Configuración del tema › Colores). Los componentes usan las
+    variables de esquema de Dawn (--color-foreground, --color-button…),
+    así que cambiar un esquema en el editor se refleja aquí.
+  - La paleta --gz-* es la referencia fija de marca (documentación,
+    acentos decorativos y superficies de estado).
+  - Todo selector nuevo usa el prefijo .gz-; los ajustes sobre clases
+    de Dawn se limitan a body.gadazor para no afectar a apps ni al checkout.
+  Documentación: docs/DESIGN_SYSTEM.md
+*/
+
+/* =============================================================
+   1. Tokens
+   ============================================================= */
+:root {
+  /* Paleta de marca (canales RGB, uso: rgb(var(--gz-volt))) */
+  --gz-carbon: 16, 18, 20; /* #101214 */
+  --gz-volt: 200, 250, 50; /* #C8FA32 — nunca como texto sobre fondo claro */
+  --gz-white: 255, 255, 255; /* #FFFFFF */
+  --gz-silver: 233, 236, 239; /* #E9ECEF */
+  --gz-graphite: 48, 52, 58; /* #30343A */
+
+  /* Estados (validados ≥ 4,5:1 sobre blanco; se usan sobre superficie clara) */
+  --gz-error: 196, 22, 28; /* #C4161C */
+  --gz-success: 11, 122, 67; /* #0B7A43 */
+  --gz-warning: 161, 92, 0; /* #A15C00 */
+  --gz-info: var(--gz-graphite);
+
+  /* Espaciado 4/8/12/16/24/32/48/64 (1rem = 10px con escala 100 %) */
+  --gz-space-1: 0.4rem;
+  --gz-space-2: 0.8rem;
+  --gz-space-3: 1.2rem;
+  --gz-space-4: 1.6rem;
+  --gz-space-5: 2.4rem;
+  --gz-space-6: 3.2rem;
+  --gz-space-7: 4.8rem;
+  --gz-space-8: 6.4rem;
+
+  /* Radios 4–8 px */
+  --gz-radius-sm: 0.4rem;
+  --gz-radius-md: 0.6rem;
+  --gz-radius-lg: 0.8rem;
+
+  /* Sombras suaves (solo para capas flotantes: drawers, popovers) */
+  --gz-shadow-sm: 0 0.1rem 0.2rem rgba(var(--gz-carbon), 0.08);
+  --gz-shadow-md: 0 0.4rem 1.6rem rgba(var(--gz-carbon), 0.1);
+  --gz-shadow-lg: 0 1.2rem 3.2rem rgba(var(--gz-carbon), 0.14);
+
+  /* Contenedor y márgenes laterales (móvil 16 px; ≥750 px se respetan los 50 px de Dawn
+     para mantener alineados header y contenido) */
+  --gz-container-max: 144rem;
+  --gz-gutter: 1.6rem;
+
+  /* Tipografía (las familias vienen de Configuración del tema › Tipografía) */
+  --gz-font-display: var(--font-heading-family);
+  --gz-font-text: var(--font-body-family);
+  --gz-tracking-display: 0.01em;
+  --gz-tracking-label: 0.08em;
+  --gz-text-xs: 1.2rem;
+  --gz-text-sm: 1.4rem;
+  --gz-text-md: 1.6rem;
+  --gz-text-lg: 1.8rem;
+
+  /* Interacción */
+  --gz-touch-target: 4.4rem;
+  --gz-focus-width: 0.2rem;
+  --gz-focus-offset: 0.3rem;
+  --gz-hover-overlay: 0.1;
+  --gz-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gz-duration-fast: 120ms;
+  --gz-duration-base: 200ms;
+
+  /* Diagonal contenida (grados del acento del wordmark y bordes diagonales) */
+  --gz-skew: -14deg;
+  --gz-diagonal-depth: 2.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    --gz-gutter: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gz-duration-fast: 0ms;
+    --gz-duration-base: 0ms;
+  }
+}
+
+/* =============================================================
+   2. Base de marca (solo dentro de body.gadazor)
+   ============================================================= */
+
+/* Contenedor: margen lateral de 16 px en móvil.
+   Especificidad 0 (:where) para no pisar los casos especiales de Dawn
+   (header, slider, quick add, lista de colecciones, multicolumna). */
+@media screen and (max-width: 749px) {
+  :where(.gadazor) .page-width:where(:not(.page-width--narrow, .page-width-desktop, .page-width-tablet)) {
+    padding-left: var(--gz-gutter);
+    padding-right: var(--gz-gutter);
+  }
+}
+
+/* Títulos editoriales condensados */
+.gadazor :is(h1, h2, .h0, .h1, .h2, .hxl, .hxxl) {
+  letter-spacing: var(--gz-tracking-display);
+  line-height: 1.05;
+}
+
+.gadazor :is(h3, h4, h5, .h3, .h4, .h5) {
+  letter-spacing: var(--gz-tracking-display);
+  line-height: 1.15;
+}
+
+.gz-headings-uppercase :is(h1, h2, .h0, .h1, .h2, .hxl, .hxxl) {
+  text-transform: uppercase;
+}
+
+/* Los títulos de producto (a menudo largos) conservan su capitalización */
+.gz-headings-uppercase .product__title :is(h1, h2) {
+  text-transform: none;
+}
+
+/* Foco visible.
+   Dawn declara --focused-base-outline solo en :root, así que la variable se
+   resuelve con el color de texto del primer esquema y se hereda ya calculada:
+   en secciones oscuras el anillo quedaba carbón sobre carbón (invisible).
+   Se redeclara en cada esquema para que use su propio color de texto, y se
+   hace opaco (Dawn: 50 %). No se duplican selectores de foco. */
+:root,
+[class*='color-scheme-'] {
+  --focused-base-outline: var(--gz-focus-width) solid rgb(var(--color-foreground));
+  --focused-base-box-shadow: 0 0 0 0.3rem rgb(var(--color-background));
+}
+
+/* Selección de texto con acento Volt (texto carbón: contraste 15:1) */
+.gadazor ::selection {
+  background-color: rgb(var(--gz-volt));
+  color: rgb(var(--gz-carbon));
+}
+
+/* =============================================================
+   3. Botones (extienden .button de Dawn)
+   - Primario: color de botón del esquema (Volt) con texto carbón
+     y contorno del color de texto para separarse de fondos claros.
+   - Secundario: contorno (.button--secondary de Dawn).
+   ============================================================= */
+/* Solo tipografía y transición: tamaños y paddings siguen siendo los de Dawn
+   (altura mínima 45 px + borde ≥ 44 px). Especificidad 0 en el contexto para
+   que las variantes de Dawn (.button--tertiary, .button--small) sigan mandando. */
+:where(.gadazor) .button,
+:where(.gadazor) .shopify-challenge__button,
+:where(.gadazor) .customer button {
+  font-family: var(--gz-font-display);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+  transition: box-shadow var(--gz-duration-fast) var(--gz-ease),
+    background-image var(--gz-duration-fast) var(--gz-ease), transform var(--gz-duration-fast) var(--gz-ease);
+}
+
+/* La fuente condensada se ve pequeña a 15 px: 16 px en botones estándar */
+:where(.gadazor) .button:not(.button--tertiary):not(.button--small),
+:where(.gadazor) .shopify-challenge__button {
+  font-size: var(--gz-text-md);
+}
+
+/* Contorno del primario (Dawn lo oculta cuando el borde está al 100 %) */
+.gadazor .button:not(.button--secondary):not(.button--tertiary)::after {
+  --border-opacity: 1;
+}
+
+/* Hover: velo del color del texto del botón (oscurece Volt, aclara carbón) */
+.gadazor .button:not([disabled]):not([aria-disabled='true']):hover,
+.gadazor .shopify-challenge__button:hover,
+.gadazor .customer button:hover {
+  background-image: linear-gradient(
+    rgba(var(--color-button-text), var(--gz-hover-overlay)),
+    rgba(var(--color-button-text), var(--gz-hover-overlay))
+  );
+}
+
+.gadazor .button:not([disabled]):not([aria-disabled='true']):active {
+  transform: translateY(0.1rem);
+}
+
+/* Área táctil mínima de 44 px en la variante terciaria de Dawn (39 px de serie) */
+.gadazor .button--tertiary {
+  min-height: var(--gz-touch-target);
+}
+
+/* Foco de botón: anillo separado del relleno, visible en cualquier esquema */
+.gadazor .button:focus-visible,
+.gadazor .button.focused,
+.gadazor .shopify-payment-button__button--unbranded:focus-visible {
+  outline: var(--gz-focus-width) solid rgb(var(--color-foreground));
+  outline-offset: var(--gz-focus-offset);
+  box-shadow: none;
+}
+
+/* Botón de icono / texto sin relleno con área táctil de 44 px */
+.gz-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gz-space-2);
+  min-height: var(--gz-touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--color-foreground));
+  font-family: var(--gz-font-display);
+  font-weight: var(--font-heading-weight);
+  font-size: var(--gz-text-md);
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 0.2rem;
+  text-underline-offset: 0.5rem;
+  cursor: pointer;
+}
+
+.gz-link-button:hover {
+  text-decoration-thickness: 0.3rem;
+}
+
+/* =============================================================
+   4. Etiqueta informativa (.gz-tag) y badges de Dawn
+   No es un badge de oferta: solo información verificada
+   (p. ej. «Contiene látex», «Bluetooth»).
+   ============================================================= */
+.gz-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gz-space-1);
+  min-height: 2.4rem;
+  padding: var(--gz-space-1) var(--gz-space-2);
+  border: 0.1rem solid rgba(var(--color-foreground), 0.55);
+  border-radius: var(--gz-radius-sm);
+  background-color: transparent;
+  color: rgb(var(--color-foreground));
+  font-family: var(--gz-font-text);
+  font-size: var(--gz-text-xs);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: var(--gz-tracking-label);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gz-tag .svg-wrapper,
+.gz-tag svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+}
+
+.gz-tag--accent {
+  border-color: rgb(var(--gz-carbon));
+  background-color: rgb(var(--gz-volt));
+  color: rgb(var(--gz-carbon));
+}
+
+.gz-tag--inverse {
+  border-color: rgb(var(--color-foreground));
+  background-color: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+.gz-tag--subtle {
+  border-color: transparent;
+  background-color: rgba(var(--color-foreground), 0.08);
+}
+
+.gz-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gz-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gadazor .badge {
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+  padding: 0.5rem 0.8rem;
+}
+
+/* =============================================================
+   5. Cards (reutilizan card-product y card-collection de Dawn)
+   ============================================================= */
+.gadazor .card__heading {
+  letter-spacing: 0;
+}
+
+.gadazor .collection-card-wrapper .card__heading,
+.gadazor .collection-list .card__heading {
+  font-size: calc(var(--font-heading-scale) * 2rem);
+  letter-spacing: var(--gz-tracking-display);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.gadazor .product-card-wrapper .card__heading {
+  font-family: var(--gz-font-text);
+  font-weight: var(--font-body-weight);
+  font-size: var(--gz-text-md);
+  line-height: 1.35;
+  text-transform: none;
+}
+
+.gadazor .product-card-wrapper .card__heading a {
+  color: rgb(var(--color-foreground));
+}
+
+.gadazor .product-card-wrapper .price {
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0;
+  color: rgb(var(--color-foreground));
+}
+
+.gadazor .product-card-wrapper .price--on-sale .price-item--regular {
+  font-weight: var(--font-body-weight);
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+/* Zoom sutil de imagen al pasar el ratón; desactivado con reduced motion */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .gadazor .card-wrapper .card__media img {
+    transition: transform var(--gz-duration-base) var(--gz-ease);
+  }
+
+  .gadazor .card-wrapper:hover .card__media img {
+    transform: scale(1.03);
+  }
+}
+
+/* =============================================================
+   6. Mensajes (.gz-message): error, éxito, aviso, información
+   Superficie clara propia para garantizar contraste en cualquier esquema.
+   ============================================================= */
+.gz-message {
+  --gz-message-accent: var(--gz-info);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gz-space-3);
+  padding: var(--gz-space-3) var(--gz-space-4);
+  border: 0.1rem solid rgba(var(--gz-carbon), 0.16);
+  border-left: 0.4rem solid rgb(var(--gz-message-accent));
+  border-radius: var(--gz-radius-sm);
+  background-color: rgb(var(--gz-white));
+  color: rgb(var(--gz-carbon));
+  font-size: var(--gz-text-sm);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.gz-message--error {
+  --gz-message-accent: var(--gz-error);
+}
+
+.gz-message--success {
+  --gz-message-accent: var(--gz-success);
+}
+
+.gz-message--warning {
+  --gz-message-accent: var(--gz-warning);
+}
+
+.gz-message__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  color: rgb(var(--gz-message-accent));
+}
+
+.gz-message__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gz-message__body {
+  min-width: 0;
+}
+
+.gz-message__title {
+  display: block;
+  margin: 0 0 var(--gz-space-1);
+  font-weight: var(--font-body-weight-bold);
+  color: rgb(var(--gz-carbon));
+}
+
+.gz-message__text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.gz-message__text a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* =============================================================
+   7. Estado vacío (.gz-empty)
+   ============================================================= */
+.gz-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gz-space-4);
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--gz-space-7) 0;
+  text-align: center;
+}
+
+.gz-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: var(--gz-radius-lg);
+  background-color: rgba(var(--color-foreground), 0.06);
+  color: rgb(var(--color-foreground));
+}
+
+.gz-empty__icon svg {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.gz-empty__title {
+  margin: 0;
+}
+
+.gz-empty__text {
+  margin: 0;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.gz-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gz-space-3);
+  margin-top: var(--gz-space-2);
+}
+
+/* =============================================================
+   8. Wordmark provisional (se sustituye subiendo un logo)
+   ============================================================= */
+.gz-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin: 0;
+  color: rgb(var(--color-foreground));
+  font-family: var(--gz-font-display);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gz-wordmark__mark {
+  display: none;
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.78em;
+  background-color: rgb(var(--gz-volt));
+  box-shadow: inset 0 0 0 0.1rem rgb(var(--gz-carbon));
+  transform: skewX(var(--gz-skew));
+}
+
+.gz-wordmark--accent .gz-wordmark__mark {
+  display: inline-block;
+}
+
+/* =============================================================
+   9. Utilidades editoriales
+   ============================================================= */
+
+/* Antetítulo / eyebrow */
+.gz-eyebrow {
+  display: inline-block;
+  margin: 0 0 var(--gz-space-3);
+  font-family: var(--gz-font-text);
+  font-size: var(--gz-text-xs);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+/* Subrayado de acento: barra Volt bajo un título (decorativa) */
+.gz-accent-rule {
+  display: block;
+  width: 4.8rem;
+  height: 0.4rem;
+  margin-top: var(--gz-space-3);
+  background-color: rgb(var(--gz-volt));
+  box-shadow: inset 0 0 0 0.1rem rgba(var(--gz-carbon), 0.35);
+  transform: skewX(var(--gz-skew));
+}
+
+/* Borde inferior diagonal muy contenido para bloques de color */
+.gz-edge-diagonal {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--gz-diagonal-depth)), 0 100%);
+  padding-bottom: calc(var(--gz-diagonal-depth) + var(--gz-space-5));
+}
+
+@media screen and (max-width: 749px) {
+  .gz-edge-diagonal {
+    --gz-diagonal-depth: 1.2rem;
+  }
+}
+
+/* Marca visible de contenido provisional (nunca debe llegar a producción) */
+.gz-placeholder-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gz-space-2);
+  padding: var(--gz-space-1) var(--gz-space-2);
+  border: 0.1rem dashed rgba(var(--color-foreground), 0.6);
+  border-radius: var(--gz-radius-sm);
+  font-size: var(--gz-text-xs);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: var(--gz-tracking-label);
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}

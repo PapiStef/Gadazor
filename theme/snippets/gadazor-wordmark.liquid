@@ -1,0 +1,22 @@
+{% doc %}
+  Wordmark tipográfico provisional de GADAZOR. Se usa solo cuando no hay
+  logotipo en Configuración del tema › Logo; al subir un logo, el header lo
+  muestra en su lugar sin tocar código.
+
+  El texto es el nombre de la tienda (shop.name) para no fijar la marca en código.
+  El acento diagonal Volt es decorativo (aria-hidden) y se puede desactivar en
+  Configuración del tema › GADAZOR.
+
+  @param {string} [class] - Clases extra para el contenedor (p. ej. `h2`).
+  @param {string} [text] - Texto alternativo al nombre de la tienda.
+
+  @example
+  {% render 'gadazor-wordmark', class: 'h2' %}
+{% enddoc %}
+{%- liquid
+  assign gz_wordmark_text = text | default: shop.name
+-%}
+<span class="gz-wordmark{% if settings.gz_wordmark_accent %} gz-wordmark--accent{% endif %}{% if class != blank %} {{ class }}{% endif %}">
+  <span class="gz-wordmark__mark" aria-hidden="true"></span>
+  <span class="gz-wordmark__text">{{ gz_wordmark_text | escape }}</span>
+</span>

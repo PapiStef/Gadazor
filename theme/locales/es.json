@@ -1,4 +1,51 @@
 {
+  "gadazor": {
+    "brand": {
+      "tagline": "Supera tus límites",
+      "tagline_secondary": "Equípate. Entrena. Evoluciona."
+    },
+    "style_guide": {
+      "eyebrow": "Uso interno · QA",
+      "title": "Sistema de diseño",
+      "lead": "Tokens y componentes de GADAZOR aplicados sobre el tema. Revisa cada esquema de color, estado e interacción antes de lanzar.",
+      "internal_note": "Página interna: no enlazar en menús ni mostrar a clientes",
+      "palette": "Paleta",
+      "swatch_carbon": "Fondos oscuros y texto principal",
+      "swatch_volt": "Acento y botón primario. Nunca como texto sobre fondo claro",
+      "swatch_white": "Fondo principal y texto sobre oscuro",
+      "swatch_silver": "Fondos secundarios y separadores",
+      "swatch_graphite": "Footer y superficies oscuras secundarias",
+      "typography": "Tipografía",
+      "eyebrow_sample": "Antetítulo",
+      "heading_sample": "Título de sección",
+      "body_sample": "Texto de ejemplo para revisar la legibilidad del cuerpo de texto: longitud de línea, interlineado y contraste sobre cada fondo.",
+      "body_sample_short": "Texto de ejemplo sobre este esquema de color.",
+      "caption_sample": "Texto auxiliar de ejemplo",
+      "schemes": "Componentes por esquema de color",
+      "scheme_label": "Esquema {{ number }}",
+      "button_primary": "Primario",
+      "button_secondary": "Secundario",
+      "button_disabled": "Deshabilitado",
+      "button_tertiary": "Terciario",
+      "button_link": "Enlace",
+      "tag_outline": "Etiqueta",
+      "tag_subtle": "Suave",
+      "tag_inverse": "Inversa",
+      "tag_accent": "Acento",
+      "messages": "Mensajes",
+      "message_title": "No se pudo completar la acción",
+      "message_error": "Mensaje de error de ejemplo. Explica qué ocurrió y cómo resolverlo.",
+      "message_success": "Mensaje de confirmación de ejemplo.",
+      "message_warning": "Mensaje de aviso de ejemplo.",
+      "message_info": "Mensaje informativo de ejemplo.",
+      "empty_states": "Estado vacío",
+      "empty_title": "No hay resultados",
+      "empty_text": "Ejemplo de estado vacío: indica qué pasó y ofrece una salida.",
+      "empty_secondary": "Buscar",
+      "cards": "Cards de colección y producto",
+      "cards_placeholder_note": "Placeholders de Dawn: elige una colección en el editor para ver productos reales"
+    }
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Entrar a la tienda usando contraseña:",

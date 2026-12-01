@@ -1,0 +1,83 @@
+{% doc %}
+  Estado vacío honesto: explica que no hay resultados/contenido y ofrece una
+  salida real (URL nativa de Shopify o configurada en el editor).
+  Las acciones solo se muestran si tienen URL y texto.
+
+  @param {string} title - Título (texto ya traducido).
+  @param {string} [text] - Explicación breve.
+  @param {string} [icon] - `search`, `cart`, `collection` o `generic` (por defecto).
+  @param {string} [heading_tag] - `h1`, `h2` (por defecto) o `h3`.
+  @param {string} [primary_url] - URL del botón primario (p. ej. routes.all_products_collection_url).
+  @param {string} [primary_label] - Texto del botón primario.
+  @param {string} [secondary_url] - URL del botón secundario.
+  @param {string} [secondary_label] - Texto del botón secundario.
+
+  @example
+  {% render 'gadazor-empty-state',
+    title: 'templates.search.no_results' | t: terms: search.terms,
+    icon: 'search',
+    primary_url: routes.all_products_collection_url,
+    primary_label: 'general.continue_shopping' | t
+  %}
+{% enddoc %}
+{%- liquid
+  assign gz_empty_heading = 'h2'
+  if heading_tag == 'h1' or heading_tag == 'h3'
+    assign gz_empty_heading = heading_tag
+  endif
+-%}
+<div class="gz-empty">
+  <span class="gz-empty__icon" aria-hidden="true">
+    {%- case icon -%}
+      {%- when 'search' -%}
+        <svg viewBox="0 0 32 32" fill="none" focusable="false">
+          <circle cx="14" cy="14" r="8.5" stroke="currentColor" stroke-width="2.5"/>
+          <path d="m20.5 20.5 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      {%- when 'cart' -%}
+        <svg viewBox="0 0 32 32" fill="none" focusable="false">
+          <path d="M4 6h3.5l3 14h14L28 10H9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12.5" cy="25.5" r="2" fill="currentColor"/>
+          <circle cx="22.5" cy="25.5" r="2" fill="currentColor"/>
+        </svg>
+      {%- when 'collection' -%}
+        <svg viewBox="0 0 32 32" fill="none" focusable="false">
+          <rect x="5" y="5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="18" y="5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="5" y="18" width="9" height="9" rx="1" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="18" y="18" width="9" height="9" rx="1" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+      {%- else -%}
+        <svg viewBox="0 0 32 32" fill="none" focusable="false">
+          <path d="M5 10 16 4l11 6v12l-11 6-11-6V10Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="m5 10 11 6 11-6M16 16v12" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+    {%- endcase -%}
+  </span>
+  <{{ gz_empty_heading }} class="gz-empty__title h2">{{ title | escape }}</{{ gz_empty_heading }}>
+  {%- if text != blank -%}
+    <p class="gz-empty__text">{{ text | escape }}</p>
+  {%- endif -%}
+  {%- liquid
+    # Liquid no admite paréntesis y evalúa and/or de derecha a izquierda:
+    # se calculan las condiciones por separado.
+    assign gz_empty_has_primary = false
+    if primary_url != blank and primary_label != blank
+      assign gz_empty_has_primary = true
+    endif
+    assign gz_empty_has_secondary = false
+    if secondary_url != blank and secondary_label != blank
+      assign gz_empty_has_secondary = true
+    endif
+  -%}
+  {%- if gz_empty_has_primary or gz_empty_has_secondary -%}
+    <div class="gz-empty__actions">
+      {%- if gz_empty_has_primary -%}
+        <a href="{{ primary_url }}" class="button">{{ primary_label | escape }}</a>
+      {%- endif -%}
+      {%- if gz_empty_has_secondary -%}
+        <a href="{{ secondary_url }}" class="button button--secondary">{{ secondary_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

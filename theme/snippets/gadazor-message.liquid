@@ -1,0 +1,78 @@
+{% doc %}
+  Mensaje de estado accesible (error, éxito, aviso, información).
+  - `error` usa role="alert" (se anuncia de inmediato).
+  - El resto usa role="status" (anuncio cortés).
+  Si `text` está vacío no se renderiza nada. El texto se escapa; para
+  enlaces, pasar `text_html` ya construido de forma segura.
+
+  @param {string} [type] - `error`, `success`, `warning` o `info` (por defecto).
+  @param {string} [title] - Título opcional en negrita.
+  @param {string} [text] - Texto del mensaje (se escapa).
+  @param {string} [text_html] - Texto con HTML de confianza (alternativa a `text`).
+  @param {string} [id] - id del contenedor (para aria-describedby desde un campo).
+  @param {boolean} [live] - false para no anunciarlo (mensaje estático). Por defecto true.
+
+  @example
+  {% render 'gadazor-message', type: 'error', text: form.errors.messages.email, id: 'ContactForm-email-error' %}
+{% enddoc %}
+{%- if text != blank or text_html != blank -%}
+  {%- liquid
+    assign gz_msg_type = 'info'
+    if type == 'error' or type == 'success' or type == 'warning'
+      assign gz_msg_type = type
+    endif
+    assign gz_msg_role = 'status'
+    if gz_msg_type == 'error'
+      assign gz_msg_role = 'alert'
+    endif
+  -%}
+  <div
+    class="gz-message gz-message--{{ gz_msg_type }}"
+    {% if live != false %}
+      role="{{ gz_msg_role }}"
+    {% endif %}
+    {% if id != blank %}
+      id="{{ id | escape }}"
+    {% endif %}
+  >
+    <span class="gz-message__icon" aria-hidden="true">
+      {%- case gz_msg_type -%}
+        {%- when 'error' -%}
+          <svg viewBox="0 0 20 20" fill="none" focusable="false">
+            <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 5.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="10" cy="14" r="1.1" fill="currentColor"/>
+          </svg>
+        {%- when 'success' -%}
+          <svg viewBox="0 0 20 20" fill="none" focusable="false">
+            <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5"/>
+            <path d="m6.25 10.25 2.5 2.5 5-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        {%- when 'warning' -%}
+          <svg viewBox="0 0 20 20" fill="none" focusable="false">
+            <path d="M10 2.75 18 17H2L10 2.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 8v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="10" cy="14.6" r="1" fill="currentColor"/>
+          </svg>
+        {%- else -%}
+          <svg viewBox="0 0 20 20" fill="none" focusable="false">
+            <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="10" cy="6.2" r="1.1" fill="currentColor"/>
+          </svg>
+      {%- endcase -%}
+    </span>
+    <div class="gz-message__body">
+      {%- if title != blank -%}
+        <strong class="gz-message__title">{{ title | escape }}</strong>
+      {%- endif -%}
+      <p class="gz-message__text">
+        {%- if text_html != blank -%}
+          {{- text_html -}}
+        {%- else -%}
+          {{- text | escape -}}
+        {%- endif -%}
+      </p>
+    </div>
+  </div>
+{%- endif -%}

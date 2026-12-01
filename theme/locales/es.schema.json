@@ -1,5 +1,26 @@
 {
   "settings_schema": {
+    "gadazor": {
+      "name": "GADAZOR",
+      "settings": {
+        "header_typography": {
+          "content": "Tipografía de marca"
+        },
+        "gz_heading_uppercase": {
+          "label": "Títulos principales en mayúsculas",
+          "info": "Afecta a los títulos H1 y H2. Los títulos de producto conservan su capitalización."
+        },
+        "header_wordmark": {
+          "content": "Wordmark provisional"
+        },
+        "wordmark_paragraph": {
+          "content": "Si no hay logotipo en Logo, el header muestra el nombre de la tienda como wordmark tipográfico. Al subir un logo, este lo sustituye automáticamente."
+        },
+        "gz_wordmark_accent": {
+          "label": "Mostrar acento diagonal Volt en el wordmark"
+        }
+      }
+    },
     "colors": {
       "name": "Colores",
       "settings": {
@@ -375,6 +396,30 @@
     }
   },
   "sections": {
+    "gadazor_style_guide": {
+      "name": "GADAZOR: guía de estilos (QA)",
+      "settings": {
+        "paragraph": {
+          "content": "Sección interna para revisar el sistema de diseño. Asigna esta plantilla solo a una página oculta y no la enlaces en menús."
+        },
+        "collection": {
+          "label": "Colección para las cards",
+          "info": "Muestra productos reales. Sin colección se ven los placeholders de Dawn."
+        },
+        "image_ratio": {
+          "label": "Proporción de imagen",
+          "options__1": {
+            "label": "Adaptar a la imagen"
+          },
+          "options__2": {
+            "label": "Vertical"
+          },
+          "options__3": {
+            "label": "Cuadrada"
+          }
+        }
+      }
+    },
     "all": {
       "padding": {
         "section_padding_heading": "Relleno",

@@ -1,5 +1,26 @@
 {
   "settings_schema": {
+    "gadazor": {
+      "name": "GADAZOR",
+      "settings": {
+        "header_typography": {
+          "content": "Brand typography"
+        },
+        "gz_heading_uppercase": {
+          "label": "Uppercase main headings",
+          "info": "Applies to H1 and H2 headings. Product titles keep their original casing."
+        },
+        "header_wordmark": {
+          "content": "Provisional wordmark"
+        },
+        "wordmark_paragraph": {
+          "content": "When no logo is set under Logo, the header shows the store name as a typographic wordmark. Uploading a logo replaces it automatically."
+        },
+        "gz_wordmark_accent": {
+          "label": "Show Volt diagonal accent in the wordmark"
+        }
+      }
+    },
     "global": {
       "settings": {
         "header__border": {
@@ -375,6 +396,30 @@
     }
   },
   "sections": {
+    "gadazor_style_guide": {
+      "name": "GADAZOR: style guide (QA)",
+      "settings": {
+        "paragraph": {
+          "content": "Internal section to review the design system. Assign this template only to a hidden page and do not link it in menus."
+        },
+        "collection": {
+          "label": "Collection for cards",
+          "info": "Shows real products. Without a collection, Dawn placeholders are shown."
+        },
+        "image_ratio": {
+          "label": "Image ratio",
+          "options__1": {
+            "label": "Adapt to image"
+          },
+          "options__2": {
+            "label": "Portrait"
+          },
+          "options__3": {
+            "label": "Square"
+          }
+        }
+      }
+    },
     "all": {
       "animation": {
         "content": "Animations",

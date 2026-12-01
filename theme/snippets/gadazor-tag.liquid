@@ -1,0 +1,37 @@
+{% doc %}
+  Etiqueta informativa (no promocional). Solo para datos verificados del
+  producto o del contenido: material, compatibilidad, categoría…
+  Nunca para urgencia, escasez ni descuentos inventados.
+  Si `text` está vacío no se renderiza nada.
+
+  @param {string} text - Texto de la etiqueta.
+  @param {string} [style] - `outline` (por defecto), `accent` (Volt), `inverse` o `subtle`.
+  @param {string} [icon] - Nombre de un SVG de assets/ (p. ej. `icon-info.svg`), decorativo.
+  @param {string} [tag] - Elemento HTML: `span` (por defecto) o `li`.
+
+  @example
+  {% render 'gadazor-tag', text: 'Bluetooth', style: 'subtle' %}
+{% enddoc %}
+{%- if text != blank -%}
+  {%- liquid
+    assign gz_tag_element = 'span'
+    if tag == 'li'
+      assign gz_tag_element = 'li'
+    endif
+    assign gz_tag_modifier = ''
+    case style
+      when 'accent'
+        assign gz_tag_modifier = ' gz-tag--accent'
+      when 'inverse'
+        assign gz_tag_modifier = ' gz-tag--inverse'
+      when 'subtle'
+        assign gz_tag_modifier = ' gz-tag--subtle'
+    endcase
+  -%}
+  <{{ gz_tag_element }} class="gz-tag{{ gz_tag_modifier }}">
+    {%- if icon != blank -%}
+      <span class="svg-wrapper" aria-hidden="true">{{- icon | inline_asset_content -}}</span>
+    {%- endif -%}
+    {{- text | escape -}}
+  </{{ gz_tag_element }}>
+{%- endif -%}

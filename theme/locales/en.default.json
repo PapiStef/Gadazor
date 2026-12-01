@@ -1,4 +1,51 @@
 {
+  "gadazor": {
+    "brand": {
+      "tagline": "Push your limits",
+      "tagline_secondary": "Gear up. Train. Evolve."
+    },
+    "style_guide": {
+      "eyebrow": "Internal use · QA",
+      "title": "Design system",
+      "lead": "GADAZOR tokens and components applied to the theme. Review every color scheme, state and interaction before launch.",
+      "internal_note": "Internal page: do not link in menus or show to customers",
+      "palette": "Palette",
+      "swatch_carbon": "Dark backgrounds and primary text",
+      "swatch_volt": "Accent and primary button. Never as text on light backgrounds",
+      "swatch_white": "Main background and text on dark",
+      "swatch_silver": "Secondary backgrounds and dividers",
+      "swatch_graphite": "Footer and secondary dark surfaces",
+      "typography": "Typography",
+      "eyebrow_sample": "Eyebrow",
+      "heading_sample": "Section heading",
+      "body_sample": "Sample text to review body copy legibility: line length, line height and contrast on every background.",
+      "body_sample_short": "Sample text on this color scheme.",
+      "caption_sample": "Sample helper text",
+      "schemes": "Components by color scheme",
+      "scheme_label": "Scheme {{ number }}",
+      "button_primary": "Primary",
+      "button_secondary": "Secondary",
+      "button_disabled": "Disabled",
+      "button_tertiary": "Tertiary",
+      "button_link": "Link",
+      "tag_outline": "Label",
+      "tag_subtle": "Subtle",
+      "tag_inverse": "Inverse",
+      "tag_accent": "Accent",
+      "messages": "Messages",
+      "message_title": "The action could not be completed",
+      "message_error": "Sample error message. Explain what happened and how to fix it.",
+      "message_success": "Sample confirmation message.",
+      "message_warning": "Sample warning message.",
+      "message_info": "Sample informational message.",
+      "empty_states": "Empty state",
+      "empty_title": "No results",
+      "empty_text": "Sample empty state: say what happened and offer a way forward.",
+      "empty_secondary": "Search",
+      "cards": "Collection and product cards",
+      "cards_placeholder_note": "Dawn placeholders: pick a collection in the editor to see real products"
+    }
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Enter store using password:",

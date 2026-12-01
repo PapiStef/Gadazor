@@ -147,6 +147,36 @@
     ]
   },
   {
+    "name": "t:settings_schema.gadazor.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.gadazor.settings.header_typography.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "gz_heading_uppercase",
+        "default": true,
+        "label": "t:settings_schema.gadazor.settings.gz_heading_uppercase.label",
+        "info": "t:settings_schema.gadazor.settings.gz_heading_uppercase.info"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.gadazor.settings.header_wordmark.content"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.gadazor.settings.wordmark_paragraph.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "gz_wordmark_accent",
+        "default": true,
+        "label": "t:settings_schema.gadazor.settings.gz_wordmark_accent.label"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.layout.name",
     "settings": [
       {

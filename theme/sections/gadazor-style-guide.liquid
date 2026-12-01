@@ -1,0 +1,388 @@
+{% comment %}
+  GADAZOR — Guía de estilos (uso interno de QA)
+  Muestra tokens y componentes en todos los esquemas de color del tema.
+  Solo está disponible en la plantilla de página `page.gadazor-guia-estilos`.
+  No enlazar en menús. Las cards usan productos reales de la colección
+  elegida en el editor; si no hay colección, se muestran los placeholders
+  nativos de Dawn (identificados como tales).
+{% endcomment %}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign sg_collection = section.settings.collection
+-%}
+
+<div class="gz-sg color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    <header class="gz-sg__intro">
+      <p class="gz-eyebrow">{{ 'gadazor.style_guide.eyebrow' | t }}</p>
+      <h1 class="h0">{{ 'gadazor.style_guide.title' | t }}</h1>
+      <span class="gz-accent-rule" aria-hidden="true"></span>
+      <p class="gz-sg__lead">{{ 'gadazor.style_guide.lead' | t }}</p>
+      <p class="gz-placeholder-note">{{ 'gadazor.style_guide.internal_note' | t }}</p>
+    </header>
+
+    {%- comment -%} 1. Paleta {%- endcomment -%}
+    <section class="gz-sg__block" aria-labelledby="SgPalette-{{ section.id }}">
+      <h2 id="SgPalette-{{ section.id }}" class="h2">{{ 'gadazor.style_guide.palette' | t }}</h2>
+      <ul class="gz-sg__swatches" role="list">
+        <li class="gz-sg__swatch">
+          <span class="gz-sg__chip" style="--chip: var(--gz-carbon)"></span>
+          <strong>Carbon</strong> <code>#101214</code>
+          <span>{{ 'gadazor.style_guide.swatch_carbon' | t }}</span>
+        </li>
+        <li class="gz-sg__swatch">
+          <span class="gz-sg__chip" style="--chip: var(--gz-volt)"></span>
+          <strong>Volt</strong> <code>#C8FA32</code>
+          <span>{{ 'gadazor.style_guide.swatch_volt' | t }}</span>
+        </li>
+        <li class="gz-sg__swatch">
+          <span class="gz-sg__chip" style="--chip: var(--gz-white)"></span>
+          <strong>Blanco</strong> <code>#FFFFFF</code>
+          <span>{{ 'gadazor.style_guide.swatch_white' | t }}</span>
+        </li>
+        <li class="gz-sg__swatch">
+          <span class="gz-sg__chip" style="--chip: var(--gz-silver)"></span>
+          <strong>Plata</strong> <code>#E9ECEF</code>
+          <span>{{ 'gadazor.style_guide.swatch_silver' | t }}</span>
+        </li>
+        <li class="gz-sg__swatch">
+          <span class="gz-sg__chip" style="--chip: var(--gz-graphite)"></span>
+          <strong>Grafito</strong> <code>#30343A</code>
+          <span>{{ 'gadazor.style_guide.swatch_graphite' | t }}</span>
+        </li>
+      </ul>
+    </section>
+
+    {%- comment -%} 2. Tipografía {%- endcomment -%}
+    <section class="gz-sg__block" aria-labelledby="SgType-{{ section.id }}">
+      <h2 id="SgType-{{ section.id }}" class="h2">{{ 'gadazor.style_guide.typography' | t }}</h2>
+      <div class="gz-sg__type">
+        <p class="gz-eyebrow">{{ 'gadazor.style_guide.eyebrow_sample' | t }}</p>
+        <p class="h0">{{ 'gadazor.brand.tagline' | t }}</p>
+        <p class="h1">{{ 'gadazor.brand.tagline_secondary' | t }}</p>
+        <p class="h2">H2 · {{ 'gadazor.style_guide.heading_sample' | t }}</p>
+        <p class="h3">H3 · {{ 'gadazor.style_guide.heading_sample' | t }}</p>
+        <p class="h4">H4 · {{ 'gadazor.style_guide.heading_sample' | t }}</p>
+        <p class="h5">H5 · {{ 'gadazor.style_guide.heading_sample' | t }}</p>
+        <p>{{ 'gadazor.style_guide.body_sample' | t }}</p>
+        <p class="caption">{{ 'gadazor.style_guide.caption_sample' | t }}</p>
+      </div>
+    </section>
+
+    {%- comment -%} 3. Componentes en cada esquema de color {%- endcomment -%}
+    <section class="gz-sg__block" aria-labelledby="SgSchemes-{{ section.id }}">
+      <h2 id="SgSchemes-{{ section.id }}" class="h2">{{ 'gadazor.style_guide.schemes' | t }}</h2>
+      <div class="gz-sg__schemes">
+        {%- for scheme in settings.color_schemes -%}
+          <div class="gz-sg__scheme color-{{ scheme.id }} gradient">
+            <p class="gz-eyebrow">{{ 'gadazor.style_guide.scheme_label' | t: number: forloop.index }}</p>
+            {%- render 'gadazor-wordmark', class: 'h3' -%}
+            <p class="gz-sg__scheme-text">{{ 'gadazor.style_guide.body_sample_short' | t }}</p>
+            <div class="gz-sg__row">
+              <a href="#SgSchemes-{{ section.id }}" class="button">{{ 'gadazor.style_guide.button_primary' | t }}</a>
+              <a href="#SgSchemes-{{ section.id }}" class="button button--secondary">
+                {{- 'gadazor.style_guide.button_secondary' | t -}}
+              </a>
+            </div>
+            <div class="gz-sg__row">
+              <button type="button" class="button" disabled>{{ 'gadazor.style_guide.button_disabled' | t }}</button>
+              <button type="button" class="button button--tertiary">{{ 'gadazor.style_guide.button_tertiary' | t }}</button>
+              <button type="button" class="gz-link-button">{{ 'gadazor.style_guide.button_link' | t }}</button>
+            </div>
+            {%- liquid
+              assign sg_tag_outline = 'gadazor.style_guide.tag_outline' | t
+              assign sg_tag_subtle = 'gadazor.style_guide.tag_subtle' | t
+              assign sg_tag_inverse = 'gadazor.style_guide.tag_inverse' | t
+              assign sg_tag_accent = 'gadazor.style_guide.tag_accent' | t
+            -%}
+            <ul class="gz-tag-list" role="list">
+              {%- render 'gadazor-tag', text: sg_tag_outline, tag: 'li' -%}
+              {%- render 'gadazor-tag', text: sg_tag_subtle, style: 'subtle', tag: 'li' -%}
+              {%- render 'gadazor-tag', text: sg_tag_inverse, style: 'inverse', tag: 'li' -%}
+              {%- render 'gadazor-tag', text: sg_tag_accent, style: 'accent', tag: 'li' -%}
+            </ul>
+            <div class="gz-sg__row">
+              <span class="badge color-{{ settings.sale_badge_color_scheme }}">
+                {{- 'products.product.on_sale' | t -}}
+              </span>
+              <span class="badge color-{{ settings.sold_out_badge_color_scheme }}">
+                {{- 'products.product.sold_out' | t -}}
+              </span>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </section>
+
+    {%- comment -%} 4. Mensajes {%- endcomment -%}
+    <section class="gz-sg__block" aria-labelledby="SgMessages-{{ section.id }}">
+      <h2 id="SgMessages-{{ section.id }}" class="h2">{{ 'gadazor.style_guide.messages' | t }}</h2>
+      <div class="gz-sg__stack">
+        {%- liquid
+          assign sg_msg_error = 'gadazor.style_guide.message_error' | t
+          assign sg_msg_success = 'gadazor.style_guide.message_success' | t
+          assign sg_msg_warning = 'gadazor.style_guide.message_warning' | t
+          assign sg_msg_info = 'gadazor.style_guide.message_info' | t
+          assign sg_msg_title = 'gadazor.style_guide.message_title' | t
+        -%}
+        {%- render 'gadazor-message', type: 'error', title: sg_msg_title, text: sg_msg_error, live: false -%}
+        {%- render 'gadazor-message', type: 'success', text: sg_msg_success, live: false -%}
+        {%- render 'gadazor-message', type: 'warning', text: sg_msg_warning, live: false -%}
+        {%- render 'gadazor-message', type: 'info', text: sg_msg_info, live: false -%}
+      </div>
+    </section>
+
+    {%- comment -%} 5. Estado vacío {%- endcomment -%}
+    <section class="gz-sg__block" aria-labelledby="SgEmpty-{{ section.id }}">
+      <h2 id="SgEmpty-{{ section.id }}" class="h2">{{ 'gadazor.style_guide.empty_states' | t }}</h2>
+      <div class="gz-sg__panel">
+        {%- liquid
+          assign sg_empty_title = 'gadazor.style_guide.empty_title' | t
+          assign sg_empty_text = 'gadazor.style_guide.empty_text' | t
+          assign sg_empty_primary = 'general.continue_shopping' | t
+          assign sg_empty_secondary = 'gadazor.style_guide.empty_secondary' | t
+        -%}
+        {%- render 'gadazor-empty-state',
+          title: sg_empty_title,
+          text: sg_empty_text,
+          icon: 'search',
+          heading_tag: 'h3',
+          primary_url: routes.all_products_collection_url,
+          primary_label: sg_empty_primary,
+          secondary_url: routes.search_url,
+          secondary_label: sg_empty_secondary
+        -%}
+      </div>
+    </section>
+
+    {%- comment -%} 6. Cards {%- endcomment -%}
+    <section class="gz-sg__block" aria-labelledby="SgCards-{{ section.id }}">
+      <h2 id="SgCards-{{ section.id }}" class="h2">{{ 'gadazor.style_guide.cards' | t }}</h2>
+      {%- if sg_collection == blank -%}
+        <p class="gz-placeholder-note">{{ 'gadazor.style_guide.cards_placeholder_note' | t }}</p>
+      {%- endif -%}
+      <ul class="grid product-grid grid--2-col-tablet-down grid--4-col-desktop gz-sg__grid" role="list">
+        <li class="grid__item">
+          {%- render 'card-collection',
+            card_collection: sg_collection,
+            media_aspect_ratio: section.settings.image_ratio,
+            columns: 4
+          -%}
+        </li>
+        {%- if sg_collection != blank and sg_collection.products_count > 0 -%}
+          {%- for product in sg_collection.products limit: 3 -%}
+            <li class="grid__item">
+              {%- render 'card-product',
+                card_product: product,
+                media_aspect_ratio: section.settings.image_ratio,
+                section_id: section.id,
+                skip_styles: true
+              -%}
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            <li class="grid__item">
+              {%- render 'card-product', media_aspect_ratio: section.settings.image_ratio, skip_styles: true -%}
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </section>
+  </div>
+</div>
+
+{% stylesheet %}
+  .gz-sg__intro {
+    max-width: 80rem;
+    margin-bottom: var(--gz-space-7);
+  }
+
+  .gz-sg__lead {
+    font-size: var(--gz-text-lg);
+    color: rgba(var(--color-foreground), 0.75);
+  }
+
+  .gz-sg__block {
+    margin-top: var(--gz-space-7);
+  }
+
+  .gz-sg__block > .h2 {
+    margin: 0 0 var(--gz-space-5);
+  }
+
+  .gz-sg__swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--gz-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gz-sg__swatch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gz-space-1);
+    font-size: var(--gz-text-sm);
+  }
+
+  .gz-sg__swatch strong {
+    color: rgb(var(--color-foreground));
+  }
+
+  .gz-sg__chip {
+    display: block;
+    height: 8rem;
+    margin-bottom: var(--gz-space-2);
+    border: 0.1rem solid rgba(var(--gz-carbon), 0.2);
+    border-radius: var(--gz-radius-sm);
+    background-color: rgb(var(--chip));
+  }
+
+  .gz-sg__type > * {
+    margin: 0 0 var(--gz-space-3);
+  }
+
+  .gz-sg__schemes {
+    display: grid;
+    gap: var(--gz-space-4);
+  }
+
+  @media screen and (min-width: 990px) {
+    .gz-sg__schemes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .gz-sg__scheme {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gz-space-4);
+    padding: var(--gz-space-5) var(--gz-space-4);
+    border: 0.1rem solid rgba(var(--gz-carbon), 0.12);
+    border-radius: var(--gz-radius-md);
+  }
+
+  @media screen and (min-width: 750px) {
+    .gz-sg__scheme {
+      padding: var(--gz-space-6);
+    }
+  }
+
+  .gz-sg__scheme > .gz-eyebrow,
+  .gz-sg__scheme-text {
+    margin: 0;
+  }
+
+  .gz-sg__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gz-space-3);
+  }
+
+  .gz-sg__stack {
+    display: grid;
+    gap: var(--gz-space-3);
+    max-width: 72rem;
+  }
+
+  .gz-sg__panel {
+    border: 0.1rem solid rgba(var(--color-foreground), 0.12);
+    border-radius: var(--gz-radius-md);
+    padding: 0 var(--gz-space-4);
+  }
+
+  .gz-sg__grid {
+    margin-top: var(--gz-space-4);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.gadazor_style_guide.name",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.gadazor_style_guide.settings.paragraph.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.gadazor_style_guide.settings.collection.label",
+      "info": "t:sections.gadazor_style_guide.settings.collection.info"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.gadazor_style_guide.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.gadazor_style_guide.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.gadazor_style_guide.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "portrait",
+      "label": "t:sections.gadazor_style_guide.settings.image_ratio.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 64
+    }
+  ]
+}
+{% endschema %}
