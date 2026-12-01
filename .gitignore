@@ -16,3 +16,4 @@ reports/tmp/
 # Capturas de previsualización (se regeneran con npm run preview:check)
 reports/preview/**/*.png
 reports/theme-check-actual.json
+reports/preview/capturas-fase-02/
