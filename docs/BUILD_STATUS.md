@@ -552,3 +552,8 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Tema GADAZOR: `page.contact.json` `show_email: true` (usa `shop.email`, sin datos personales en el repositorio). Teléfono: en las políticas, no en el tema (evita versionarlo en el repositorio público).
 - Verificación: 5 políticas con teléfono y correo (el aviso legal no lleva contacto, por diseño); contacto y políticas con axe 0 a 390 y 1440 px.
 - B-16 (impuestos de importación) documentado con la tasa global por paquetería y cómo comprobarlo.
+
+## Decisiones del propietario y preguntas frecuentes (2026-12-02)
+- Confirmado por el propietario: precio del sensor ya corregido en AutoDS (la lectura de AutoDS disponible aquí todavía muestra 936; Shopify muestra 798), marca Magene permitida, logo tipográfico y portada gráfica aceptados.
+- AutoDS sobre impuestos de importación: sin regla única; depende del proveedor y del envío → B-16 sigue abierto (decisión pendiente).
+- Tema GADAZOR: `page.faq.json` con respuestas verificadas (q1 plazo 12–15 días naturales, q2 envío gratis, q4 devoluciones 14 días). Vista previa: axe 0 y un H1 a 390 y 1440 px.

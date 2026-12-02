@@ -16,7 +16,7 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto tarda en llegar mi pedido?",
-            "answer": "<p>El plazo depende del producto y de tu ubicación. Consulta los tiempos vigentes en nuestra política de envíos.</p>",
+            "answer": "<p>Normalmente entre 12 y 15 días naturales desde que se confirma tu pago. Algunos productos se envían desde almacenes fuera de México y pasan por la aduana. Cuando tu pedido salga, te enviaremos el número de guía.</p>",
             "policy": "shipping",
             "link": "",
             "link_label": ""
@@ -26,7 +26,7 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta el envío?",
-            "answer": "<p>El costo de envío se calcula en la pantalla de pago antes de que confirmes tu compra.</p>",
+            "answer": "<p>El envío es gratis en todos los pedidos dentro de México. Si esto cambia, verás el costo exacto en la pantalla de pago antes de confirmar tu compra.</p>",
             "policy": "shipping",
             "link": "",
             "link_label": ""
@@ -46,7 +46,7 @@
           "type": "question",
           "settings": {
             "question": "¿Puedo cambiar o devolver un producto?",
-            "answer": "<p>Sí, de acuerdo con las condiciones de nuestra política de reembolsos.</p>",
+            "answer": "<p>Sí. Tienes 14 días naturales desde que recibes tu pedido para devolverlo. Si llega dañado, con un defecto o no es lo que pediste, tú eliges entre la reposición o el reembolso, y nosotros pagamos los envíos.</p>",
             "policy": "refund",
             "link": "",
             "link_label": ""
