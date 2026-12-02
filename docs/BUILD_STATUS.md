@@ -495,3 +495,8 @@ Pruebas: `test:snippets` **26/26** (+8: detección por título y etiqueta, metaf
 - Pendiente (B-17): opciones en inglés/desordenadas, opción «Color» del sensor, 9 imágenes externas sin alt, precio del sensor 598 (Shopify) vs 936 (AutoDS), handles y redirecciones.
 - Verificación: script Playwright + axe a 390 px → plantillas axe 0, aviso de látex presente; sensor `image-alt (9)`; sin desbordamiento.
 - Docs: `CATALOG.md` §7 (tercera revisión), `LAUNCH_BLOCKERS.md` B-17, `QA_REPORT.md`.
+
+## Revisión de catálogo n.º 4 (2026-12-02)
+- Solo lectura; sin cambios en tema ni tienda. Corregido: URL cortas en español, «Talla (EU)», sensor sin opción «Color».
+- Pendiente (B-17): colores en inglés y tallas desordenadas, 9 imágenes sin alt en el sensor, precio del sensor 798 (Shopify) vs 936 (AutoDS), redirecciones 404.
+- Verificación: Playwright + axe 390 px → plantillas axe 0 con aviso de látex; sensor sin selector, `image-alt (9)`.

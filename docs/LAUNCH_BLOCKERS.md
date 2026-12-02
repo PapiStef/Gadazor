@@ -8,7 +8,7 @@
 | # | Bloqueo | Responsable | Estado |
 |---|---|---|---|
 
-| B-17 | Plantillas y sensor **reimportados** y enlazados en AutoDS; descripciones ya sin la línea en inglés; sensor con 1 variante. **Pendiente**: opciones en inglés y tallas desordenadas (plantillas); opción «Color» con el modelo en el sensor (eliminarla o llamarla «Modelo»); 9 imágenes externas sin texto alternativo en la descripción del sensor; **precio del sensor 598.00 en Shopify vs 936 en AutoDS**; handles en inglés y URL antiguas en 404 sin redirección. Ver `docs/CATALOG.md` §7 › Tercera revisión. Aviso de látex: resuelto en el tema; falta confirmar el material con una muestra | Comerciante | Abierto (contenido) |
+| B-17 | Plantillas y sensor reimportados, enlazados en AutoDS, con URL cortas en español; sensor sin opciones. **Pendiente**: valores de «Color» en inglés y tallas desordenadas (plantillas); 9 imágenes externas sin texto alternativo en la descripción del sensor; **precio del sensor 798.00 en Shopify vs 936 en AutoDS**; redirecciones desde las URL antiguas (404). Ver `docs/CATALOG.md` §7 › Cuarta revisión. Aviso de látex: resuelto en el tema; falta confirmar el material con una muestra | Comerciante | Abierto (contenido) |
 | B-03 | Proveedor y condiciones de dropshipping sin confirmar por escrito (tiempos, devoluciones, defectos) | Comerciante | Abierto |
 | B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones. Sin aviso de privacidad, la suscripción del footer permanece oculta | Comerciante | Abierto |
 | B-05 | Datos de contacto y del responsable comercial sin definir | Comerciante | Abierto |

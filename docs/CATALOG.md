@@ -174,3 +174,15 @@ Lectura pública de la tienda (`products.json`), vista previa del tema de desarr
 | Tema | ✅ Aviso de látex antes del botón, axe 0, sin desbordamiento | ✅ Funciona; axe solo falla por las imágenes de la descripción |
 
 Los 4 productos tienen la misma hora de actualización, lo que sugiere una sincronización masiva de AutoDS: si las opciones y el handle se cambiaron en AutoDS, puede que no se hayan enviado a Shopify. Recomendación: cambiar opciones, handle y redirecciones **directamente en el Admin de Shopify** (Productos › editar opción / Buscadores › Identificador de URL, marcando «Crear redirección de URL») y luego comprobar en AutoDS que cada variante sigue enlazada.
+
+### Cuarta revisión (2026-12-02, 13:08 hora de la tienda)
+Solo lectura (tienda pública, vista previa del tema de desarrollo a 390 px + axe, AutoDS).
+
+| Comprobación | Plantillas | Sensor |
+|---|---|---|
+| URL | ✅ `plantillas-deportivas-latex` (200) | ✅ `sensor-frecuencia-cardiaca` (200) |
+| Redirección desde las URL antiguas | ⚠️ Las 3 anteriores (incluida la larga en inglés) dan 404 | ⚠️ Igual |
+| Opciones | ⚠️ «Talla (EU)» ya en español, pero valores «Eu35-36…» desordenados; «Color» sigue en inglés (Grey, Orange, Green, Black) | ✅ Sin opciones (variante única): la ficha no muestra selector |
+| Descripción | ✅ En español, sin afirmaciones médicas ni imágenes. La lista «Tallas disponibles» está desordenada | ⚠️ 9 imágenes del servidor del proveedor sin texto alternativo (axe `image-alt (9)`). Afirma ANT+ y Bluetooth simultáneos, resistencia al sudor y bajo consumo: confirmar con el proveedor (B-18) |
+| Precio Shopify / AutoDS | ✅ 396 / 396 | ⚠️ **798.00 / 936**: siguen sin coincidir |
+| Tema | ✅ Aviso de látex antes del botón, axe 0, sin desbordamiento | ✅ Sin selector, botón activo, sin desbordamiento |
