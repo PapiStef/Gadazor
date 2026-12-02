@@ -24,6 +24,8 @@ const check = (name, ok, detail = '') => {
 const url = (p) => `${STORE}${p}${p.includes('?') ? '&' : '?'}preview_theme_id=${THEME}`;
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
 const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
+// Número real de variantes por producto (datos públicos de la tienda)
+const variantsByTitle = Object.fromEntries((await (await fetch(`${STORE}/products.json`)).json()).products.map((p) => [p.title.trim(), p.variants.length]));
 const jsErrors = [];
 
 async function open(p, width, height = 900) {
@@ -63,7 +65,12 @@ for (const width of [390, 1440]) {
   check(`/collections/all ${width}: precios con formato de moneda de la tienda`, cards.every((c) => /\$\s?[\d,]+\.\d{2}/.test(c.price || '')), cards.map((c) => c.price).join(' | '));
   check(`/collections/all ${width}: imágenes responsivas (srcset)`, cards.every((c) => c.img >= 3), cards.map((c) => `${c.img} anchos, ${c.lazy}`).join(' | '));
   check(`/collections/all ${width}: «Oferta» solo con precio comparativo mayor (datos del Admin)`, cards.every((c) => (c.badges.some((b) => /oferta/i.test(b))) === c.sale), JSON.stringify(cards.map((c) => [c.sale, c.badges])));
-  check(`/collections/all ${width}: productos con variantes → «Seleccionar opciones» (no se añade una variante arbitraria)`, cards.every((c) => /(elegir|seleccionar) opciones/i.test(c.quick || '')), cards.map((c) => c.quick).join(' | '));
+  // Con varias variantes → abre el selector; con una sola → la añade directamente (no es arbitraria)
+  const quickOk = cards.every((c) => {
+    const n = variantsByTitle[c.title] ?? 0;
+    return n > 1 ? /(elegir|seleccionar) opciones/i.test(c.quick || '') : /agregar al carrito/i.test(c.quick || '');
+  });
+  check(`/collections/all ${width}: compra rápida según variantes reales (varias → selector; una → añadir)`, quickOk && cards.some((c) => (variantsByTitle[c.title] ?? 0) === 1), cards.map((c) => `${c.title.slice(0, 22)}… [${variantsByTitle[c.title]} var.] ${c.quick}`).join(' | '));
   const sort = await page.$$eval('select[name="sort_by"] option', (o) => o.map((x) => x.textContent.trim())).catch(() => []);
   check(`/collections/all ${width}: ordenación disponible`, sort.length >= 4, sort.join(', '));
   const filters = await page.$$eval('.facets__summary span, .mobile-facets__summary span', (els) => [...new Set(els.map((e) => e.innerText.trim()).filter(Boolean))]);
@@ -104,6 +111,23 @@ for (const width of [390, 1440]) {
   const asc = await prices('price-ascending');
   const desc = await prices('price-descending');
   check('Ordenación por precio ascendente y descendente', asc.length >= 2 && asc[0] <= asc[asc.length - 1] && desc[0] >= desc[desc.length - 1], `asc ${asc.join(' ')} · desc ${desc.join(' ')}`);
+}
+
+// ---------- Filtros nativos aplicados ----------
+{
+  const prices = async (q) => {
+    const { page, close } = await open(`/collections/all?${q}`, 1440);
+    const r = await page.evaluate(() => ({
+      prices: [...document.querySelectorAll('#product-grid .price-item--last, #product-grid .price-item--sale')].map((e) => parseFloat(e.innerText.replace(/[^\d.]/g, ''))).filter((n) => !Number.isNaN(n)),
+      active: [...document.querySelectorAll('.active-facets__button, .active-facets a')].map((e) => e.innerText.trim()).filter(Boolean),
+    }));
+    await close();
+    return r;
+  };
+  const avail = await prices('filter.v.availability=1');
+  check('Filtro «Disponibilidad: en existencia» devuelve productos y se muestra como activo', avail.prices.length >= 1 && avail.active.length >= 1, `${avail.prices.length} producto(s) · activos: ${avail.active.join(', ')}`);
+  const min = await prices('filter.v.price.gte=500');
+  check('Filtro de precio (≥ 500) solo devuelve productos de 500 o más', min.prices.length >= 1 && min.prices.every((p) => p >= 500), `precios: ${min.prices.join(', ')}`);
 }
 
 // ---------- Búsqueda ----------

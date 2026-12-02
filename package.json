@@ -20,7 +20,9 @@
     "preview:pages": "node tools/preview/check-pages.mjs",
     "audit:lighthouse": "node tools/preview/lighthouse.mjs",
     "audit:seo": "node tools/preview/check-seo.mjs",
-    "audit:a11y": "node tools/preview/check-a11y.mjs"
+    "audit:a11y": "node tools/preview/check-a11y.mjs",
+    "theme:validate": "python3 -I scripts/validate_theme.py theme",
+    "theme:package": "cd theme && shopify theme package && mkdir -p ../dist && mv GADAZOR-*.zip ../dist/"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

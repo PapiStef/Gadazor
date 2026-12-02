@@ -32,3 +32,6 @@ private/
 
 # Informes Lighthouse completos (pesados); se versiona solo summary.json
 reports/lighthouse/**/*.lhr.json
+
+# Paquete del tema (se regenera con shopify theme package)
+dist/
