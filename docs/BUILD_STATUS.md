@@ -527,3 +527,10 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Petición: «Quita los precios tachados, la garantía está en mis políticas». Copia previa: `private/backup-productos-2026-12-02-antes-comparativos.json`.
 - `productVariantsBulkUpdate`: `compareAtPrice` = null en botella (3) y manga (9). Verificado: ningún producto con comparativo; sin «Oferta» en la vista previa. Precios de venta sin cambios.
 - Garantía: no se modificó el texto. Al revisar las políticas públicas se detectó que están redactadas para España/UE (RGPD, LOPD, LSSI, desistimiento UE, 3 años de garantía, dominio gadazor.com) → B-04 crítico.
+
+## Borrador de políticas para México (2026-12-02)
+- Petición: «Sí, prepara el borrador de políticas para México».
+- Fuentes leídas en el texto oficial de la Cámara de Diputados: LFPC (última reforma DOF 12-12-2025) y LFPDPPP (DOF 14-11-2025); teléfonos de PROFECO verificados en gob.mx.
+- Archivo: `docs/POLITICAS_MEXICO_BORRADOR.md` (aviso de privacidad integral y simplificado, devoluciones/cancelaciones/garantía, envíos, términos, contacto y aviso legal, con marcadores [COMPLETAR]/[DECISIÓN]/[ASESOR]). Sin datos personales (repositorio público).
+- Hallazgo: «Garantía de 14 días» en fichas incumple el art. 77 LFPC (mínimo 90 días) → B-13 crítico. Error en la política de envíos actual: «fuera de Estados Unidos».
+- No se modificó ninguna política en Shopify (requiere permiso expreso y revisión del asesor).
