@@ -11,7 +11,7 @@
 | 07 — Carrito | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
 | 08 — Confianza | ✅ Completada y verificada en la preview real de Shopify | 2026-12-02 |
 | 09 — Rendimiento | ✅ Completada: auditoría medida en Shopify real (laboratorio) | 2026-12-02 |
-| 10 — Entrega | ⏸ Pendiente de autorización del usuario | — |
+| 10 — Entrega | ✅ Completada: QA, paquete y documentación de instalación. **Publicación bloqueada** por datos comerciales y legales | 2026-12-02 |
 
 ---
 
@@ -426,6 +426,30 @@ Cuatro falsos positivos de mis detectores (cajones cerrados, anillos en `::after
 
 ### Siguiente fase
 **10 — Entrega** (`prompts/10-entrega.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Fase 10 — QA, entrega y prepublicación
+
+### Archivos
+| Ruta | Cambio |
+|---|---|
+| `docs/QA_REPORT.md` | Matriz PASS/FAIL/NOT RUN con evidencia, defectos corregidos, contenido que bloquea, comandos |
+| `docs/INSTALLATION.md` | Requisitos, instalación sin publicar (CLI o ZIP), configuración del Admin en 15 pasos, verificación y publicación |
+| `scripts/validate_theme.py` | Validación de JSON, claves de traducción e IDs (`npm run theme:validate`) |
+| `tools/preview/check-real.mjs` | +2 filtros nativos aplicados; compra rápida según las variantes reales |
+| `dist/GADAZOR-0.1.0.zip` | Paquete de `shopify theme package` (no versionado; entregado al usuario) |
+| `package.json` | Scripts `theme:validate`, `theme:package` |
+
+### Resultados reales
+Theme Check sin regresiones · validación OK · snippets 18/18 · navegación 39/39 · portada 43/43 · catálogo real 36/36 · producto real 63/63 (3 productos, incluido uno de una sola variante) · carrito real 24/24 · páginas reales 29/29 · accesibilidad real 23/23 · paquete limpio · `theme info`/`list` correctos · subida final `success` al tema no publicado.
+
+### Hallazgos nuevos del catálogo real
+- Producto nuevo publicado: «Plantillas deportivas de látex» (1 variante, 349.00, sin comparativo). Sin aviso de látex ni tallas → B-17.
+- NOT RUN: cambio de precio entre variantes y agotado real (no hay datos que lo permitan), envío de formularios (por diseño), editor de temas real (requiere sesión en el Admin), lector de pantalla y datos de campo.
+
+### Estado final
+El tema está listo para la revisión del propietario. **La publicación le corresponde al propietario**, después de cerrar los bloqueos críticos de `docs/LAUNCH_BLOCKERS.md` y hacer un pedido de prueba.
 
 ---
 

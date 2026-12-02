@@ -1,14 +1,14 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 09 (2026-12-02).
+> Última actualización: fase 10 (2026-12-02) · **Veredicto: publicación bloqueada** hasta cerrar los bloqueos críticos de abajo. El tema está listo para la revisión del propietario (`docs/QA_REPORT.md`).
 
 ## Críticos
 
 | # | Bloqueo | Responsable | Estado |
 |---|---|---|---|
-| B-01 | Validación completa en Shopify real (portada verificada; el resto de plantillas se revisan en sus fases) | Desarrollo | En curso: tema `GADAZOR dev` #190503485574 creado y verificado |
-| B-02 | Tema GADAZOR incompleto: sistema visual listo (fase 02); faltan navegación, homepage, catálogo, producto, carrito y confianza | Desarrollo (fases 03–08) | Abierto (parcial) |
+
+| B-17 | Plantillas deportivas de **látex** (publicadas): sin aviso de alergia en la ficha y sin tallas (1 variante). Crear `gadazor.contiene_latex` = true (el tema muestra el aviso) y confirmar tallas | Comerciante | Abierto |
 | B-03 | Proveedor y condiciones de dropshipping sin confirmar por escrito (tiempos, devoluciones, defectos) | Comerciante | Abierto |
 | B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones. Sin aviso de privacidad, la suscripción del footer permanece oculta | Comerciante | Abierto |
 | B-05 | Datos de contacto y del responsable comercial sin definir | Comerciante | Abierto |
@@ -68,3 +68,5 @@
 |---|---|---|
 | I-07 | Textos por defecto de Dawn en inglés en header/footer | Fase 03: anuncio desactivado con texto en español; titular de suscripción en español |
 | B-11 | Repositorio sin copia remota | Subido a https://github.com/PapiStef/Gadazor (ramas `main` y `gadazor/desarrollo`) |
+| B-01 | Validación en Shopify real | Fase 10: QA completa en la preview real (`docs/QA_REPORT.md`) |
+| B-02 | Tema incompleto | Fases 02–09 completadas; QA de la fase 10 sin defectos críticos del tema |

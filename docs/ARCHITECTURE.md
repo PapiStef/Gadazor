@@ -1,6 +1,6 @@
 # GADAZOR — Arquitectura del proyecto
 
-> Última actualización: fase 09 (2026-12-02). Fuente de verdad de las reglas: `CLAUDE.md`.
+> Última actualización: fase 10 (2026-12-02). Fuente de verdad de las reglas: `CLAUDE.md`.
 
 ## 1. Resumen
 
@@ -28,6 +28,7 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 ├── scripts/
 │   ├── theme_check_compare.py    compara Theme Check actual vs baseline
 │   ├── gadazor_locales.py        inserta traducciones gadazor.* sin reformatear Dawn
+│   ├── validate_theme.py         JSON, claves de traducción e IDs de ajustes
 │   └── locales/gadazor.{es,en}.json  textos de traducción de GADAZOR (fuente)
 ├── tools/preview/                SOLO desarrollo (no se sube a Shopify)
 │   ├── render.mjs                renderiza el tema real con LiquidJS + objetos Shopify simulados
@@ -57,7 +58,9 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 │   ├── ADMIN_SETUP.md            configuración en el Admin: menús, políticas, anuncio (fase 03)
 │   ├── CATALOG.md                12 artículos, metafields gadazor.*, importación segura (fase 05)
 │   ├── MEXICO_LAUNCH.md          requisitos PROFECO, operación y checklist de muestra (fase 08)
-│   └── AUDIT.md                  auditoría SEO, rendimiento y accesibilidad (fase 09)
+│   ├── AUDIT.md                  auditoría SEO, rendimiento y accesibilidad (fase 09)
+│   ├── QA_REPORT.md              matriz de QA de prepublicación (fase 10)
+│   └── INSTALLATION.md           instalación, configuración y publicación (fase 10)
 └── theme/                        tema Shopify (404 archivos, 5,4 MB)
     ├── assets/      191  CSS (65), JS (36), SVG/iconos — Dawn
     ├── config/        2  settings_schema.json (theme_info = GADAZOR), settings_data.json (preset "Dawn")
