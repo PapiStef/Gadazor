@@ -534,3 +534,8 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Archivo: `docs/POLITICAS_MEXICO_BORRADOR.md` (aviso de privacidad integral y simplificado, devoluciones/cancelaciones/garantía, envíos, términos, contacto y aviso legal, con marcadores [COMPLETAR]/[DECISIÓN]/[ASESOR]). Sin datos personales (repositorio público).
 - Hallazgo: «Garantía de 14 días» en fichas incumple el art. 77 LFPC (mínimo 90 días) → B-13 crítico. Error en la política de envíos actual: «fuera de Estados Unidos».
 - No se modificó ninguna política en Shopify (requiere permiso expreso y revisión del asesor).
+
+## Garantía retirada de las fichas (2026-12-02)
+- Decisión del propietario: «Sin garantía, pero sí devoluciones». Copia previa: `private/backup-productos-2026-12-02-antes-garantia.json`.
+- `productUpdate` en botella y manga: «Envío gratis a todo México · Garantía de 14 días» → «Envío gratis a México · 14 días para devoluciones». Verificado en `products.json`: 0 menciones de «garantía» en los 4 productos.
+- Borrador de políticas actualizado: sin garantía voluntaria; se mantienen los derechos legales por defectos (arts. 92 y 92 TER) y la revocación del art. 56 ampliada a 14 días naturales.

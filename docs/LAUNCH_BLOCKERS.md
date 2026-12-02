@@ -17,7 +17,7 @@
 | B-08 | Pasarela de pago sin verificar en Admin | Comerciante | Abierto |
 | B-09 | Envíos México (zonas, tarifas, plazos) sin configurar/verificar; «envío gratis» sin confirmar | Comerciante | Abierto |
 | B-12 | Precios comparativos **eliminados** a petición del propietario (2026-12-02): botella (3 variantes, 882.99) y manga (9, 587.99). Ningún producto muestra «Oferta». Si AutoDS vuelve a enviar comparativos, desactivarlo en sus reglas de precio | Claude | Resuelto |
-| B-13 | Envío gratis a México verificado en el checkout. **«Garantía de 14 días» en botella y manga incumple el art. 77 LFPC** (la garantía ofrecida no puede ser inferior a 90 días) y confunde garantía con plazo de devolución. Propuesta de texto en `docs/POLITICAS_MEXICO_BORRADOR.md` §8; requiere la decisión D-7 del propietario | Comerciante | Abierto (crítico) |
+| B-13 | Resuelto el 2026-12-02: decisión del propietario «sin garantía, pero sí devoluciones». Botella y manga dicen ahora «Envío gratis a México · 14 días para devoluciones» (se quitó «Garantía de 14 días», que incumplía el art. 77 LFPC). Envío gratis verificado en el checkout. Las políticas definitivas siguen en B-04 | Claude | Resuelto |
 | B-14 | «La manga de compresión Gadazor» cambiado a «Esta manga de compresión» (2026-12-02, Admin API) | Claude | Resuelto |
 | B-15 | Datos del vendedor (razón social, domicilio en México, RFC, teléfono) y facturación sin confirmar: ver `docs/MEXICO_LAUNCH.md` §2 | Comerciante / asesor | Abierto |
 | B-16 | Impuestos transfronterizos, plazos reales de entrega a México y proceso de devolución con el proveedor sin evaluar (`docs/MEXICO_LAUNCH.md` §3) | Comerciante / asesor | Abierto |

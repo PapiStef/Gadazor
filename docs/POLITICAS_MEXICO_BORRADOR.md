@@ -17,8 +17,8 @@
 |---|---|---|
 | RGPD, LOPDGDD, LSSI; reclamar ante la AEPD (España) | No aplican en México | LFPDPPP; derechos ARCO; autoridad: Secretaría Anticorrupción y Buen Gobierno |
 | «Derecho de desistimiento» de 14 días «que la ley te garantiza» | En México el derecho legal es la **revocación de 5 días hábiles** desde la entrega (art. 56 LFPC) | Se ofrecen **14 días naturales**, por encima del mínimo legal, y se cita el artículo 56 |
-| «3 años de garantía legal» | Es la regla española. En México, si se ofrece garantía, el mínimo es **90 días** (art. 77) | **[DECISIÓN]** garantía de 90 días contra defectos, con su alcance y cómo hacerla efectiva (art. 78) |
-| Fichas de producto: «Garantía de 14 días» | **Incumple el art. 77** (mínimo 90 días) y confunde garantía con plazo de devolución | Cambiar el texto de las fichas (ver §8) |
+| «3 años de garantía legal» | Es la regla española. En México, si se ofrece garantía, el mínimo es **90 días** (art. 77) | **Decisión del propietario (2026-12-02): sin garantía voluntaria.** Se mantienen los derechos legales ante productos defectuosos o que no corresponden a lo ofrecido (arts. 92 y 92 TER) y se evita la palabra «garantía» (art. 40) |
+| Fichas de producto: «Garantía de 14 días» | **Incumplía el art. 77** (mínimo 90 días) y confundía garantía con plazo de devolución | **Corregido en la tienda el 2026-12-02**: «Envío gratis a México · 14 días para devoluciones» (ver §8) |
 | «Se rige por la ley española»; servicios de consumo «de tu comunidad autónoma» | No aplica | Leyes federales mexicanas, PROFECO y tribunales mexicanos |
 | Dominio `https://gadazor.com` | No responde | Usar el dominio real de la tienda **[COMPLETAR]** |
 | «Número de IVA» y «Número comercial» | Conceptos europeos | **RFC** y domicilio físico en México (art. 76 BIS III) |
@@ -36,7 +36,7 @@
 | D-4 | Correo de atención **de negocio** (p. ej. `contacto@[dominio]`) y, si existe, teléfono o WhatsApp | Todas |
 | D-5 | Horario de atención y plazo de respuesta (sugerido: 2 días hábiles) | Contacto, términos |
 | D-6 | Dominio definitivo de la tienda | Todas |
-| D-7 | **Garantía**: ¿se ofrece? Si sí, mínimo 90 días (art. 77). Recomendado: 90 días contra defectos de fabricación | Devoluciones, términos, fichas |
+| D-7 | ~~Garantía~~ **Decidido: sin garantía voluntaria**; 14 días para devoluciones | Devoluciones, términos, fichas |
 | D-8 | Plazo para devolver por arrepentimiento: el borrador mantiene **14 días naturales** (la ley exige 5 días hábiles) | Devoluciones |
 | D-9 | Dirección **en México** para recibir devoluciones (o confirmar con el proveedor cómo se gestionan) | Devoluciones |
 | D-10 | Plazo de entrega **real** a México confirmado por el proveedor (la política actual dice 11–17 días hábiles) | Envíos |
@@ -70,7 +70,7 @@ Contacto para temas de privacidad: [COMPLETAR: correo de negocio], con el asunto
 *Finalidades necesarias para tu compra:*
 1. Procesar y cobrar tu pedido.
 2. Enviarlo y darle seguimiento.
-3. Atender cambios, cancelaciones, devoluciones, garantías, dudas y reclamaciones.
+3. Atender cambios, cancelaciones, devoluciones, dudas y reclamaciones.
 4. Emitir tu factura, si la pides.
 5. Cumplir obligaciones fiscales, contables y legales, y atender requerimientos de autoridades.
 6. Prevenir fraudes y proteger la seguridad de la tienda.
@@ -128,10 +128,10 @@ Publicaremos cualquier cambio en esta página, con su fecha de actualización. S
 
 ---
 
-## 4. Política de devoluciones, cancelaciones y garantía
+## 4. Política de devoluciones y cancelaciones
 *(Shopify: Política de reembolso)*
 
-**Devoluciones, cancelaciones y garantía**
+**Devoluciones y cancelaciones**
 Última actualización: [COMPLETAR: fecha]
 
 Esta política no limita los derechos que te da la Ley Federal de Protección al Consumidor.
@@ -156,17 +156,11 @@ Revisa tu pedido al recibirlo. Si llega dañado, con un defecto, incompleto, o n
 Además, cuando la ley lo prevé, tienes derecho a una **bonificación de al menos el 20 %** del precio (arts. 92 y 92 TER LFPC).
 **Nosotros pagamos todos los envíos** necesarios en estos casos (art. 53 III).
 
-**4. Garantía** [DECISIÓN: confirmar antes de publicar]
-Todos nuestros productos tienen **garantía de 90 días contra defectos de fabricación**, contados desde que recibes el pedido (art. 77 LFPC).
-- **Qué cubre:** fallas de materiales o de fabricación que aparezcan con un uso normal.
-- **Qué no cubre:** el desgaste normal por uso, daños por accidentes o mal uso y las modificaciones hechas por terceros.
-- **Cómo hacerla efectiva:** escríbenos a [COMPLETAR: correo] con tu número de pedido, fotos o un video de la falla. Te responderemos en [COMPLETAR: 2] días hábiles. Si procede, reparamos, reponemos o reembolsamos el producto, sin costo para ti.
-- **Domicilio para reclamaciones:** [COMPLETAR: domicilio en México].
-
-Respondemos como vendedor aunque el producto lo envíe directamente nuestro proveedor (art. 79).
+**4. Productos enviados por nuestro proveedor**
+Respondemos ante ti como vendedores aunque el producto lo envíe directamente nuestro proveedor. Para reclamaciones: [COMPLETAR: domicilio en México] o [COMPLETAR: correo].
 
 **5. Reembolsos**
-Te reembolsamos con la **misma forma de pago** que usaste, o con otra si tú lo aceptas (art. 92), en un plazo máximo de [COMPLETAR: 10] días hábiles desde que recibimos el producto devuelto o, en los casos del punto 1, desde tu aviso de cancelación. Tu banco puede tardar algunos días más en reflejarlo.
+Te reembolsamos con la **misma forma de pago** que usaste, o con otra si tú lo aceptas (art. 92), en un plazo máximo de [COMPLETAR: 10] días hábiles desde que recibimos el producto devuelto o, en los casos de los puntos 1 y 3, desde que aceptamos tu solicitud. Tu banco puede tardar algunos días más en reflejarlo.
 
 **6. Cambios de talla o color**
 La forma más rápida es devolver el producto siguiendo esta política y hacer un pedido nuevo.
@@ -244,8 +238,8 @@ Aceptamos las formas de pago que aparecen en la pantalla de pago. El cobro se re
 **7. Facturación**
 [DECISIÓN D-12: «Si necesitas factura (CFDI), solicítala a [correo] con tu número de pedido y tus datos fiscales dentro de [plazo]». Si no se emiten facturas, indicarlo y consultarlo con un asesor fiscal.]
 
-**8. Envíos, devoluciones y garantía**
-Consulta nuestra **Política de envíos** y nuestra política de **Devoluciones, cancelaciones y garantía**. Respondemos ante ti como vendedores aunque el producto lo envíe directamente nuestro proveedor.
+**8. Envíos y devoluciones**
+Consulta nuestra **Política de envíos** y nuestra política de **Devoluciones y cancelaciones**. No ofrecemos garantía adicional a los derechos que te da la ley. Respondemos ante ti como vendedores aunque el producto lo envíe directamente nuestro proveedor.
 
 **9. Comunicaciones comerciales**
 Solo te enviaremos promociones si lo aceptas, y puedes darte de baja en cualquier momento. Respetamos tu decisión de no recibir avisos comerciales (art. 76 BIS VI LFPC).
@@ -285,18 +279,18 @@ Podemos actualizar estos términos. Los cambios solo se aplican a los pedidos he
 
 ---
 
-## 8. Textos de las fichas de producto que deben cambiar
+## 8. Textos de las fichas de producto
 
-| Producto | Texto actual | Propuesta (según la decisión D-7) |
+| Producto | Antes | Ahora (aplicado en la tienda el 2026-12-02) |
 |---|---|---|
-| Botella y manga | «Envío gratis a todo México · Garantía de 14 días» | Con garantía: «Envío gratis a México · 14 días para devoluciones · Garantía de 90 días». Sin garantía: «Envío gratis a México · 14 días para devoluciones» |
+| Botella y manga | «Envío gratis a todo México · Garantía de 14 días» | «Envío gratis a México · 14 días para devoluciones» |
 
-«Envío gratis a México» está verificado en el checkout. Se recomienda «a México» en lugar de «a todo México» hasta confirmar la cobertura en zonas extendidas.
+Se usa «a México» en lugar de «a todo México» hasta confirmar la cobertura en zonas extendidas. No usar la palabra «garantía» en fichas, anuncios ni banners mientras no se ofrezca una garantía de al menos 90 días con póliza (arts. 40, 77 y 78 LFPC).
 
 ## 9. Pasos para publicar (cuando el asesor apruebe)
 
 1. Completar los datos D-1 a D-13.
 2. Pegar cada texto en **Configuración › Políticas** en Shopify, en su apartado correspondiente.
-3. Actualizar los textos de las fichas (§8).
+3. Textos de las fichas: ya actualizados (§8).
 4. Revisar que el tema enlace las políticas (ya lo hace en el pie, la ficha de producto, las preguntas frecuentes y el contacto).
 5. Configurar el aviso de cookies de Shopify (Configuración › Privacidad de clientes) de acuerdo con el aviso de privacidad.
