@@ -1,7 +1,7 @@
 # GADAZOR — Informe de QA (prepublicación)
 
 > Fase 10 · 2026-12-02 · Tema **GADAZOR 0.1.0** en «GADAZOR dev» (#190503485574, **no publicado**) · tienda `h7d6-r18mgk-nt.myshopify.com` (dominio `gadazor.myshopify.com`)
-> Catálogo real en el momento de la prueba: **3 productos** (botella: 3 variantes; manga: 9 variantes; plantillas de látex: 1 variante) y 1 colección (`frontpage`).
+> Catálogo real en el momento de la prueba: **4 productos** (botella: 3 variantes; manga: 9 variantes; plantillas de látex: 1 variante; sensor de frecuencia cardiaca: 1 variante, **agotado**) y 1 colección (`frontpage`). Re-ejecución de `preview:pdp` tras la mejora del aviso de látex: **80/80**.
 
 ## Veredicto
 
@@ -39,7 +39,7 @@ Leyenda: **PASS** = verificado con evidencia · **PASS (sim.)** = verificado sim
 | Producto con variantes | Cambio de variante → ID de formulario, `?variant=`, medios | PASS (real) | `preview:pdp`: botella (3) y manga (9) |
 | Producto sin variantes | Sin selector; compra rápida añade la única variante | PASS (real) | Plantillas (1 variante): «Agregar al carrito» directo |
 | Cambio de precio entre variantes | Precio actualizado al cambiar | **NOT RUN** | Ningún producto real tiene variantes con precios distintos |
-| Agotados | Botón desactivado, «Agotado», CTA fijo sincronizado | PASS (sim.) | Error de stock 422 simulado (mensaje visible, `role=alert`); estado agotado simulado en el DOM y reflejado en el CTA fijo. **Sin producto agotado real** |
+| Agotados | Botón desactivado, «Agotado», CTA fijo sincronizado | **PASS (real)** | Sensor de frecuencia cardiaca agotado (0/1): precio con «Agotado», botón desactivado, CTA fijo desactivado con «Agotado», axe 0. El error de stock 422 sigue probado por simulación |
 | Compra rápida | Varias variantes → modal con selector, foco y Escape | PASS (real) | `preview:real` |
 | Carrito | Añadir, 2 variantes = 2 líneas, cantidad, eliminar, contador y subtotal = servidor | PASS (real) | `preview:cart` 24/24 |
 | Carrito | Red lenta, 422, fallo de red, carreras en ambos sentidos, recarga | PASS (sim.) sobre carrito real | `preview:cart` |
@@ -77,7 +77,8 @@ Foco invisible en esquemas oscuros (Dawn) · campo de cantidad sin nombre accesi
 
 | Hallazgo | Dónde |
 |---|---|
-| Plantillas de **látex** sin aviso de alergia y sin tallas definidas (1 variante «Default Title») | B-17 |
+| Plantillas de **látex** sin tallas (1 variante). Aviso de látex: resuelto en el tema | B-17 |
+| Sensor de frecuencia cardiaca: verificar con el proveedor ANT+ y Bluetooth simultáneos, resistencia al sudor y a salpicaduras, consumo, batería y apps compatibles antes de afirmarlos | B-18 |
 | Descripciones con «Envío gratis a todo México» y «Garantía de 14 días» sin confirmar | B-13 |
 | «La manga de compresión Gadazor» (sugiere fabricación propia) | B-14 |
 | Precios comparativos (882.99 / 587.99) mostrados como oferta: confirmar que son reales | B-12 |

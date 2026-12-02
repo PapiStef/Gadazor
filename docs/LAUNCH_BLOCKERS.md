@@ -21,6 +21,7 @@
 | B-14 | La descripción de la manga dice «La manga de compresión Gadazor» (sugiere fabricación propia): cambiar a «La manga de compresión» salvo que sea marca propia verificada | Comerciante | Abierto |
 | B-15 | Datos del vendedor (razón social, domicilio en México, RFC, teléfono) y facturación sin confirmar: ver `docs/MEXICO_LAUNCH.md` §2 | Comerciante / asesor | Abierto |
 | B-16 | Impuestos transfronterizos, plazos reales de entrega a México y proceso de devolución con el proveedor sin evaluar (`docs/MEXICO_LAUNCH.md` §3) | Comerciante / asesor | Abierto |
+| B-18 | Sensor de frecuencia cardiaca (publicado, agotado): la descripción afirma ANT+ y Bluetooth simultáneos, resistencia al sudor y a salpicaduras, bajo consumo e indicador luminoso. Verificarlos con el proveedor y añadir batería y apps compatibles (metafield `gadazor.compatibilidad`) antes de venderlo. No hay afirmaciones médicas | Comerciante | Abierto |
 | B-10 | Producto oculto con título en inglés en la tienda («Magnetic Water Bottle Holder…»): traducir o retirar antes de mostrarlo | Comerciante | Abierto |
 
 

@@ -28,6 +28,8 @@ const jsErrors = [];
 
 const products = await (await fetch(`${STORE}/products.json`)).json().catch(() => ({ products: [] }));
 const handles = products.products.map((p) => p.handle);
+// Disponibilidad real por producto: los agotados se prueban como agotados (sin intentar añadir)
+const soldOut = Object.fromEntries(products.products.map((p) => [p.handle, p.variants.every((v) => !v.available)]));
 
 async function open(p, width, height = 900) {
   const context = await browser.newContext({ viewport: { width, height }, ignoreHTTPSErrors: true });
@@ -91,6 +93,14 @@ for (const handle of handles) {
       check(`${short}: zoom en lightbox accesible (diálogo, Escape cierra)`, modal && role === 'dialog' && (await page.$('product-modal[open]')) === null, `role=${role}`);
     }
 
+    if (soldOut[handle]) {
+      const so = await page.$eval('.product-form__submit', (b) => ({ disabled: b.disabled || b.getAttribute('aria-disabled') === 'true', text: b.innerText.trim() }));
+      check(`${short} (AGOTADO real): botón desactivado con «Agotado»`, so.disabled && /agotado/i.test(so.text), JSON.stringify(so));
+      const v0 = await axe(page);
+      check(`${short} 1440 (agotado): axe sin violaciones`, v0.length === 0, v0.join(' | '));
+      await page.screenshot({ path: path.join(outDir, `${short}-agotado-1440.png`), fullPage: true });
+      await context.close();
+    } else {
     // Error de stock simulado (422 de la Ajax Cart API)
     await page.route('**/cart/add*', (r) => r.fulfill({ status: 422, contentType: 'application/json', body: JSON.stringify({ status: 422, message: 'Cart Error', description: '[PRUEBA] No hay existencias suficientes.' }) }));
     await page.click('.product-form__submit');
@@ -122,6 +132,7 @@ for (const handle of handles) {
     check(`${short} 1440: sin scroll horizontal`, (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
     await page.screenshot({ path: path.join(outDir, `${short}-1440.png`), fullPage: true });
     await context.close();
+    }
   }
 
   // ---------- Móvil: CTA fijo ----------
@@ -141,12 +152,12 @@ for (const handle of handles) {
     check(`${short} 390: CTA fijo visible al pasar el botón, con el mismo texto, precio y formulario real`, st.visible && st.label === st.mainLabel && /\$/.test(st.price) && /^product-form-/.test(st.form), JSON.stringify(st));
     check(`${short} 390: el CTA fijo reserva su espacio (no tapa el final)`, parseInt(st.pad, 10) >= st.h - 1, `${st.pad} vs ${st.h}px`);
     await page.screenshot({ path: path.join(outDir, `${short}-390-cta-fijo.png`) });
-    // Estado agotado simulado en el botón principal → el CTA fijo lo refleja
-    await page.evaluate(() => { const b = document.querySelector('.product-form__submit'); b.setAttribute('disabled', ''); b.querySelector('span').textContent = '[PRUEBA] Agotado'; });
+    // Estado agotado: real si el producto está agotado; si no, simulado en el botón principal
+    if (!soldOut[handle]) await page.evaluate(() => { const b = document.querySelector('.product-form__submit'); b.setAttribute('disabled', ''); b.querySelector('span').textContent = '[PRUEBA] Agotado'; });
     await page.waitForTimeout(300);
     const so = await page.evaluate(() => { const s = document.querySelector('gz-sticky-atc button'); return { disabled: s.disabled, label: s.querySelector('.gz-sticky-atc__label').textContent.trim() }; });
-    check(`${short} 390: CTA fijo refleja «agotado» (desactivado y mismo texto)`, so.disabled && /Agotado/.test(so.label), JSON.stringify(so));
-    await page.evaluate(() => { const b = document.querySelector('.product-form__submit'); b.removeAttribute('disabled'); });
+    check(`${short} 390: CTA fijo refleja «agotado» (desactivado y mismo texto)${soldOut[handle] ? ' — AGOTADO real' : ''}`, so.disabled && /Agotado/i.test(so.label), JSON.stringify(so));
+    if (!soldOut[handle]) await page.evaluate(() => { const b = document.querySelector('.product-form__submit'); b.removeAttribute('disabled'); });
     // Teclado: al enfocar un campo de texto se oculta
     await page.evaluate(() => document.querySelector('quantity-input input').focus());
     await page.waitForTimeout(200);
