@@ -113,6 +113,49 @@ test('product-info: escapa HTML de los metafields', async () => {
   assert.match(out, /&lt;script&gt;/);
 });
 
+// ---------- Aviso de látex por título o etiquetas ----------
+const pinfoP = (product, extra = {}) =>
+  r("{% render 'gadazor-product-info', product: product, block: block %}",
+    { product: { metafields: { gadazor: product.mf || {} }, title: product.title || '', tags: product.tags || [] }, block: { settings: { show_policies: false, open_first: false, latex_from_title: true, ...extra }, shopify_attributes: '' } },
+    { ...globals, shop: { name: 'Gadazor' }, request: { design_mode: false } });
+test('látex: título con «látex» → aviso preventivo atribuido al proveedor', async () => {
+  const out = await pinfoP({ title: '[PRUEBA] Plantillas deportivas de látex' });
+  assert.match(out, /gz-message--warning/);
+  assert.match(out, /proveedor|latex_title_supplier/);
+});
+test('látex: etiqueta «latex» → aviso preventivo', async () => {
+  assert.match(await pinfoP({ title: '[PRUEBA] Plantillas', tags: ['Latex'] }), /gz-message--warning/);
+});
+test('látex: metafield en falso anula la detección por título', async () => {
+  assert.doesNotMatch(await pinfoP({ title: '[PRUEBA] Plantillas de látex', mf: { contiene_latex: mf(false) } }), /gz-message--warning/);
+});
+test('látex: metafield verdadero → aviso definitivo (sin «proveedor»)', async () => {
+  const out = await pinfoP({ title: '[PRUEBA] Plantillas', mf: { contiene_latex: mf(true) } });
+  assert.match(out, /gz-message--warning/);
+  assert.doesNotMatch(out, /proveedor|latex_title_supplier/);
+});
+test('látex: opción del bloque desactivada → sin aviso por título', async () => {
+  assert.doesNotMatch(await pinfoP({ title: '[PRUEBA] Plantillas de látex' }, { latex_from_title: false }), /gz-message--warning/);
+});
+test('látex: título sin látex → sin aviso', async () => {
+  assert.doesNotMatch(await pinfoP({ title: '[PRUEBA] Botella de agua' }), /gz-message--warning/);
+});
+
+test('látex: part=notice muestra solo el aviso (sin acordeones)', async () => {
+  const out = await r("{% render 'gadazor-product-info', product: product, block: block, part: 'notice' %}",
+    { product: { metafields: { gadazor: { cuidados: mf('[PRUEBA] Lavar') } }, title: '[PRUEBA] Plantillas de látex', tags: [] }, block: { settings: { latex_from_title: true }, shopify_attributes: '' } },
+    { ...globals, shop: { name: 'Gadazor' }, request: { design_mode: false } });
+  assert.match(out, /gz-message--warning/);
+  assert.doesNotMatch(out, /<details/);
+});
+test('látex: part=details muestra acordeones pero no el aviso', async () => {
+  const out = await r("{% render 'gadazor-product-info', product: product, block: block, part: 'details' %}",
+    { product: { metafields: { gadazor: { cuidados: mf('[PRUEBA] Lavar') } }, title: '[PRUEBA] Plantillas de látex', tags: [] }, block: { settings: { latex_from_title: true, show_policies: false }, shopify_attributes: '' } },
+    { ...globals, shop: { name: 'Gadazor' }, request: { design_mode: false } });
+  assert.doesNotMatch(out, /gz-message--warning/);
+  assert.match(out, /<details/);
+});
+
 let failed = 0;
 for (const [name, fn] of tests) {
   try {

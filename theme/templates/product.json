@@ -39,7 +39,15 @@
           "type": "gz_product_info",
           "settings": {
             "show_policies": true,
-            "open_first": false
+            "open_first": false,
+            "latex_from_title": true,
+            "gz_part": "details"
+          }
+        },
+        "gz_notice": {
+          "type": "gz_safety_notice",
+          "settings": {
+            "latex_from_title": true
           }
         }
       },
@@ -48,6 +56,7 @@
         "price",
         "variant_picker",
         "quantity_selector",
+        "gz_notice",
         "buy_buttons",
         "description",
         "gz_info",

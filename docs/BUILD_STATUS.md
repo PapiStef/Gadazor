@@ -453,6 +453,22 @@ El tema está listo para la revisión del propietario. **La publicación le corr
 
 ---
 
+## Mejora posterior (2026-12-02): aviso de látex y tallas de las plantillas
+
+| Ruta | Cambio |
+|---|---|
+| `theme/snippets/gadazor-product-info.liquid` | Aviso de látex también **preventivo** («según el proveedor») si el título o las etiquetas mencionan «látex» y el metafield no está en falso; parámetro `part` (`notice` / `details`) |
+| `theme/sections/main-product.liquid` | Nuevo bloque **«GADAZOR: aviso de seguridad»** (`gz_safety_notice`); ajuste `latex_from_title`; `gz_part` en el bloque de información |
+| `theme/templates/product.json` | Aviso de seguridad **antes del botón de compra**; información sin aviso duplicado |
+| `theme/assets/gadazor.css` | Bloque de aviso sin hueco cuando no aplica |
+| `docs/CATALOG.md` §7 | Tallas reales del proveedor (EU 35-36 … 45-46), pasos para crearlas en el Admin o en AutoDS, guía de tallas |
+
+Pruebas: `test:snippets` **26/26** (+8: detección por título y etiqueta, metafield verdadero/falso, opción desactivada, partes `notice`/`details`). Shopify real: en las plantillas, 1 aviso, antes del botón y en la primera pantalla a 1440 y 390 px; en la manga, sin aviso ni hueco; axe 0.
+
+**Tallas: no implementables desde el tema.** Son variantes del producto, que se crean en el Admin o en AutoDS. Ni Shopify CLI ni las herramientas disponibles pueden crearlas. Queda en el bloqueo B-17 con los datos exactos del proveedor.
+
+---
+
 ## Conexión Shopify y repositorio remoto
 
 | Elemento | Estado (2026-12-01) |

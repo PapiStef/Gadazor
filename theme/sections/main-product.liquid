@@ -690,9 +690,12 @@
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+              {%- when 'gz_safety_notice' -%}
+                  {%- comment -%} GADAZOR: aviso de seguridad (látex) junto al botón de compra {%- endcomment -%}
+                  {%- render 'gadazor-product-info', product: product, block: block, part: 'notice' -%}
                 {%- when 'gz_product_info' -%}
                   {%- comment -%} GADAZOR: información verificada desde metafields gadazor.* {%- endcomment -%}
-                  {%- render 'gadazor-product-info', product: product, block: block -%}
+                  {%- render 'gadazor-product-info', product: product, block: block, part: block.settings.gz_part -%}
               {%- endcase -%}
             {%- endfor -%}
             <a href="{{ product.url }}" class="link product__view-details animate-arrow">
@@ -2180,9 +2183,51 @@
         },
         {
           "type": "checkbox",
+          "id": "latex_from_title",
+          "default": true,
+          "label": "t:sections.main-product.blocks.gz_product_info.settings.latex_from_title.label",
+          "info": "t:sections.main-product.blocks.gz_product_info.settings.latex_from_title.info"
+        },
+        {
+          "type": "checkbox",
           "id": "open_first",
           "default": false,
           "label": "t:sections.main-product.blocks.gz_product_info.settings.open_first.label"
+        },
+        {
+          "type": "select",
+          "id": "gz_part",
+          "default": "details",
+          "options": [
+            {
+              "value": "details",
+              "label": "t:sections.main-product.blocks.gz_product_info.settings.gz_part.options__1.label"
+            },
+            {
+              "value": "all",
+              "label": "t:sections.main-product.blocks.gz_product_info.settings.gz_part.options__2.label"
+            }
+          ],
+          "label": "t:sections.main-product.blocks.gz_product_info.settings.gz_part.label",
+          "info": "t:sections.main-product.blocks.gz_product_info.settings.gz_part.info"
+        }
+      ]
+    },
+    {
+      "type": "gz_safety_notice",
+      "name": "t:sections.main-product.blocks.gz_safety_notice.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.gz_safety_notice.settings.paragraph.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "latex_from_title",
+          "default": true,
+          "label": "t:sections.main-product.blocks.gz_product_info.settings.latex_from_title.label",
+          "info": "t:sections.main-product.blocks.gz_product_info.settings.latex_from_title.info"
         }
       ]
     }

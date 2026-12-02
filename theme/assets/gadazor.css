@@ -1111,3 +1111,12 @@ body.gz-has-sticky-atc {
 .gadazor .product__media-toggle:focus-visible::after {
   box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 0 0.5rem rgb(var(--color-foreground));
 }
+
+/* Aviso de seguridad junto al botón de compra (bloque gz_safety_notice) */
+.gadazor .gz-pinfo--notice {
+  margin: var(--gz-space-2) 0 var(--gz-space-4);
+}
+
+.gadazor .gz-pinfo--notice:not(:has(*)) {
+  display: none;
+}

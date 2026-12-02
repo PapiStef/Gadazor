@@ -2272,6 +2272,14 @@
     "main-product": {
       "name": "Product information",
       "blocks": {
+        "gz_safety_notice": {
+          "name": "GADAZOR: safety notice",
+          "settings": {
+            "paragraph": {
+              "content": "Shows the latex warning next to the buy button (gadazor.contiene_latex metafield or “latex” in the title or tags). Shows nothing when it doesn't apply."
+            }
+          }
+        },
         "gz_product_info": {
           "name": "GADAZOR: product information",
           "settings": {
@@ -2284,6 +2292,20 @@
             },
             "open_first": {
               "label": "Open the first item"
+            },
+            "latex_from_title": {
+              "label": "Show a latex warning if the title or tags mention it",
+              "info": "Precautionary warning, attributed to the supplier, when the product mentions “latex” and the gadazor.contiene_latex metafield is not set to false. Once the material is confirmed, set that metafield for the definitive warning."
+            },
+            "gz_part": {
+              "label": "Content",
+              "info": "“Details only” if you also use the “Safety notice” block (recommended).",
+              "options__1": {
+                "label": "Details only (no notice)"
+              },
+              "options__2": {
+                "label": "Everything (details and notice)"
+              }
             }
           }
         },

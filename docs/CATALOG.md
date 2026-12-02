@@ -95,3 +95,34 @@ Lo que ya existe de forma nativa en Shopify **no se duplica**: peso de la varian
 - Compra rápida: los productos con variantes muestran «Seleccionar opciones», que abre el selector; **nunca se añade una variante arbitraria**. Los productos de una sola variante la añaden directamente, y el botón se desactiva si está agotada.
 - Filtros: los nativos que ofrezca la tienda (hoy Disponibilidad y Precio). Ordenación nativa.
 - Estados vacíos: colección sin productos y búsqueda sin resultados, con salida al catálogo completo; con filtros, mensaje de Dawn para quitarlos.
+
+## 7. Plantillas deportivas de látex: tallas y aviso (2026-12-02)
+
+Producto publicado en la tienda con **una sola variante** («Default Title», 349.00 MXN): hoy el cliente **no puede elegir talla**.
+
+### Datos del proveedor (AutoDS, consulta de solo lectura)
+| Opción | Valores que ofrece el proveedor |
+|---|---|
+| **Talla de zapato** | EU 35-36 · EU 37-38 · EU 39-40 · EU 41-42 · EU 43-44 · EU 45-46 |
+| Presentación y color | 1, 2, 4 u 8 pares · negro, gris, verde o naranja (no todas las combinaciones existen) |
+| Material | El título del proveedor dice «látex»; algunas reseñas y un anuncio mencionan «espuma viscoelástica» y «PU» → **confirmar con una muestra** |
+| Envío | Desde China; la plataforma estima 10 días (reseñas desde México indican ~20 días) → no publicar plazos sin verificar |
+
+### Cómo añadir las tallas (lo hace el propietario; el tema no puede crear variantes)
+**Opción A — Admin de Shopify** (Productos › Plantillas deportivas de látex › Variantes):
+1. «Agregar opciones como tamaño o color» → nombre de la opción: **Talla** → valores: `EU 35-36`, `EU 37-38`, `EU 39-40`, `EU 41-42`, `EU 43-44`, `EU 45-46`.
+2. (Opcional) Segunda opción **Color** con los colores que vayas a vender, solo los que el proveedor tenga en **1 par**.
+3. Precio de cada variante: lo decides tú (el coste del proveedor no varía por talla, pero sí por número de pares).
+4. **SKU / vínculo con AutoDS**: cada variante de Shopify debe enlazarse con la variante del proveedor de la misma talla (y color). Si no, AutoDS podría pedir la talla equivocada.
+
+**Opción B — AutoDS**: editar el producto importado y activar las variantes de «Talla de zapato» (y color) que quieras vender; AutoDS las sincroniza con Shopify ya enlazadas. **Recomendada**, porque evita errores de enlace.
+
+Después de añadirlas, el tema mostrará automáticamente el selector de talla, y la compra rápida del catálogo abrirá el selector en lugar de añadir directamente. No hace falta tocar el tema.
+
+### Guía de tallas (recomendado)
+Crear una página «Guía de tallas — plantillas» con la tabla EU del proveedor y, si se confirma, la longitud en cm de cada talla. Enlazarla con el metafield `gadazor.guia_tallas` (el tema muestra el enlace junto a la ficha). Mientras no haya medidas en cm verificadas, **no publicar equivalencias a talla mexicana** (varían por fabricante).
+
+### Aviso de látex (ya implementado en el tema)
+- El bloque «GADAZOR: aviso de seguridad» muestra **«Contiene látex, según el proveedor»** antes del botón de compra en cualquier producto cuyo título o etiquetas mencionen «látex».
+- Si confirmas el material: crea el metafield `gadazor.contiene_latex` = verdadero → el aviso pasa a «Contiene látex».
+- Si la muestra demuestra que **no** es látex: pon el metafield en falso (el aviso desaparece) y cambia el título del producto.

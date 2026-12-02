@@ -1968,6 +1968,14 @@
     "main-product": {
       "name": "Información de producto",
       "blocks": {
+        "gz_safety_notice": {
+          "name": "GADAZOR: aviso de seguridad",
+          "settings": {
+            "paragraph": {
+              "content": "Muestra el aviso de látex junto al botón de compra (metafield gadazor.contiene_latex o mención de «látex» en el título o las etiquetas). Si no aplica, no muestra nada."
+            }
+          }
+        },
         "gz_product_info": {
           "name": "GADAZOR: información del producto",
           "settings": {
@@ -1980,6 +1988,20 @@
             },
             "open_first": {
               "label": "Abrir el primer apartado"
+            },
+            "latex_from_title": {
+              "label": "Mostrar aviso de látex si el título o las etiquetas lo mencionan",
+              "info": "Aviso preventivo, atribuido al proveedor, cuando el producto menciona «látex» y el metafield gadazor.contiene_latex no está en «falso». Si confirmas el material, activa ese metafield para el aviso definitivo."
+            },
+            "gz_part": {
+              "label": "Contenido",
+              "info": "«Solo detalles» si usas también el bloque «Aviso de seguridad» (recomendado).",
+              "options__1": {
+                "label": "Solo detalles (sin aviso)"
+              },
+              "options__2": {
+                "label": "Todo (detalles y aviso)"
+              }
             }
           }
         },

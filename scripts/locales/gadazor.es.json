@@ -83,7 +83,9 @@
       "shipping_returns": "Envíos y devoluciones",
       "shipping_returns_text": "Consulta las condiciones vigentes de la tienda:",
       "editor_no_metafields": "Sin metafields gadazor.* en este producto: solo se muestran «Envíos y devoluciones». Complétalos en el Admin (docs/CATALOG.md §4).",
-      "add_network_error": "No pudimos agregar el producto por un problema de conexión. Revisa tu conexión e inténtalo de nuevo."
+      "add_network_error": "No pudimos agregar el producto por un problema de conexión. Revisa tu conexión e inténtalo de nuevo.",
+      "latex_title_supplier": "Contiene látex, según el proveedor",
+      "editor_no_notice": "Este producto no tiene aviso de seguridad (sin látex). Este bloque no se muestra en la tienda."
     },
     "cart": {
       "stale_line": "Tu carrito cambió mientras lo editabas. Lo hemos actualizado: revisa las cantidades e inténtalo de nuevo."
@@ -472,6 +474,28 @@
         },
         "open_first": {
           "label": "Abrir el primer apartado"
+        },
+        "latex_from_title": {
+          "label": "Mostrar aviso de látex si el título o las etiquetas lo mencionan",
+          "info": "Aviso preventivo, atribuido al proveedor, cuando el producto menciona «látex» y el metafield gadazor.contiene_latex no está en «falso». Si confirmas el material, activa ese metafield para el aviso definitivo."
+        },
+        "gz_part": {
+          "label": "Contenido",
+          "info": "«Solo detalles» si usas también el bloque «Aviso de seguridad» (recomendado).",
+          "options__1": {
+            "label": "Solo detalles (sin aviso)"
+          },
+          "options__2": {
+            "label": "Todo (detalles y aviso)"
+          }
+        }
+      }
+    },
+    "gz_safety_notice": {
+      "name": "GADAZOR: aviso de seguridad",
+      "settings": {
+        "paragraph": {
+          "content": "Muestra el aviso de látex junto al botón de compra (metafield gadazor.contiene_latex o mención de «látex» en el título o las etiquetas). Si no aplica, no muestra nada."
         }
       }
     }

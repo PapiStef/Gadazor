@@ -2,10 +2,15 @@
   Información verificada del producto desde metafields `gadazor.*` (ver docs/CATALOG.md §4).
   Cada apartado se oculta si su metafield está vacío; si no queda ninguno, no se
   renderiza nada. Acordeones con <details>/<summary>: funcionan sin JavaScript.
-  El aviso de látex se muestra fuera del acordeón cuando `gadazor.contiene_latex` es verdadero.
+  El aviso de látex se muestra fuera del acordeón:
+  - definitivo, si el metafield `gadazor.contiene_latex` es verdadero (dato confirmado);
+  - preventivo y atribuido al proveedor, si el bloque lo permite (`latex_from_title`) y el título
+    o las etiquetas del producto mencionan «látex» y el metafield no dice lo contrario.
 
   @param {product} product - Producto actual.
-  @param {block} block - Bloque `gz_product_info` de la sección de producto (ajustes y atributos del editor).
+  @param {block} block - Bloque de la sección de producto (ajustes y atributos del editor).
+  @param {string} [part] - `notice`: solo el aviso de seguridad (bloque «Aviso de seguridad», junto al botón de compra);
+    `details`: todo menos el aviso; vacío: todo.
 
   @example
   {% render 'gadazor-product-info', product: product, block: block %}
@@ -22,8 +27,16 @@
   assign gz_warnings = gz_mf.advertencias.value
   assign gz_size_page = gz_mf.guia_tallas.value
   assign gz_latex = false
+  assign gz_latex_inferred = false
   if gz_mf.contiene_latex.value == true
     assign gz_latex = true
+  elsif block.settings.latex_from_title and gz_mf.contiene_latex.value != false
+    assign gz_title_lc = product.title | downcase
+    assign gz_tags_lc = product.tags | join: ' ' | downcase
+    if gz_title_lc contains 'látex' or gz_title_lc contains 'latex' or gz_tags_lc contains 'latex' or gz_tags_lc contains 'látex'
+      assign gz_latex = true
+      assign gz_latex_inferred = true
+    endif
   endif
 
   assign gz_has_specs = false
@@ -41,15 +54,24 @@
   assign gz_open = block.settings.open_first
 -%}
 
-<div class="gz-pinfo" {{ block.shopify_attributes }}>
-  {%- if gz_latex -%}
+<div class="gz-pinfo{% if part == 'notice' %} gz-pinfo--notice{% endif %}" {{ block.shopify_attributes }}>
+  {%- if gz_latex and part != 'details' -%}
     {%- liquid
-      assign gz_latex_title = 'gadazor.product.latex_title' | t
+      if gz_latex_inferred
+        assign gz_latex_title = 'gadazor.product.latex_title_supplier' | t
+      else
+        assign gz_latex_title = 'gadazor.product.latex_title' | t
+      endif
       assign gz_latex_text = 'gadazor.product.latex_text' | t
     -%}
     {%- render 'gadazor-message', type: 'warning', title: gz_latex_title, text: gz_latex_text, live: false -%}
   {%- endif -%}
 
+  {%- if part == 'notice' -%}
+    {%- if request.design_mode and gz_latex == false -%}
+      <p class="gz-placeholder-note">{{ 'gadazor.product.editor_no_notice' | t }}</p>
+    {%- endif -%}
+  {%- else -%}
   {%- if gz_benefits != blank -%}
     <ul class="gz-pinfo__benefits" role="list" aria-label="{{ 'gadazor.product.benefits' | t | escape }}">
       {%- for item in gz_benefits -%}
@@ -191,7 +213,8 @@
     {%- endif -%}
   </div>
 
-  {%- if request.design_mode and gz_has_specs == false and gz_box == blank and gz_care == blank and gz_compat == blank and gz_warnings == blank and gz_benefits == blank -%}
+  {%- endif -%}
+  {%- if part != 'notice' and request.design_mode and gz_has_specs == false and gz_box == blank and gz_care == blank and gz_compat == blank and gz_warnings == blank and gz_benefits == blank -%}
     <p class="gz-placeholder-note">{{ 'gadazor.product.editor_no_metafields' | t }}</p>
   {%- endif -%}
 </div>

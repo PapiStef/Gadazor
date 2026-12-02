@@ -83,7 +83,9 @@
       "shipping_returns": "Shipping and returns",
       "shipping_returns_text": "See the store's current terms:",
       "editor_no_metafields": "No gadazor.* metafields on this product: only “Shipping and returns” is shown. Fill them in the Admin (docs/CATALOG.md §4).",
-      "add_network_error": "We couldn't add the product because of a connection problem. Check your connection and try again."
+      "add_network_error": "We couldn't add the product because of a connection problem. Check your connection and try again.",
+      "latex_title_supplier": "Contains latex, according to the supplier",
+      "editor_no_notice": "This product has no safety notice (no latex). This block is hidden on the storefront."
     },
     "cart": {
       "stale_line": "Your cart changed while you were editing it. We've refreshed it: check the quantities and try again."
