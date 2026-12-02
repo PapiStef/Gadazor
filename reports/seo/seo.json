@@ -1,0 +1,228 @@
+{
+  "label": "seo",
+  "date": "2026-12-02T19:09:12.595Z",
+  "pages": {
+    "portada": {
+      "url": "https://gadazor.myshopify.com/?preview_theme_id=190503485574",
+      "title": "Gadazor",
+      "description": null,
+      "canonical": "https://gadazor.myshopify.com/",
+      "robots": null,
+      "lang": "es",
+      "og": {
+        "title": "Gadazor",
+        "description": "Gadazor",
+        "image": null,
+        "type": "website"
+      },
+      "h1": [
+        "SUPERA TUS LÍMITES."
+      ],
+      "skips": [],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": 0,
+      "unnamedLinks": [],
+      "ldTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "productLd": null
+    },
+    "catalogo": {
+      "url": "https://gadazor.myshopify.com/collections/all?preview_theme_id=190503485574",
+      "title": "Productos – Gadazor",
+      "description": null,
+      "canonical": "https://gadazor.myshopify.com/collections/all",
+      "robots": null,
+      "lang": "es",
+      "og": {
+        "title": "Productos",
+        "description": "Gadazor",
+        "image": null,
+        "type": "website"
+      },
+      "h1": [
+        "COLECCIÓN:\nPRODUCTOS"
+      ],
+      "skips": [],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": 0,
+      "unnamedLinks": [],
+      "ldTypes": [
+        "Organization"
+      ],
+      "productLd": null
+    },
+    "coleccion": {
+      "url": "https://gadazor.myshopify.com/collections/frontpage?preview_theme_id=190503485574",
+      "title": "Home page – Gadazor",
+      "description": null,
+      "canonical": "https://gadazor.myshopify.com/collections/frontpage",
+      "robots": null,
+      "lang": "es",
+      "og": {
+        "title": "Home page",
+        "description": "Gadazor",
+        "image": null,
+        "type": "website"
+      },
+      "h1": [
+        "COLECCIÓN:\nHOME PAGE"
+      ],
+      "skips": [],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": 0,
+      "unnamedLinks": [],
+      "ldTypes": [
+        "Organization"
+      ],
+      "productLd": null
+    },
+    "producto": {
+      "url": "https://gadazor.myshopify.com/products/manga-de-compresion-para-rodilla-con-correas-ajustables?preview_theme_id=190503485574",
+      "title": "Manga de compresión para rodilla con correas ajustables – Gadazor",
+      "description": "Manga de compresión para rodilla con correas ajustables. Colores naranja, negro y verde; tallas S, M y L. Envío gratis a México.",
+      "canonical": "https://gadazor.myshopify.com/products/manga-de-compresion-para-rodilla-con-correas-ajustables",
+      "robots": null,
+      "lang": "es",
+      "og": {
+        "title": "Manga de compresión para rodilla con correas ajustables",
+        "description": "Manga de compresión para rodilla con correas ajustables. Colores naranja, negro y verde; tallas S, M y L. Envío gratis a México.",
+        "image": "http://gadazor.myshopify.com/cdn/shop/files/1b19cba65e973b318cd2cee0c91f1112.jpg?v=1796021611",
+        "type": "product"
+      },
+      "h1": [
+        "Manga de compresión para rodilla con correas ajust"
+      ],
+      "skips": [],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": 0,
+      "unnamedLinks": [],
+      "ldTypes": [
+        "Organization",
+        "ProductGroup"
+      ],
+      "productLd": {
+        "name": "Manga de compresión para rodilla con correas ajustables",
+        "hasOffers": true,
+        "rating": false
+      }
+    },
+    "busqueda": {
+      "url": "https://gadazor.myshopify.com/search?q=botella&preview_theme_id=190503485574",
+      "title": "Búsqueda: 1 resultado encontrado para \"botella\" – Gadazor",
+      "description": null,
+      "canonical": "https://gadazor.myshopify.com/search?q=botella",
+      "robots": null,
+      "lang": "es",
+      "og": {
+        "title": "Búsqueda: 1 resultado encontrado para \"botella\"",
+        "description": "Gadazor",
+        "image": null,
+        "type": "website"
+      },
+      "h1": [
+        "RESULTADOS DE BÚSQUEDA"
+      ],
+      "skips": [],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": 0,
+      "unnamedLinks": [],
+      "ldTypes": [
+        "Organization"
+      ],
+      "productLd": null
+    },
+    "contacto": {
+      "url": "https://gadazor.myshopify.com/pages/contact?preview_theme_id=190503485574",
+      "title": "Contacto – Gadazor",
+      "description": null,
+      "canonical": "https://gadazor.myshopify.com/pages/contact",
+      "robots": null,
+      "lang": "es",
+      "og": {
+        "title": "Contacto",
+        "description": "Gadazor",
+        "image": null,
+        "type": "website"
+      },
+      "h1": [
+        "CONTACTO"
+      ],
+      "skips": [],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": 0,
+      "unnamedLinks": [],
+      "ldTypes": [
+        "Organization"
+      ],
+      "productLd": null
+    },
+    "acerca-de": {
+      "url": "https://gadazor.myshopify.com/pages/contact?view=about&preview_theme_id=190503485574",
+      "title": "Contacto – Gadazor",
+      "description": null,
+      "canonical": "https://gadazor.myshopify.com/pages/contact",
+      "robots": null,
+      "lang": "es",
+      "og": {
+        "title": "Contacto",
+        "description": "Gadazor",
+        "image": null,
+        "type": "website"
+      },
+      "h1": [
+        "CONTACTO"
+      ],
+      "skips": [],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": 0,
+      "unnamedLinks": [],
+      "ldTypes": [
+        "Organization"
+      ],
+      "productLd": null
+    },
+    "faq": {
+      "url": "https://gadazor.myshopify.com/pages/contact?view=faq&preview_theme_id=190503485574",
+      "title": "Contacto – Gadazor",
+      "description": null,
+      "canonical": "https://gadazor.myshopify.com/pages/contact",
+      "robots": null,
+      "lang": "es",
+      "og": {
+        "title": "Contacto",
+        "description": "Gadazor",
+        "image": null,
+        "type": "website"
+      },
+      "h1": [
+        "CONTACTO"
+      ],
+      "skips": [],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": 0,
+      "unnamedLinks": [],
+      "ldTypes": [
+        "Organization"
+      ],
+      "productLd": null
+    }
+  },
+  "issues": [
+    "portada: sin meta description",
+    "portada: OG incompleto (title true, image false)",
+    "catalogo: sin meta description",
+    "catalogo: OG incompleto (title true, image false)",
+    "coleccion: sin meta description",
+    "coleccion: OG incompleto (title true, image false)",
+    "busqueda: sin meta description",
+    "busqueda: OG incompleto (title true, image false)",
+    "contacto: sin meta description",
+    "contacto: OG incompleto (title true, image false)",
+    "acerca-de: sin meta description",
+    "acerca-de: OG incompleto (title true, image false)",
+    "faq: sin meta description",
+    "faq: OG incompleto (title true, image false)"
+  ]
+}
