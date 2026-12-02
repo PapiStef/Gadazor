@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "main": {
+      "type": "gadazor-main-page",
+      "settings": {
+        "eyebrow": "Sobre nosotros",
+        "title_override": "",
+        "color_scheme": "scheme-3",
+        "intro": "Somos una tienda en línea de accesorios deportivos y tecnología para personas activas en México."
+      }
+    },
+    "how": {
+      "type": "gadazor-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Catálogo por actividad",
+            "text": "Organizamos el equipo por lo que haces: fitness, soporte, tecnología, hidratación, ciclismo y recreación."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "box",
+            "title": "Envío directo del proveedor",
+            "text": "Trabajamos con proveedores que envían los pedidos directamente a tu domicilio. Los plazos y costos se indican en la política de envíos y en el checkout."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "title": "Información antes de comprar",
+            "text": "Publicamos materiales, medidas y advertencias cuando el proveedor las confirma. Si tienes dudas, escríbenos antes de comprar."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Cómo trabajamos",
+        "columns_desktop": "3",
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "cta": {
+      "type": "gadazor-editorial",
+      "settings": {
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Equípate. Entrena. Evoluciona.",
+        "text": "<p>Explora el catálogo y elige el equipo para tu próximo entrenamiento.</p>",
+        "button_label": "Ver el catálogo",
+        "button_link": "",
+        "color_scheme": "scheme-5",
+        "diagonal": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "how",
+    "cta"
+  ]
+}

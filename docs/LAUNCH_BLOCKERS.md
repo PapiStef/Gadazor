@@ -1,7 +1,7 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 07 (2026-12-01).
+> Última actualización: fase 08 (2026-12-02).
 
 ## Críticos
 
@@ -19,6 +19,8 @@
 | B-12 | Precios comparativos actuales (botella 882.99 frente a 588.95; rodillera 587.99 frente a 391.95) mostrados como «Oferta»: confirmar que son precios anteriores reales o eliminarlos (PROFECO) | Comerciante | Abierto |
 | B-13 | Las descripciones de los 2 productos dicen «Envío gratis a todo México» y «Garantía de 14 días»: confirmar que el envío gratis está configurado en Envíos y que la garantía figura en la política de reembolsos; si no, quitarlo del texto | Comerciante | Abierto |
 | B-14 | La descripción de la manga dice «La manga de compresión Gadazor» (sugiere fabricación propia): cambiar a «La manga de compresión» salvo que sea marca propia verificada | Comerciante | Abierto |
+| B-15 | Datos del vendedor (razón social, domicilio en México, RFC, teléfono) y facturación sin confirmar: ver `docs/MEXICO_LAUNCH.md` §2 | Comerciante / asesor | Abierto |
+| B-16 | Impuestos transfronterizos, plazos reales de entrega a México y proceso de devolución con el proveedor sin evaluar (`docs/MEXICO_LAUNCH.md` §3) | Comerciante / asesor | Abierto |
 | B-10 | Producto oculto con título en inglés en la tienda («Magnetic Water Bottle Holder…»): traducir o retirar antes de mostrarlo | Comerciante | Abierto |
 
 
@@ -37,6 +39,9 @@
 | I-19 | Manga: la opción «Color y talla» combina 9 valores; separarla en «Color» y «Talla» en el Admin mejora la elección en móvil | Abierto |
 | I-20 | Crear las definiciones de metafields `gadazor.*` (docs/CATALOG.md §4) y rellenarlas por producto | Abierto |
 | I-21 | Pedido de prueba de extremo a extremo (checkout → AutoDS → proveedor): requiere que el comerciante active el modo de prueba de pagos o haga un pedido controlado (no lo hace el desarrollo) | Abierto |
+| I-22 | El correo de atención al cliente del Admin es personal: crear un correo de negocio antes de mostrarlo (opción desactivada en el tema) | Abierto |
+| I-23 | Crear las páginas «Sobre nosotros» y «Preguntas frecuentes» con sus plantillas (`page.about`, `page.faq`) y renombrar «Contact» → «Contacto» | Abierto |
+| I-24 | Revisión de muestra física por producto (checklist en `docs/MEXICO_LAUNCH.md` §4) | Abierto |
 | I-15 | Revisar el contenido de las políticas existentes (privacidad, reembolso, términos, envío, contacto, aviso legal) frente a las condiciones reales del proveedor | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
 | I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09). Fase 02: verificado en renderizado local, pendiente en preview real |

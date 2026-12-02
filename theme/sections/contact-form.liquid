@@ -74,6 +74,7 @@
             spellcheck="false"
             autocapitalize="off"
             value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            required
             aria-required="true"
             {% if form.errors contains 'email' %}
               aria-invalid="true"
@@ -126,8 +127,17 @@
           {{- 'templates.contact.form.comment' | t -}}
         </label>
       </div>
+      {%- comment -%} GADAZOR: el formulario recoge datos personales → consentimiento y aviso de privacidad {%- endcomment -%}
+      {%- if section.settings.gz_consent != blank or shop.privacy_policy != blank -%}
+        <p class="gz-newsletter-consent gz-contact-consent" id="ContactForm-consent">
+          {{- section.settings.gz_consent -}}
+          {%- if shop.privacy_policy != blank %}
+            <a href="{{ shop.privacy_policy.url }}">{{ 'gadazor.footer.privacy_link' | t }}</a>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
       <div class="contact__button">
-        <button type="submit" class="button">
+        <button type="submit" class="button" aria-describedby="ContactForm-consent">
           {{ 'templates.contact.form.send' | t }}
         </button>
       </div>
@@ -141,7 +151,10 @@
   "tag": "section",
   "class": "section",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
     {
@@ -207,6 +220,13 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    },
+    {
+      "type": "inline_richtext",
+      "id": "gz_consent",
+      "default": "t:sections.contact-form.settings.gz_consent.default",
+      "label": "t:sections.contact-form.settings.gz_consent.label",
+      "info": "t:sections.contact-form.settings.gz_consent.info"
     }
   ],
   "presets": [

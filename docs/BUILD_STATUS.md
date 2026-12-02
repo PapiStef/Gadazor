@@ -9,8 +9,8 @@
 | 05 — Catálogo | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
 | 06 — Producto | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
 | 07 — Carrito | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
-| 08 — Confianza | ⏸ Pendiente de autorización del usuario | — |
-| 09 — Rendimiento | Pendiente | — |
+| 08 — Confianza | ✅ Completada y verificada en la preview real de Shopify | 2026-12-02 |
+| 09 — Rendimiento | ⏸ Pendiente de autorización del usuario | — |
 | 10 — Entrega | Pendiente | — |
 
 ---
@@ -358,6 +358,46 @@ Cajón de carrito (foco atrapado, Escape, retorno del foco) y página `/cart` co
 
 ### Siguiente fase
 **08 — Confianza** (`prompts/08-confianza.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Fase 08 — Confianza, contenido y localización mexicana
+
+### Archivos
+| Ruta | Cambio |
+|---|---|
+| `theme/sections/gadazor-main-page.liquid` | Nueva. Encabezado editorial con **un único H1** (título de la página o alternativo) e introducción; cuerpo = contenido de la página en el Admin. Sustituye a `main-page` de Dawn en las plantillas GADAZOR para evitar el doble título |
+| `theme/sections/gadazor-faq.liquid` | Nueva. Preguntas con respuesta verificada; una pregunta sin respuesta no se muestra. Cada respuesta puede enlazar a una **política real** (solo si existe) o a una URL. Acordeones `<details>` sin JS |
+| `theme/sections/gadazor-contact-info.liquid` | Nueva. Teléfono, WhatsApp y horario solo si se escriben en el editor (vacíos = ocultos). Correo de la tienda opcional y **desactivado por defecto**. Lista dinámica de todas las políticas existentes |
+| `theme/sections/contact-form.liquid` (Dawn) | Correo con `required` (validación antes de enviar; antes solo `aria-required`). Texto de consentimiento editable (`gz_consent`) + enlace al aviso de privacidad |
+| `theme/templates/page.about.json` | «Sobre nosotros»: introducción; «Cómo trabajamos» (catálogo por actividad, envío directo del proveedor, información antes de comprar); CTA al catálogo |
+| `theme/templates/page.faq.json` | 7 preguntas que **remiten a las políticas** en lugar de escribir plazos, costos o condiciones |
+| `theme/templates/page.contact.json` | Encabezado + datos de contacto + formulario nativo |
+| `theme/locales/es.json` (Dawn) | «Provincia» → «Estado» (direcciones en México) |
+| `docs/MEXICO_LAUNCH.md` | Requisitos del Código de Ética de PROFECO frente al estado de la tienda (17 puntos), producto y operación, checklist de muestra (costos, embalaje, devoluciones, trazabilidad), integración opcional con el proveedor y localización es-MX |
+| `tools/preview/check-pages.mjs` | 29 pruebas contra la preview real (`npm run preview:pages`) |
+
+### Decisiones
+1. **No se crean páginas en el Admin**: las plantillas (`page.about`, `page.faq`) se asignan a páginas que cree el propietario. Se probaron con `?view=` sobre la página de contacto existente.
+2. Textos en español de México, en voz activa, sin afirmar fabricación propia, resultados ni sellos. «Envío directo del proveedor» describe el modelo dropshipping con transparencia.
+3. **Privacidad**: el correo de atención al cliente del Admin es una dirección **personal**. El tema no la publica por defecto. Se comprobó que no aparece en el repositorio (público).
+4. El formulario de contacto **no se envió** en las pruebas (sin mensajes a terceros): se validó que bloquea correos vacíos o inválidos sin hacer ninguna petición.
+5. PROFECO: se cita lo que publican sus páginas (leídas el 2026-12-02). El Distintivo Digital no se usa ni se menciona.
+
+### Comandos y resultados reales
+| Prueba | Resultado |
+|---|---|
+| Búsqueda de moneda o precios fijos en el código del tema | 0 resultados |
+| `npm run theme:compare` | SIN REGRESIONES |
+| `npm run preview:pages` (Shopify real) | 1.ª pasada 28/29: el campo «sin etiqueta» era el área oculta que inyecta la protección anti-spam de Shopify (hCaptcha) al intentar enviar → la prueba ignora campos no visibles. Revisión visual: correo personal visible → oculto por defecto. Final **29/29**: un H1 por página; teléfono y WhatsApp ocultos; correo no publicado; 6 políticas reales enlazadas; consentimiento con enlace al aviso de privacidad; correo vacío o inválido bloqueado sin peticiones POST; campos con etiqueta; «Acerca de» con 3 bloques, CTA al catálogo y sin afirmaciones prohibidas; FAQ con 7 preguntas, apertura con teclado, enlaces a envíos, reembolsos, privacidad y contacto, sin plazos ni promesas escritos a mano; 12 enlaces internos sin error; axe 0 y sin scroll horizontal en 390 y 1440 |
+
+### Pendiente (propietario)
+- Crear las páginas «Sobre nosotros» y «Preguntas frecuentes» y asignarles sus plantillas; renombrar «Contact» → «Contacto».
+- Correo de negocio, teléfono o WhatsApp reales y horario.
+- Completar `docs/MEXICO_LAUNCH.md` con el propietario o un asesor.
+
+### Siguiente fase
+**09 — Rendimiento** (`prompts/09-rendimiento.md`). No se inicia hasta que el usuario lo indique.
 
 ---
 

@@ -87,6 +87,15 @@
     },
     "cart": {
       "stale_line": "Tu carrito cambió mientras lo editabas. Lo hemos actualizado: revisa las cantidades e inténtalo de nuevo."
+    },
+    "pages": {
+      "editor_empty_content": "Esta página no tiene contenido en el Admin (Tienda online › Páginas). Solo se muestra el encabezado.",
+      "editor_faq_empty": "Añade preguntas con respuesta verificada. Las preguntas sin respuesta no se muestran.",
+      "editor_contact_empty": "Teléfono, WhatsApp y horario vacíos: no se muestran. Añádelos solo si son reales.",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "hours": "Horario de atención",
+      "policies": "Políticas de la tienda"
     }
   },
   "general": {
@@ -519,7 +528,7 @@
       "address2": "Dirección 2",
       "city": "Ciudad",
       "country": "País/región",
-      "province": "Provincia",
+      "province": "Estado",
       "zip": "Código postal",
       "phone": "Teléfono",
       "set_default": "Establecer como dirección predeterminada",

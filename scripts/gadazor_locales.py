@@ -67,8 +67,8 @@ def main(theme):
         raw = upsert_under(raw, r'\n  "settings_schema": \{', "gadazor", data["settings_schema"], 4)
         for key, value in data.get("sections", {}).items():
             raw = upsert_under(raw, r'\n  "sections": \{', key, value, 4)
-        for parent in ("footer", "header"):
-            for key, value in data.get(f"{parent}_settings", {}).items():
+        for parent, data_key in (("footer", "footer_settings"), ("header", "header_settings"), ("contact-form", "contact_form_settings")):
+            for key, value in data.get(data_key, {}).items():
                 raw = upsert_under(raw, SECTION_CHILD % parent, key, value, 8)
         # Sección de producto de Dawn: ajustes y bloques añadidos por GADAZOR
         for key, value in data.get("main_product_settings", {}).items():

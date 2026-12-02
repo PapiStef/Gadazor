@@ -1,6 +1,6 @@
 # GADAZOR — Arquitectura del proyecto
 
-> Última actualización: fase 07 (2026-12-01). Fuente de verdad de las reglas: `CLAUDE.md`.
+> Última actualización: fase 08 (2026-12-02). Fuente de verdad de las reglas: `CLAUDE.md`.
 
 ## 1. Resumen
 
@@ -38,7 +38,8 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 │   ├── check-home.mjs            43 pruebas de portada (sin catálogo, editor, catálogo de prueba)
 │   ├── check-real.mjs            34 pruebas contra la PREVIEW REAL de Shopify (catálogo, búsqueda, compra rápida)
 │   ├── check-pdp.mjs             43 pruebas de ficha de producto contra la PREVIEW REAL
-│   └── check-cart.mjs            pruebas del carrito contra la PREVIEW REAL (hasta el checkout, sin comprar)
+│   ├── check-cart.mjs            pruebas del carrito contra la PREVIEW REAL (hasta el checkout, sin comprar)
+│   └── check-pages.mjs           29 pruebas de páginas de confianza contra la PREVIEW REAL
 ├── private/                      NO versionado: CSV de trabajo con datos de proveedor
 ├── reports/
 │   ├── theme-check-baseline.txt  salida legible del baseline (Dawn 16.2.0)
@@ -51,7 +52,8 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 │   ├── CONTENT_REQUIREMENTS.md   contenido y datos que debe aportar el comerciante
 │   ├── DESIGN_SYSTEM.md          tokens, componentes y reglas (fase 02)
 │   ├── ADMIN_SETUP.md            configuración en el Admin: menús, políticas, anuncio (fase 03)
-│   └── CATALOG.md                12 artículos, metafields gadazor.*, importación segura (fase 05)
+│   ├── CATALOG.md                12 artículos, metafields gadazor.*, importación segura (fase 05)
+│   └── MEXICO_LAUNCH.md          requisitos PROFECO, operación y checklist de muestra (fase 08)
 └── theme/                        tema Shopify (404 archivos, 5,4 MB)
     ├── assets/      191  CSS (65), JS (36), SVG/iconos — Dawn
     ├── config/        2  settings_schema.json (theme_info = GADAZOR), settings_data.json (preset "Dawn")
@@ -82,7 +84,7 @@ Regla general: **extender Dawn, no reescribirlo**. Las piezas nuevas llevan pref
 | Colección / búsqueda (✅) | Dawn `main-collection-banner`, `main-collection-product-grid`, `facets`, `main-search`, `main-list-collections`; estados vacíos con `gadazor-empty-state`; estilos en `gadazor.css` §13 | 05 |
 | Producto (✅) | Dawn `main-product` + bloque `gz_product_info` (`snippets/gadazor-product-info`) + CTA fijo (`snippets/gadazor-sticky-atc`, `assets/gadazor-sticky-atc.js`); botón primario en `buy-buttons`; error de red en `product-form.js` | 06 |
 | Carrito (✅) | Cajón y página de Dawn (`cart-drawer`, `main-cart-items`, `main-cart-footer`) con la Ajax Cart API y la Section Rendering API; `cart.js` con líneas por clave, protección frente a carreras y resincronización con el servidor; estilos en `gadazor.css` §15 | 07 |
-| Confianza / políticas / contacto | secciones configurables que se ocultan si no hay datos verificados; páginas `page.*.json` | 08 |
+| Confianza / políticas / contacto (✅) | `gadazor-main-page`, `gadazor-faq`, `gadazor-contact-info` + `contact-form` (Dawn, con consentimiento); plantillas `page.about`, `page.faq`, `page.contact` | 08 |
 | Rendimiento / QA / entrega | `docs/QA_REPORT.md`, ajustes de carga | 09–10 |
 
 ## 4. Cómo se editará cada tipo de contenido

@@ -403,6 +403,91 @@
     }
   },
   "sections": {
+    "gadazor_contact_info": {
+      "name": "GADAZOR: contact details",
+      "presets": {
+        "name": "GADAZOR: contact details"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Show real details only. Empty fields are hidden."
+        },
+        "show_email": {
+          "label": "Show the store email",
+          "info": "Uses the customer email from Settings › Store details. Off by default: enable it only with a business email, not a personal one."
+        },
+        "phone": {
+          "label": "Phone"
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "info": "Number with country code, e.g. +52…"
+        },
+        "hours": {
+          "label": "Customer service hours"
+        },
+        "show_policies": {
+          "label": "Show links to store policies"
+        }
+      }
+    },
+    "gadazor_faq": {
+      "name": "GADAZOR: FAQ",
+      "presets": {
+        "name": "GADAZOR: FAQ"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Verified answers only. For delivery times, costs and returns, link to the related policy instead of writing details that may change."
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Answer",
+              "info": "Without an answer, the question is hidden."
+            },
+            "policy": {
+              "label": "Link to a policy",
+              "info": "The link only appears if the policy exists in Settings › Policies.",
+              "options": {
+                "none": "None",
+                "shipping": "Shipping policy",
+                "refund": "Refund policy",
+                "privacy": "Privacy policy",
+                "terms": "Terms of service"
+              }
+            },
+            "link": {
+              "label": "Extra link (optional)"
+            },
+            "link_label": {
+              "label": "Extra link label"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_main_page": {
+      "name": "GADAZOR: page with header",
+      "presets": {
+        "name": "GADAZOR: page with header"
+      },
+      "settings": {
+        "title_override": {
+          "label": "Alternative title (optional)",
+          "info": "Empty: the page title is used."
+        },
+        "intro": {
+          "label": "Introduction"
+        }
+      }
+    },
     "gadazor_benefits": {
       "name": "GADAZOR: benefits",
       "presets": {
@@ -934,6 +1019,11 @@
         "name": "Contact form"
       },
       "settings": {
+        "gz_consent": {
+          "label": "Consent text",
+          "info": "Shown before the button; a privacy policy link is added when one exists.",
+          "default": "We will only use your details to reply to your message."
+        },
         "title": {
           "default": "Contact form",
           "label": "Heading"

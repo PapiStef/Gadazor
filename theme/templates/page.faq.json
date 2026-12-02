@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "main": {
+      "type": "gadazor-main-page",
+      "settings": {
+        "eyebrow": "Ayuda",
+        "title_override": "",
+        "color_scheme": "scheme-3",
+        "intro": "Respuestas rápidas sobre pedidos, envíos y devoluciones. Las condiciones completas están en las políticas de la tienda."
+      }
+    },
+    "faq": {
+      "type": "gadazor-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto tarda en llegar mi pedido?",
+            "answer": "<p>El plazo depende del producto y de tu ubicación. Consulta los tiempos vigentes en nuestra política de envíos.</p>",
+            "policy": "shipping",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto cuesta el envío?",
+            "answer": "<p>El costo de envío se calcula en la pantalla de pago antes de que confirmes tu compra.</p>",
+            "policy": "shipping",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué métodos de pago aceptan?",
+            "answer": "<p>Los métodos de pago disponibles aparecen en la pantalla de pago y en el pie de página de la tienda.</p>",
+            "policy": "none",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo cambiar o devolver un producto?",
+            "answer": "<p>Sí, de acuerdo con las condiciones de nuestra política de reembolsos.</p>",
+            "policy": "refund",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo elijo mi talla?",
+            "answer": "<p>Revisa la guía de tallas o la tabla de medidas en la ficha de cada producto antes de comprar. Si tienes dudas, escríbenos.</p>",
+            "policy": "none",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo los contacto?",
+            "answer": "<p>Puedes escribirnos desde el formulario de contacto.</p>",
+            "policy": "none",
+            "link": "/pages/contact",
+            "link_label": "Ir a contacto"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo usan mis datos personales?",
+            "answer": "<p>Te explicamos qué datos recopilamos y cómo los tratamos en nuestro aviso de privacidad.</p>",
+            "policy": "privacy",
+            "link": "",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {
+        "heading": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

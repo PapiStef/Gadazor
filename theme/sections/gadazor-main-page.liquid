@@ -1,0 +1,104 @@
+{% comment %}
+  GADAZOR — Página con encabezado editorial
+  - Un único H1: el título de la página (Admin › Tienda online › Páginas).
+  - El cuerpo es el contenido de la página escrito en el Admin.
+  - Sustituye a main-page de Dawn en las plantillas GADAZOR (evita el doble título).
+{% endcomment %}
+{%- liquid
+  assign gz_title = section.settings.title_override | default: page.title
+-%}
+<div class="gz-page-head color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width gz-page-head__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="gz-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h1 class="gz-page-head__title">{{ gz_title | escape }}</h1>
+    <span class="gz-accent-rule" aria-hidden="true"></span>
+    {%- if section.settings.intro != blank -%}
+      <p class="gz-page-head__intro">{{ section.settings.intro | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if page.content != blank -%}
+  <div class="page-width page-width--narrow gz-page-body">
+    <div class="rte">{{ page.content }}</div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="page-width page-width--narrow gz-page-body">
+    <p class="gz-placeholder-note">{{ 'gadazor.pages.editor_empty_content' | t }}</p>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .gz-page-head__inner {
+    padding-top: var(--gz-space-7);
+    padding-bottom: var(--gz-space-7);
+  }
+
+  .gz-page-head__title {
+    margin: 0;
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .gz-page-head__intro {
+    max-width: 64rem;
+    margin: var(--gz-space-4) 0 0;
+    font-size: var(--gz-text-lg);
+    color: rgba(var(--color-foreground), 0.85);
+  }
+
+  .gz-page-body {
+    padding-top: var(--gz-space-7);
+    padding-bottom: var(--gz-space-6);
+  }
+
+  .gz-page-body .rte h2,
+  .gz-page-body .rte h3 {
+    margin-top: var(--gz-space-6);
+    text-transform: uppercase;
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "t:sections.gadazor_main_page.name",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.gadazor_hero.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "title_override",
+      "label": "t:sections.gadazor_main_page.settings.title_override.label",
+      "info": "t:sections.gadazor_main_page.settings.title_override.info"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:sections.gadazor_main_page.settings.intro.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.gadazor_main_page.presets.name"
+    }
+  ]
+}
+{% endschema %}

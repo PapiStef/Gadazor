@@ -1,7 +1,7 @@
 # GADAZOR — Configuración en el Admin de Shopify
 
 > Lo que el tema **no** puede configurar por sí mismo. Se hace en el Admin de Shopify; el tema lo muestra automáticamente.
-> Última actualización: fase 04 (2026-12-01).
+> Última actualización: fase 08 (2026-12-02).
 
 ## 1. Menús (Tienda online › Navegación)
 
@@ -91,3 +91,13 @@ Si fallan las sugerencias de búsqueda, se muestra un aviso y el formulario sigu
 | Preguntas frecuentes | Activar y añadir filas solo con respuestas reales | Desactivada |
 
 Las secciones se pueden reordenar, ocultar o añadir desde el editor (todas tienen preset).
+
+## 8. Páginas de confianza (Tienda online › Páginas)
+
+| Página | Plantilla | Qué escribir en el Admin |
+|---|---|---|
+| Sobre nosotros | `page.about` | Título «Sobre nosotros». El cuerpo es opcional: la plantilla ya incluye la introducción, «Cómo trabajamos» y el CTA, editables en Personalizar |
+| Preguntas frecuentes | `page.faq` | Título «Preguntas frecuentes». Las preguntas se editan en Personalizar; cada respuesta puede enlazar a una política |
+| Contacto | `page.contact` (ya asignada) | Renombrar el título «Contact» → «Contacto». Teléfono, WhatsApp y horario se añaden en Personalizar › Datos de contacto, solo si son reales |
+
+Después, añadir «Sobre nosotros» y «Preguntas frecuentes» al menú `footer` (columna «Ayuda»).

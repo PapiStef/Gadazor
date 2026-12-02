@@ -403,6 +403,91 @@
     }
   },
   "sections": {
+    "gadazor_contact_info": {
+      "name": "GADAZOR: datos de contacto",
+      "presets": {
+        "name": "GADAZOR: datos de contacto"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Muestra solo datos reales. Los campos vacíos no se muestran."
+        },
+        "show_email": {
+          "label": "Mostrar el correo de la tienda",
+          "info": "Usa el correo de atención al cliente de Configuración › Información de la tienda. Desactivado por defecto: actívalo solo con un correo de negocio, no personal."
+        },
+        "phone": {
+          "label": "Teléfono"
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "info": "Número con lada internacional, p. ej. +52…"
+        },
+        "hours": {
+          "label": "Horario de atención"
+        },
+        "show_policies": {
+          "label": "Mostrar enlaces a las políticas de la tienda"
+        }
+      }
+    },
+    "gadazor_faq": {
+      "name": "GADAZOR: preguntas frecuentes",
+      "presets": {
+        "name": "GADAZOR: preguntas frecuentes"
+      },
+      "settings": {
+        "paragraph": {
+          "content": "Solo respuestas verificadas. Para plazos, costos y devoluciones, enlaza a la política correspondiente en lugar de escribir datos que puedan cambiar."
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Pregunta",
+          "settings": {
+            "question": {
+              "label": "Pregunta"
+            },
+            "answer": {
+              "label": "Respuesta",
+              "info": "Sin respuesta, la pregunta no se muestra."
+            },
+            "policy": {
+              "label": "Enlazar a una política",
+              "info": "El enlace solo aparece si la política existe en Configuración › Políticas.",
+              "options": {
+                "none": "Ninguna",
+                "shipping": "Política de envíos",
+                "refund": "Política de reembolsos",
+                "privacy": "Aviso de privacidad",
+                "terms": "Términos del servicio"
+              }
+            },
+            "link": {
+              "label": "Enlace adicional (opcional)"
+            },
+            "link_label": {
+              "label": "Texto del enlace adicional"
+            }
+          }
+        }
+      }
+    },
+    "gadazor_main_page": {
+      "name": "GADAZOR: página con encabezado",
+      "presets": {
+        "name": "GADAZOR: página con encabezado"
+      },
+      "settings": {
+        "title_override": {
+          "label": "Título alternativo (opcional)",
+          "info": "Vacío: se usa el título de la página."
+        },
+        "intro": {
+          "label": "Introducción"
+        }
+      }
+    },
     "gadazor_benefits": {
       "name": "GADAZOR: beneficios",
       "presets": {
@@ -923,6 +1008,11 @@
         "name": "Formulario de contacto"
       },
       "settings": {
+        "gz_consent": {
+          "label": "Texto de consentimiento",
+          "info": "Se muestra antes del botón; si existe aviso de privacidad se añade su enlace.",
+          "default": "Usaremos tus datos solo para responder a tu mensaje."
+        },
         "title": {
           "default": "Formulario de contacto",
           "label": "Encabezado"

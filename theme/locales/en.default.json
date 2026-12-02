@@ -87,6 +87,15 @@
     },
     "cart": {
       "stale_line": "Your cart changed while you were editing it. We've refreshed it: check the quantities and try again."
+    },
+    "pages": {
+      "editor_empty_content": "This page has no content in the Admin (Online Store › Pages). Only the header is shown.",
+      "editor_faq_empty": "Add questions with verified answers. Questions without an answer are hidden.",
+      "editor_contact_empty": "Phone, WhatsApp and hours are empty: hidden. Add them only if they are real.",
+      "email": "Email",
+      "phone": "Phone",
+      "hours": "Customer service hours",
+      "policies": "Store policies"
     }
   },
   "general": {
