@@ -546,3 +546,9 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - `shopPolicyUpdate` ×6 (privacidad, reembolso, envío, términos, contacto, aviso legal): sin `userErrors`.
 - Verificación: las 6 páginas públicas responden; sin referencias a RGPD, LOPD, LSSI, España, desistimiento, «3 años» ni «garantía»; sin el correo personal; el contacto enlaza a `/pages/contact` (200). Tema GADAZOR (vista previa) a 390 y 1440 px: axe 0, un H1 y sin desbordamiento en las 6 políticas.
 - Pendiente: revisión del asesor, teléfono, impuestos de importación, días hábiles/naturales en el plazo de entrega, correo de negocio.
+
+## Contacto en políticas y página de contacto (2026-12-02)
+- Teléfono y correo del propietario añadidos a las políticas (privacidad, reembolso, envíos, términos y contacto); plazo de entrega en «días naturales»; plazos por defecto confirmados. `shopPolicyUpdate` ×7 sin errores. Datos personales solo en `private/`.
+- Tema GADAZOR: `page.contact.json` `show_email: true` (usa `shop.email`, sin datos personales en el repositorio). Teléfono: en las políticas, no en el tema (evita versionarlo en el repositorio público).
+- Verificación: 5 políticas con teléfono y correo (el aviso legal no lleva contacto, por diseño); contacto y políticas con axe 0 a 390 y 1440 px.
+- B-16 (impuestos de importación) documentado con la tasa global por paquetería y cómo comprobarlo.

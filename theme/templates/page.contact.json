@@ -13,7 +13,7 @@
       "type": "gadazor-contact-info",
       "settings": {
         "heading": "Atención al cliente",
-        "show_email": false,
+        "show_email": true,
         "phone": "",
         "whatsapp": "",
         "hours": "",
