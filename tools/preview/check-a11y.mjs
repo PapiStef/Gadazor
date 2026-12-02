@@ -32,7 +32,8 @@ async function open(p, opts) {
   // Sin JS el evento «load» puede no llegar nunca: se espera a domcontentloaded
   await page.goto(url(p), { waitUntil: opts.javaScriptEnabled === false ? 'domcontentloaded' : 'load', timeout: 60000 });
   await page.waitForTimeout(1500);
-  await page.addStyleTag({ content: '[id^="PBar"], #preview-bar-iframe { display: none !important; }' }).catch(() => {});
+  // Sin JS, addStyleTag espera un evento de carga que nunca llega: solo se oculta la barra con JS activo
+  if (opts.javaScriptEnabled !== false) await page.addStyleTag({ content: '[id^="PBar"], #preview-bar-iframe { display: none !important; }' }).catch(() => {});
   return { page, context };
 }
 async function axe(page) {
@@ -88,8 +89,11 @@ for (const name of ['portada', 'producto']) {
       const ring = (node, pseudo) => { const cs = getComputedStyle(node, pseudo); return (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 1) || (cs.boxShadow && cs.boxShadow !== 'none'); };
       // Dawn dibuja algunos anillos en ::after (p. ej. botón de zoom de la galería)
       const visible = ring(el) || ring(el, '::after') || ring(el, '::before');
+      // Dawn usa botones de tamaño 0 cuyo anillo se dibuja en un ::after que cubre la imagen
+      const after = getComputedStyle(el, '::after');
+      const afterSized = after.position === 'absolute' && parseFloat(after.width) > 0 && parseFloat(after.height) > 0;
       const r = host.getBoundingClientRect();
-      return { el: `${host.tagName.toLowerCase()}.${[...host.classList].slice(0, 2).join('.')}`, visible, closedComponent, inViewport: r.bottom > 0 && r.top < innerHeight, size: r.width > 0 && r.height > 0 };
+      return { el: `${host.tagName.toLowerCase()}.${[...host.classList].slice(0, 2).join('.')}`, visible, closedComponent, inViewport: r.bottom > 0 && r.top < innerHeight, size: (r.width > 0 && r.height > 0) || afterSized };
     });
     if (s) steps.push(s);
   }

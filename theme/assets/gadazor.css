@@ -1102,3 +1102,12 @@ body.gz-has-sticky-atc {
 .gadazor .cart-item__price-wrapper .price {
   white-space: nowrap;
 }
+
+/* =============================================================
+   16. Rendimiento y accesibilidad (fase 09)
+   ============================================================= */
+
+/* Botón de zoom de la galería: Dawn dibuja su foco al 50 % de opacidad; GADAZOR lo hace opaco */
+.gadazor .product__media-toggle:focus-visible::after {
+  box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 0 0.5rem rgb(var(--color-foreground));
+}
