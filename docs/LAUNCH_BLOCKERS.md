@@ -13,7 +13,7 @@
 | B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones. Sin aviso de privacidad, la suscripción del footer permanece oculta | Comerciante | Abierto |
 | B-05 | Datos de contacto y del responsable comercial sin definir | Comerciante | Abierto |
 | B-06 | Precios, inventario y variantes no validados por el comerciante (solo precios sugeridos de la plataforma) | Comerciante | Abierto |
-| B-07 | Fotografías de producto y marca sin licencia/autorización confirmada | Comerciante | Abierto |
+| B-07 | Fotografías de producto y marca sin licencia/autorización confirmada. **Nuevo**: la foto del sensor muestra la marca **Magene** (marca de terceros): confirmar con el proveedor que es producto original y que se puede vender y mostrar la marca; si no, cambiar las fotos | Comerciante | Abierto |
 | B-08 | Pasarela de pago sin verificar en Admin | Comerciante | Abierto |
 | B-09 | Envíos México (zonas, tarifas, plazos) sin configurar/verificar; «envío gratis» sin confirmar | Comerciante | Abierto |
 | B-12 | Precios comparativos actuales (botella 882.99 frente a 588.95; rodillera 587.99 frente a 391.95) mostrados como «Oferta»: confirmar que son precios anteriores reales o eliminarlos (PROFECO) | Comerciante | Abierto |
@@ -22,7 +22,7 @@
 | B-15 | Datos del vendedor (razón social, domicilio en México, RFC, teléfono) y facturación sin confirmar: ver `docs/MEXICO_LAUNCH.md` §2 | Comerciante / asesor | Abierto |
 | B-16 | Impuestos transfronterizos, plazos reales de entrega a México y proceso de devolución con el proveedor sin evaluar (`docs/MEXICO_LAUNCH.md` §3) | Comerciante / asesor | Abierto |
 | B-18 | Sensor de frecuencia cardiaca (publicado, agotado): la descripción afirma ANT+ y Bluetooth simultáneos, resistencia al sudor y a salpicaduras, bajo consumo e indicador luminoso. Verificarlos con el proveedor y añadir batería y apps compatibles (metafield `gadazor.compatibilidad`) antes de venderlo. No hay afirmaciones médicas | Comerciante | Abierto |
-| B-10 | Producto oculto con título en inglés en la tienda («Magnetic Water Bottle Holder…»): traducir o retirar antes de mostrarlo | Comerciante | Abierto |
+| B-10 | El producto oculto «Magnetic Water Bottle Holder…» ya no existe en la tienda (comprobado por Admin API el 2026-12-02: 4 productos en total) | Comerciante | Resuelto |
 
 
 ## Importantes (no bloquean una preview, sí el lanzamiento)
@@ -30,30 +30,30 @@
 | # | Pendiente | Estado |
 |---|---|---|
 | I-01 | Logotipo definitivo y favicon | Abierto |
-| I-02 | Colecciones creadas en Admin con handles confirmados | Abierto |
+| I-02 | Colecciones creadas y publicadas en la Tienda online (2026-12-02): `soporte-confort` (manga, plantillas), `tecnologia-deportiva` (sensor), `hidratacion` (botella) y `todo-el-equipo` (automática: precio > 0). Las otras 3 propuestas (`entrenamiento-fitness`, `ciclismo-outdoor`, `deportes-recreacion`) se crearán cuando tengan productos | Resuelto |
 | I-03 | Materiales (látex), precauciones y guías de tallas por producto | Abierto |
-| I-04 | Menús principal y de footer configurados en Admin (pasos en `docs/ADMIN_SETUP.md` §1). El `main-menu` actual es el del tema de un solo producto (Inicio, Botella de muñeca, Cómo se usa, Opiniones, Contacto); el `footer` tiene «Search» en inglés → renombrar a «Buscar» | Abierto |
+| I-04 | Menús nuevos `gadazor-principal`, `gadazor-explora` y `gadazor-ayuda` asignados al tema GADAZOR (cabecera y pie). El `main-menu` y el `footer` del tema publicado **no se tocaron**; al publicar GADAZOR dejan de usarse | Resuelto |
 | I-14 | El menú enlaza a «Opiniones»: verificar que esa página solo contiene opiniones reales y verificables | Abierto |
-| I-16 | Crear las 6 colecciones de GADAZOR (hoy solo existe `frontpage` «Home page», con nombre en inglés: renombrar u ocultar) | Abierto |
+| I-16 | Colecciones de GADAZOR creadas (ver I-02). `frontpage` «Home page» se conserva sin cambios (la usa el tema publicado); no aparece en el tema GADAZOR | Resuelto |
 | I-17 | Completar `private/catalogo-trabajo-NO-IMPORTAR.csv` (12 artículos) antes de importar; nombres es-MX (no «braga»); el artículo 11 no coincide con el candidato | Abierto |
 | I-18 | Repositorio GitHub **público**: valorar hacerlo privado (contiene la configuración del tema y la documentación del negocio) | Abierto |
-| I-19 | Manga: la opción «Color y talla» combina 9 valores; separarla en «Color» y «Talla» en el Admin mejora la elección en móvil | Abierto |
-| I-20 | Crear las definiciones de metafields `gadazor.*` (docs/CATALOG.md §4) y rellenarlas por producto | Abierto |
+| I-19 | Manga: «Color y talla» separada en «Color» (Naranja, Negro, Verde) y «Talla» (S, M, L); 9 variantes con los mismos IDs, precios y SKU. **Comprobar en AutoDS** que siguen enlazadas | Resuelto (verificar AutoDS) |
+| I-20 | Definiciones `gadazor.*` (10) creadas en Shopify. **Pendiente**: rellenarlas por producto con datos confirmados por el proveedor (material, contenido de la caja, cuidados, compatibilidad del sensor, `contiene_latex` de las plantillas) | Abierto (datos) |
 | I-21 | Pedido de prueba de extremo a extremo (checkout → AutoDS → proveedor): requiere que el comerciante active el modo de prueba de pagos o haga un pedido controlado (no lo hace el desarrollo) | Abierto |
 | I-22 | El correo de atención al cliente del Admin es personal: crear un correo de negocio antes de mostrarlo (opción desactivada en el tema) | Abierto |
-| I-23 | Crear las páginas «Sobre nosotros» y «Preguntas frecuentes» con sus plantillas (`page.about`, `page.faq`) y renombrar «Contact» → «Contacto» | Abierto |
+| I-23 | Páginas creadas y publicadas: «Sobre nosotros» (`/pages/sobre-nosotros`, plantilla `page.about`) y «Preguntas frecuentes» (`/pages/preguntas-frecuentes`, `page.faq`); «Contact» → «Contacto» | Resuelto |
 | I-24 | Revisión de muestra física por producto (checklist en `docs/MEXICO_LAUNCH.md` §4) | Abierto |
 | I-15 | Revisar el contenido de las políticas existentes (privacidad, reembolso, términos, envío, contacto, aviso legal) frente a las condiciones reales del proveedor | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
 | I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Fase 09: verificado en Shopify real salvo lector de pantalla real (no disponible). Ver `docs/AUDIT.md` |
-| I-25 | SEO del Admin: meta description de la tienda, colecciones y páginas, e imagen para redes sociales (Tienda online › Preferencias) | Abierto |
+| I-25 | Meta descriptions creadas para los 4 productos, las 4 colecciones y las 2 páginas nuevas. **Pendiente**: meta description de la tienda e imagen para redes (Tienda online › Preferencias) | Abierto (parcial) |
 | I-26 | Tras publicar: revisar datos de campo (LCP, CLS, INP) en Shopify › Análisis › Rendimiento web | Abierto |
 
 | I-08 | Plantilla `page.gadazor-guia-estilos`: asignarla solo a una página oculta, sin enlazar, o eliminarla antes de lanzar | Abierto |
 | I-09 | Wordmark provisional activo mientras no se suba un logo definitivo (ver I-01) | Abierto |
 | I-10 | Foto del hero (escritorio y móvil) y del banner editorial con licencia: hasta entonces, fondo gráfico | Abierto |
 | I-11 | Validar los textos de «Por qué GADAZOR» (Equipo funcional · Todo en un lugar · Checkout de Shopify) | Abierto |
-| I-12 | Asignar colecciones a las categorías y a «Equipo destacado» en Personalizar › Portada (ocultas mientras estén vacías) | Abierto |
+| I-12 | Portada del tema GADAZOR: categorías = 3 colecciones; «Equipo destacado» = `todo-el-equipo` | Resuelto |
 | I-13 | Preguntas frecuentes: activar solo con respuestas verificadas (sección desactivada y sin preguntas) | Abierto |
 
 ## Informativos

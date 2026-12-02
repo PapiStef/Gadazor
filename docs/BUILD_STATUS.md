@@ -506,3 +506,19 @@ Pruebas: `test:snippets` **26/26** (+8: detección por título y etiqueta, metaf
 - Mutaciones (Admin GraphQL): `productOptionUpdate` ×2, `productOptionsReorder`, `productUpdate` ×3, `urlRedirectCreate` ×4. Todas sin `userErrors`.
 - Verificación: IDs/precios/SKU de las 37 variantes idénticos; mapeo color/talla 0 errores; 4 redirecciones 301; vista previa 390 px + axe: plantillas y sensor 0 violaciones; tarifas de envío a México: «Envío gratis» 0.00 MXN.
 - Pendiente: precio del sensor 798 en AutoDS, enlace de variantes en AutoDS, garantía (B-13), afirmaciones del sensor (B-18).
+
+## Completar la tienda (2026-12-02, «continúa hasta que completes toda la página»)
+Acceso: `shopify store auth` con permisos de productos, navegación, páginas, publicaciones y lectura de envíos. Tema publicado («Gadazor · Botella (Claude)») y su menú **sin cambios**. Tema GADAZOR sigue **sin publicar**.
+
+| Área | Cambio |
+|---|---|
+| Colecciones | `soporte-confort`, `tecnologia-deportiva`, `hidratacion` (manuales) y `todo-el-equipo` (automática, precio > 0), con descripción y SEO; publicadas en la Tienda online. IDs en `private/colecciones-creadas.json` |
+| Productos | Manga: opción separada en Color/Talla (IDs de variantes conservados). Meta descriptions en los 4 productos |
+| Metafields | 10 definiciones `gadazor.*` de producto (acceso Storefront de lectura) |
+| Menús | `gadazor-principal`, `gadazor-explora`, `gadazor-ayuda` |
+| Páginas | `sobre-nosotros` (page.about), `preguntas-frecuentes` (page.faq), con meta description; «Contact» → «Contacto» |
+| Tema dev | `header-group.json`, `footer-group.json` (menús), `index.json` (3 categorías, destacado = `todo-el-equipo`, texto «Todo en un lugar» con las categorías reales), `page.about.json` (texto de categorías) |
+
+Verificación (vista previa real del tema GADAZOR): `preview:real` 36/36 · `preview:pdp` 84/84 · `preview:pages` 29/29 · `audit:a11y` 23/23 · prueba específica de menús, portada, 4 colecciones, 3 páginas y variantes de la manga a 390 y 1440 px: todo OK, axe 0 y sin desbordamiento.
+
+Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes (plantillas y manga); precios comparativos (B-12); garantía (B-13); foto del sensor con marca Magene (B-07); datos legales (B-04, B-15); rellenar metafields (I-20); logo, foto del hero, pedido de prueba; publicación del tema.
