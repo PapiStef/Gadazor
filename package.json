@@ -24,6 +24,7 @@
     "@fontsource/inter": "5.3.0",
     "@shopify/cli": "5.1.0",
     "axe-core": "4.14.1",
+    "lighthouse": "13.6.0",
     "liquidjs": "10.31.0"
   }
 }

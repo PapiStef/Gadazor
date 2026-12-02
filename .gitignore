@@ -29,3 +29,6 @@ __pycache__/
 
 # Datos de trabajo privados (costes e IDs de proveedor): NO subir, el repositorio es público
 private/
+
+# Informes Lighthouse completos (pesados); se versiona solo summary.json
+reports/lighthouse/**/*.lhr.json
