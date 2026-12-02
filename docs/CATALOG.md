@@ -186,3 +186,17 @@ Solo lectura (tienda pública, vista previa del tema de desarrollo a 390 px + ax
 | Descripción | ✅ En español, sin afirmaciones médicas ni imágenes. La lista «Tallas disponibles» está desordenada | ⚠️ 9 imágenes del servidor del proveedor sin texto alternativo (axe `image-alt (9)`). Afirma ANT+ y Bluetooth simultáneos, resistencia al sudor y bajo consumo: confirmar con el proveedor (B-18) |
 | Precio Shopify / AutoDS | ✅ 396 / 396 | ⚠️ **798.00 / 936**: siguen sin coincidir |
 | Tema | ✅ Aviso de látex antes del botón, axe 0, sin desbordamiento | ✅ Sin selector, botón activo, sin desbordamiento |
+
+### Quinta revisión: cambios aplicados en la tienda (2026-12-02)
+Con autorización del propietario («continúa con lo demás») y acceso Admin API mediante `shopify store auth` (permisos: productos, navegación y lectura de envíos). Copia previa: `private/backup-productos-2026-12-02.json` (fuera de Git).
+
+| Cambio | Resultado verificado |
+|---|---|
+| Plantillas: colores Grey/Orange/Green/Black → Gris/Naranja/Verde/Negro | ✅ 24 variantes con los mismos IDs, precios y SKU; correspondencia color/talla correcta (0 errores) |
+| Plantillas: tallas Eu35-36… → EU 35-36 … EU 45-46, en orden (selector y línea «Tallas disponibles») | ✅ Selector ordenado en la vista previa; axe 0; aviso de látex presente |
+| Sensor: 9 imágenes del servidor del proveedor eliminadas de la descripción | ✅ axe 0 (antes `image-alt (9)`) |
+| Manga: «La manga de compresión Gadazor» → «Esta manga de compresión» | ✅ (B-14) |
+| Redirecciones 301: 2 URL antiguas de las plantillas y 2 del sensor | ✅ Todas responden 301 a la URL nueva |
+| Envío gratis (B-13) | ✅ Tarifa «Envío gratis» 0.00 MXN a México en el carrito (solo lectura de tarifas; carrito vaciado) |
+
+Sin cambios: precios (el propietario confirmó **798** para el sensor), títulos, visibilidad, «Garantía de 14 días» y las afirmaciones técnicas del sensor (B-18). Pendiente en AutoDS: precio 798 del sensor y revisión del enlace de variantes de las plantillas.

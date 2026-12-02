@@ -8,7 +8,7 @@
 | # | Bloqueo | Responsable | Estado |
 |---|---|---|---|
 
-| B-17 | Plantillas y sensor reimportados, enlazados en AutoDS, con URL cortas en español; sensor sin opciones. **Pendiente**: valores de «Color» en inglés y tallas desordenadas (plantillas); 9 imágenes externas sin texto alternativo en la descripción del sensor; **precio del sensor 798.00 en Shopify vs 936 en AutoDS**; redirecciones desde las URL antiguas (404). Ver `docs/CATALOG.md` §7 › Cuarta revisión. Aviso de látex: resuelto en el tema; falta confirmar el material con una muestra | Comerciante | Abierto (contenido) |
+| B-17 | Plantillas y sensor: **resuelto en la tienda** el 2026-12-02 (opciones en español y tallas ordenadas, 9 imágenes externas eliminadas de la descripción del sensor, 4 redirecciones 301 desde las URL antiguas; IDs de variantes sin cambios). **Pendiente del propietario**: comprobar en AutoDS que las 24 variantes siguen enlazadas tras renombrar las opciones y poner el precio del sensor en **798** también en AutoDS (registra 936). Confirmar el látex con una muestra. Ver `docs/CATALOG.md` §7 › Quinta revisión | Comerciante | Casi resuelto |
 | B-03 | Proveedor y condiciones de dropshipping sin confirmar por escrito (tiempos, devoluciones, defectos) | Comerciante | Abierto |
 | B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones. Sin aviso de privacidad, la suscripción del footer permanece oculta | Comerciante | Abierto |
 | B-05 | Datos de contacto y del responsable comercial sin definir | Comerciante | Abierto |
@@ -17,8 +17,8 @@
 | B-08 | Pasarela de pago sin verificar en Admin | Comerciante | Abierto |
 | B-09 | Envíos México (zonas, tarifas, plazos) sin configurar/verificar; «envío gratis» sin confirmar | Comerciante | Abierto |
 | B-12 | Precios comparativos actuales (botella 882.99 frente a 588.95; rodillera 587.99 frente a 391.95) mostrados como «Oferta»: confirmar que son precios anteriores reales o eliminarlos (PROFECO) | Comerciante | Abierto |
-| B-13 | Las descripciones de los 2 productos dicen «Envío gratis a todo México» y «Garantía de 14 días»: confirmar que el envío gratis está configurado en Envíos y que la garantía figura en la política de reembolsos; si no, quitarlo del texto | Comerciante | Abierto |
-| B-14 | La descripción de la manga dice «La manga de compresión Gadazor» (sugiere fabricación propia): cambiar a «La manga de compresión» salvo que sea marca propia verificada | Comerciante | Abierto |
+| B-13 | «Envío gratis a todo México»: **verificado** el 2026-12-02 que el carrito ofrece la tarifa «Envío gratis» 0.00 MXN a México (CP 06600; todas las variantes están en el perfil «AutoDS Free Shipping»; el «Perfil general» con 150/195 MXN no tiene productos). Probar otros códigos postales en el pedido de prueba. **Pendiente**: «Garantía de 14 días» sin confirmar en la política de reembolsos | Comerciante | Abierto (garantía) |
+| B-14 | «La manga de compresión Gadazor» cambiado a «Esta manga de compresión» (2026-12-02, Admin API) | Claude | Resuelto |
 | B-15 | Datos del vendedor (razón social, domicilio en México, RFC, teléfono) y facturación sin confirmar: ver `docs/MEXICO_LAUNCH.md` §2 | Comerciante / asesor | Abierto |
 | B-16 | Impuestos transfronterizos, plazos reales de entrega a México y proceso de devolución con el proveedor sin evaluar (`docs/MEXICO_LAUNCH.md` §3) | Comerciante / asesor | Abierto |
 | B-18 | Sensor de frecuencia cardiaca (publicado, agotado): la descripción afirma ANT+ y Bluetooth simultáneos, resistencia al sudor y a salpicaduras, bajo consumo e indicador luminoso. Verificarlos con el proveedor y añadir batería y apps compatibles (metafield `gadazor.compatibilidad`) antes de venderlo. No hay afirmaciones médicas | Comerciante | Abierto |

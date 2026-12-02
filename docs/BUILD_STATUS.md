@@ -500,3 +500,9 @@ Pruebas: `test:snippets` **26/26** (+8: detección por título y etiqueta, metaf
 - Solo lectura; sin cambios en tema ni tienda. Corregido: URL cortas en español, «Talla (EU)», sensor sin opción «Color».
 - Pendiente (B-17): colores en inglés y tallas desordenadas, 9 imágenes sin alt en el sensor, precio del sensor 798 (Shopify) vs 936 (AutoDS), redirecciones 404.
 - Verificación: Playwright + axe 390 px → plantillas axe 0 con aviso de látex; sensor sin selector, `image-alt (9)`.
+
+## Correcciones de catálogo aplicadas (2026-12-02)
+- Autorización: «continúa con lo demás». Acceso: `shopify store auth` (read/write_products, read/write_online_store_navigation, read_shipping). Copia de seguridad en `private/` (ignorada por Git). Tema activo y tema de desarrollo sin cambios.
+- Mutaciones (Admin GraphQL): `productOptionUpdate` ×2, `productOptionsReorder`, `productUpdate` ×3, `urlRedirectCreate` ×4. Todas sin `userErrors`.
+- Verificación: IDs/precios/SKU de las 37 variantes idénticos; mapeo color/talla 0 errores; 4 redirecciones 301; vista previa 390 px + axe: plantillas y sensor 0 violaciones; tarifas de envío a México: «Envío gratis» 0.00 MXN.
+- Pendiente: precio del sensor 798 en AutoDS, enlace de variantes en AutoDS, garantía (B-13), afirmaciones del sensor (B-18).
