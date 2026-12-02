@@ -539,3 +539,10 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Decisión del propietario: «Sin garantía, pero sí devoluciones». Copia previa: `private/backup-productos-2026-12-02-antes-garantia.json`.
 - `productUpdate` en botella y manga: «Envío gratis a todo México · Garantía de 14 días» → «Envío gratis a México · 14 días para devoluciones». Verificado en `products.json`: 0 menciones de «garantía» en los 4 productos.
 - Borrador de políticas actualizado: sin garantía voluntaria; se mantienen los derechos legales por defectos (arts. 92 y 92 TER) y la revocación del art. 56 ampliada a 14 días naturales.
+
+## Políticas para México publicadas (2026-12-02)
+- Datos del titular entregados por el propietario; se guardan solo en `private/politicas/` (fuera de Git). Generador: `private/politicas/generar.py`.
+- Autorización expresa: el propietario aprobó el permiso `write_legal_policies` tras aceptar que se reemplazarían las 6 políticas. Copia previa: `private/politicas/backup-politicas-espana-2026-12-02.json`.
+- `shopPolicyUpdate` ×6 (privacidad, reembolso, envío, términos, contacto, aviso legal): sin `userErrors`.
+- Verificación: las 6 páginas públicas responden; sin referencias a RGPD, LOPD, LSSI, España, desistimiento, «3 años» ni «garantía»; sin el correo personal; el contacto enlaza a `/pages/contact` (200). Tema GADAZOR (vista previa) a 390 y 1440 px: axe 0, un H1 y sin desbordamiento en las 6 políticas.
+- Pendiente: revisión del asesor, teléfono, impuestos de importación, días hábiles/naturales en el plazo de entrega, correo de negocio.
