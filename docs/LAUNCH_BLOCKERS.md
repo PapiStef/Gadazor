@@ -1,7 +1,7 @@
 # GADAZOR — Bloqueos de lanzamiento
 
 > No publicar el tema ni abrir la tienda mientras quede algún bloqueo **crítico** abierto.
-> Última actualización: fase 08 (2026-12-02).
+> Última actualización: fase 09 (2026-12-02).
 
 ## Críticos
 
@@ -44,7 +44,9 @@
 | I-24 | Revisión de muestra física por producto (checklist en `docs/MEXICO_LAUNCH.md` §4) | Abierto |
 | I-15 | Revisar el contenido de las políticas existentes (privacidad, reembolso, términos, envío, contacto, aviso legal) frente a las condiciones reales del proveedor | Abierto |
 | I-05 | Revisión de afirmaciones de producto (sin promesas médicas ni de resultados) | Abierto |
-| I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Abierto (fase 09). Fase 02: verificado en renderizado local, pendiente en preview real |
+| I-06 | QA completo: móvil 360–1440, teclado, lector de pantalla, Lighthouse | Fase 09: verificado en Shopify real salvo lector de pantalla real (no disponible). Ver `docs/AUDIT.md` |
+| I-25 | SEO del Admin: meta description de la tienda, colecciones y páginas, e imagen para redes sociales (Tienda online › Preferencias) | Abierto |
+| I-26 | Tras publicar: revisar datos de campo (LCP, CLS, INP) en Shopify › Análisis › Rendimiento web | Abierto |
 
 | I-08 | Plantilla `page.gadazor-guia-estilos`: asignarla solo a una página oculta, sin enlazar, o eliminarla antes de lanzar | Abierto |
 | I-09 | Wordmark provisional activo mientras no se suba un logo definitivo (ver I-01) | Abierto |

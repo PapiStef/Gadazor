@@ -101,3 +101,11 @@ Las secciones se pueden reordenar, ocultar o añadir desde el editor (todas tien
 | Contacto | `page.contact` (ya asignada) | Renombrar el título «Contact» → «Contacto». Teléfono, WhatsApp y horario se añaden en Personalizar › Datos de contacto, solo si son reales |
 
 Después, añadir «Sobre nosotros» y «Preguntas frecuentes» al menú `footer` (columna «Ayuda»).
+
+## 9. SEO (Tienda online › Preferencias y cada producto, colección y página)
+
+- **Título y meta description** de la tienda (Preferencias).
+- **Imagen para redes sociales** (Preferencias): se usa en Open Graph cuando la página no tiene imagen propia.
+- Por producto, colección y página: «Publicación en motores de búsqueda» → título y descripción únicos de 120–155 caracteres, sin promesas ni repetición de palabras clave.
+- Texto alternativo de cada imagen de producto: describir la foto.
+- Guía completa en `docs/AUDIT.md` §4.

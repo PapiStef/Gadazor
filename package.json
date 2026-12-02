@@ -17,7 +17,10 @@
     "preview:real": "node tools/preview/check-real.mjs",
     "preview:pdp": "node tools/preview/check-pdp.mjs",
     "preview:cart": "node tools/preview/check-cart.mjs",
-    "preview:pages": "node tools/preview/check-pages.mjs"
+    "preview:pages": "node tools/preview/check-pages.mjs",
+    "audit:lighthouse": "node tools/preview/lighthouse.mjs",
+    "audit:seo": "node tools/preview/check-seo.mjs",
+    "audit:a11y": "node tools/preview/check-a11y.mjs"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

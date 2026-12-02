@@ -1,6 +1,6 @@
 # GADAZOR — Arquitectura del proyecto
 
-> Última actualización: fase 08 (2026-12-02). Fuente de verdad de las reglas: `CLAUDE.md`.
+> Última actualización: fase 09 (2026-12-02). Fuente de verdad de las reglas: `CLAUDE.md`.
 
 ## 1. Resumen
 
@@ -39,7 +39,10 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 │   ├── check-real.mjs            34 pruebas contra la PREVIEW REAL de Shopify (catálogo, búsqueda, compra rápida)
 │   ├── check-pdp.mjs             43 pruebas de ficha de producto contra la PREVIEW REAL
 │   ├── check-cart.mjs            pruebas del carrito contra la PREVIEW REAL (hasta el checkout, sin comprar)
-│   └── check-pages.mjs           29 pruebas de páginas de confianza contra la PREVIEW REAL
+│   ├── check-pages.mjs           29 pruebas de páginas de confianza contra la PREVIEW REAL
+│   ├── lighthouse.mjs            auditoría Lighthouse móvil (laboratorio) de 5 URLs
+│   ├── check-seo.mjs             títulos, H1, encabezados, alt, canonical, OG y JSON-LD
+│   └── check-a11y.mjs            anchos intermedios, zoom 200 %, recorrido con Tab y sin JS
 ├── private/                      NO versionado: CSV de trabajo con datos de proveedor
 ├── reports/
 │   ├── theme-check-baseline.txt  salida legible del baseline (Dawn 16.2.0)
@@ -53,7 +56,8 @@ gadazor/                          ← raíz del proyecto · repo https://github.
 │   ├── DESIGN_SYSTEM.md          tokens, componentes y reglas (fase 02)
 │   ├── ADMIN_SETUP.md            configuración en el Admin: menús, políticas, anuncio (fase 03)
 │   ├── CATALOG.md                12 artículos, metafields gadazor.*, importación segura (fase 05)
-│   └── MEXICO_LAUNCH.md          requisitos PROFECO, operación y checklist de muestra (fase 08)
+│   ├── MEXICO_LAUNCH.md          requisitos PROFECO, operación y checklist de muestra (fase 08)
+│   └── AUDIT.md                  auditoría SEO, rendimiento y accesibilidad (fase 09)
 └── theme/                        tema Shopify (404 archivos, 5,4 MB)
     ├── assets/      191  CSS (65), JS (36), SVG/iconos — Dawn
     ├── config/        2  settings_schema.json (theme_info = GADAZOR), settings_data.json (preset "Dawn")

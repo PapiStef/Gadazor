@@ -10,8 +10,8 @@
 | 06 — Producto | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
 | 07 — Carrito | ✅ Completada y verificada en la preview real de Shopify | 2026-12-01 |
 | 08 — Confianza | ✅ Completada y verificada en la preview real de Shopify | 2026-12-02 |
-| 09 — Rendimiento | ⏸ Pendiente de autorización del usuario | — |
-| 10 — Entrega | Pendiente | — |
+| 09 — Rendimiento | ✅ Completada: auditoría medida en Shopify real (laboratorio) | 2026-12-02 |
+| 10 — Entrega | ⏸ Pendiente de autorización del usuario | — |
 
 ---
 
@@ -398,6 +398,34 @@ Cajón de carrito (foco atrapado, Escape, retorno del foco) y página `/cart` co
 
 ### Siguiente fase
 **09 — Rendimiento** (`prompts/09-rendimiento.md`). No se inicia hasta que el usuario lo indique.
+
+---
+
+## Fase 09 — SEO, rendimiento y accesibilidad
+
+Resumen y datos completos en **`docs/AUDIT.md`**.
+
+### Archivos
+| Ruta | Cambio |
+|---|---|
+| `theme/snippets/product-media-gallery.liquid`, `product-thumbnail.liquid` (Dawn) | `fetchpriority="high"` solo en la imagen destacada del producto (parámetro `fetch_priority` documentado en `{% doc %}`) |
+| `theme/assets/gadazor-favicon.svg` + `layout/theme.liquid`, `layout/password.liquid` | Favicon provisional si no se sube uno (evitaba un 404) |
+| `theme/assets/gadazor.css` §16 | Foco opaco del botón de zoom de la galería |
+| `tools/preview/lighthouse.mjs` · `check-seo.mjs` · `check-a11y.mjs` | Auditorías reproducibles (`npm run audit:lighthouse`, `audit:seo`, `audit:a11y`); Lighthouse 13.6.0 como devDependency exacta |
+| `reports/lighthouse/{antes,despues}/summary.json`, `reports/seo/antes.json` | Resultados (los informes completos `.lhr.json` no se versionan) |
+| `docs/AUDIT.md` | Configuración, antes/después, sesgos de la preview, SEO editorial, accesibilidad, defectos restantes y comandos |
+
+### Resultados reales (mediana de 2 ejecuciones, móvil simulado)
+- Rendimiento 87–96 · accesibilidad 97 (único fallo: la barra de preview de Shopify) · CLS 0 en todas las páginas.
+- LCP del producto 3,73 → 2,76 s; buenas prácticas +4 en 4 páginas.
+- SEO: un H1 por página, sin saltos de encabezado, sin imágenes sin `alt`, sin enlaces sin nombre, canonical y JSON-LD válidos sin duplicados. Faltan meta description e imagen social (Admin).
+- Accesibilidad: 23/23 (3 anchos × 4 páginas, zoom 200 %, recorrido con Tab, sin JS).
+
+### Incidencias de las herramientas (registradas)
+Cuatro falsos positivos de mis detectores (cajones cerrados, anillos en `::after`, Shadow DOM, `addStyleTag` sin JS). Se corrigieron tras verificar cada caso con capturas o sondas. Una ejecución se detuvo por límite de tiempo antes de encontrar la causa.
+
+### Siguiente fase
+**10 — Entrega** (`prompts/10-entrega.md`). No se inicia hasta que el usuario lo indique.
 
 ---
 
