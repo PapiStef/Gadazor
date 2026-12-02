@@ -126,3 +126,15 @@ Crear una página «Guía de tallas — plantillas» con la tabla EU del proveed
 - El bloque «GADAZOR: aviso de seguridad» muestra **«Contiene látex, según el proveedor»** antes del botón de compra en cualquier producto cuyo título o etiquetas mencionen «látex».
 - Si confirmas el material: crea el metafield `gadazor.contiene_latex` = verdadero → el aviso pasa a «Contiene látex».
 - Si la muestra demuestra que **no** es látex: pon el metafield en falso (el aviso desaparece) y cambia el título del producto.
+
+### Revisión tras añadir las tallas (2026-12-02, 11:50 hora de la tienda)
+| Comprobación | Resultado |
+|---|---|
+| Opción en Shopify | «Talla de zapato compatible»: 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (10 variantes, 349.00 cada una) |
+| Disponibilidad | ⛔ **0 de 10 variantes disponibles**: el producto aparece como **agotado** y no se puede comprar |
+| AutoDS | ⚠️ La lista de productos a la vista según AutoDS solo incluye la botella y la manga: **las plantillas no aparecen** (tampoco el sensor). Si no están enlazadas, AutoDS no sincroniza su stock ni tramita sus pedidos |
+| Correspondencia con el proveedor | ⚠️ El proveedor vende **rangos** (EU 35-36, 37-38, 39-40, 41-42, 43-44, 45-46); la tienda tiene tallas sueltas. 35 y 36 deben enlazarse ambas con «EU35-36», y así sucesivamente. La 45-46 no se ofrece |
+| Etiqueta | ⚠️ «35…44» sin «EU»: en México la talla de calzado se expresa en centímetros (22–31) y puede confundirse |
+| Tema | ✅ Selector, variantes no disponibles tachadas, «Agotado», botón desactivado, aviso de látex, sin desbordamiento, axe 0 (1440 y 390 px); en el catálogo, compra rápida → «Seleccionar opciones» |
+
+Recomendación: usar en Shopify **los mismos rangos del proveedor** («Talla (EU)»: EU 35-36 … EU 43-44 o EU 45-46). Es lo que realmente se envía, evita errores de enlace y reduce de 10 a 5–6 variantes. Después: comprobar en AutoDS que el producto está enlazado a esta ficha de Shopify y que el stock se sincroniza (o desactivar el seguimiento de inventario en Shopify si AutoDS gestiona la disponibilidad), y añadir una guía de tallas con medidas en cm verificadas.
