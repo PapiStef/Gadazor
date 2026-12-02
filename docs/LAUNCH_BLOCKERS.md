@@ -8,7 +8,7 @@
 | # | Bloqueo | Responsable | Estado |
 |---|---|---|---|
 
-| B-17 | Plantillas deportivas de **látex**: tallas añadidas (35–44), pero **0 de 10 variantes disponibles** (no se pueden comprar), el producto **no aparece en AutoDS** (sin enlace con el proveedor) y las tallas sueltas no coinciden con los rangos EU del proveedor. Ver `docs/CATALOG.md` §7 › Revisión. Aviso de látex: **resuelto en el tema**; falta confirmar el material con una muestra | Comerciante | Abierto (disponibilidad y enlace con AutoDS) |
+| B-17 | Plantillas y sensor **reimportados**: ya están enlazados en AutoDS, con las tallas EU del proveedor y disponibles. **Pendiente**: opciones en inglés y tallas desordenadas; la opción «Color» del sensor contiene modelos; título del proveedor en inglés al inicio de las descripciones («Orthotic»); 12 imágenes externas sin texto alternativo en el sensor; URL antiguas en 404 sin redirección. Ver `docs/CATALOG.md` §7 › Segunda revisión. Aviso de látex: resuelto en el tema; falta confirmar el material con una muestra | Comerciante | Abierto (contenido) |
 | B-03 | Proveedor y condiciones de dropshipping sin confirmar por escrito (tiempos, devoluciones, defectos) | Comerciante | Abierto |
 | B-04 | Políticas legales vacías: aviso de privacidad, términos, envíos, devoluciones. Sin aviso de privacidad, la suscripción del footer permanece oculta | Comerciante | Abierto |
 | B-05 | Datos de contacto y del responsable comercial sin definir | Comerciante | Abierto |

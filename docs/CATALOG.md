@@ -138,3 +138,24 @@ Crear una página «Guía de tallas — plantillas» con la tabla EU del proveed
 | Tema | ✅ Selector, variantes no disponibles tachadas, «Agotado», botón desactivado, aviso de látex, sin desbordamiento, axe 0 (1440 y 390 px); en el catálogo, compra rápida → «Seleccionar opciones» |
 
 Recomendación: usar en Shopify **los mismos rangos del proveedor** («Talla (EU)»: EU 35-36 … EU 43-44 o EU 45-46). Es lo que realmente se envía, evita errores de enlace y reduce de 10 a 5–6 variantes. Después: comprobar en AutoDS que el producto está enlazado a esta ficha de Shopify y que el stock se sincroniza (o desactivar el seguimiento de inventario en Shopify si AutoDS gestiona la disponibilidad), y añadir una guía de tallas con medidas en cm verificadas.
+
+### Segunda revisión: productos reimportados desde AutoDS (2026-12-02)
+Las fichas `plantillas-deportivas-de-latex` y `sensor-de-frecuencia-cardiaca-ant-y-bluetooth` **ya no existen (404)**. Se sustituyeron por dos productos reimportados:
+
+| Comprobación | Plantillas (`latex-sport-insoles-…`) | Sensor (`h303-heart-rate-sensor-…`) |
+|---|---|---|
+| Enlace con AutoDS | ✅ Aparece en AutoDS | ✅ Aparece en AutoDS |
+| Variantes y disponibilidad | ✅ 24 (4 colores × 6 tallas EU 35-36 … 45-46), **todas disponibles** | ✅ 2 (modelos H64 y H303), disponibles |
+| Precio | 396.00 (antes 349.00) · sin comparativo | 936.00 / 993.00 · sin comparativo |
+| Opciones | ⚠️ En inglés: «Color: Grey, Orange, Green, Black», «Shoe Size: Eu35-36…» y **tallas desordenadas** | ⚠️ La opción se llama «Color», pero sus valores son **modelos** («H64 Hr Monitor», «H303 Hr Monitor») |
+| Descripción | ⚠️ Empieza con el título del proveedor en inglés («…Orthotic…»: tono médico) | ⚠️ Igual (título en inglés) y **12 imágenes cargadas desde el servidor del proveedor, sin texto alternativo** (falla de accesibilidad, carga externa, licencia sin verificar) |
+| Fotos | ⚠️ La 1.ª lleva texto publicitario del proveedor en inglés | Revisar |
+| URL | ⚠️ Handle en inglés y muy largo; la URL antigua da 404 | Igual |
+| Tema | ✅ Dos selectores, botón activo, aviso de látex antes del botón, sin desbordamiento, axe 0; catálogo con «Seleccionar opciones» | ✅ Funciona; axe falla solo por las imágenes de la descripción |
+
+Pasos para el propietario:
+1. **Opciones en español**: «Color»: Gris, Naranja, Verde, Negro. «Talla (EU)»: EU 35-36, EU 37-38, EU 39-40, EU 41-42, EU 43-44, EU 45-46, **en este orden**. Sensor: renombrar la opción a «Modelo» (H64 / H303) y explicar en la descripción en qué se diferencian, con datos del proveedor.
+2. **Descripciones**: quitar la primera línea en inglés. En el sensor, eliminar las imágenes incrustadas o subirlas a Shopify con texto alternativo y licencia.
+3. **URL**: cambiar el handle a uno corto en español (p. ej. `plantillas-deportivas-latex`, `sensor-frecuencia-cardiaca`). Crear **redirecciones** (Tienda online › Navegación › Redirecciones de URL) desde las URL antiguas, que dan 404.
+4. **AutoDS**: revisar que, tras traducir las opciones, cada variante sigue enlazada con la del proveedor (talla y color; 1 par). Comprobar también la moneda y el precio de venta: AutoDS registra para estos dos productos precios distintos de los de la tienda.
+5. **Fotos**: preferir imágenes sin texto en inglés; idealmente, fotos propias de una muestra.
