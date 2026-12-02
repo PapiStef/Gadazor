@@ -3,6 +3,8 @@
 > **BORRADOR · 2026-12-02 · No es asesoría legal.** Lo debe revisar un asesor legal antes de publicarlo en Shopify (Configuración › Políticas). Mientras tanto, siguen publicadas las políticas actuales, redactadas para España (bloqueo B-04).
 > Los textos entre corchetes, como **[COMPLETAR: …]** o **[DECISIÓN: …]**, deben sustituirse por datos reales antes de publicar. No se incluyen datos personales del titular porque este repositorio es público.
 
+> **Estado (2026-12-02):** el propietario entregó titular, RFC, domicilio, plazo de entrega (12 a 15 días), dirección de devoluciones y domicilio de facturación. La versión final con esos datos está en `private/politicas/` (fuera de Git, porque el repositorio es público). Valores por defecto aplicados, pendientes de confirmar: contacto mediante el formulario de la tienda (no hay correo de negocio), respuesta en 2 días hábiles, reembolso en 10 días hábiles, tribunales de Ensenada, B. C. Siguen pendientes: correo de negocio, teléfono (lo pide el art. 76 BIS III), impuestos de importación (D-11) y la revisión del asesor.
+
 ## 0. Fuentes verificadas
 
 | Ley | Versión consultada | Artículos usados |
