@@ -28,7 +28,9 @@ const PAGES = { portada: '/', catalogo: '/collections/all', producto: '/products
 async function open(p, opts) {
   const context = await browser.newContext({ ignoreHTTPSErrors: true, ...opts });
   const page = await context.newPage();
-  await page.goto(url(p), { waitUntil: 'load', timeout: 60000 });
+  page.setDefaultTimeout(30000);
+  // Sin JS el evento «load» puede no llegar nunca: se espera a domcontentloaded
+  await page.goto(url(p), { waitUntil: opts.javaScriptEnabled === false ? 'domcontentloaded' : 'load', timeout: 60000 });
   await page.waitForTimeout(1500);
   await page.addStyleTag({ content: '[id^="PBar"], #preview-bar-iframe { display: none !important; }' }).catch(() => {});
   return { page, context };
@@ -59,7 +61,10 @@ for (const [name, p] of Object.entries(PAGES)) {
   const d = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     burger: Boolean(document.querySelector('header-drawer summary')?.getBoundingClientRect().width),
-    clipped: [...document.querySelectorAll('main h1, main h2, main p, main a.button, main button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > document.documentElement.clientWidth + 1 || r.left < -1); }).length,
+    // Se excluye el contenido de cajones cerrados (p. ej. filtros móviles de Dawn, fuera de pantalla a propósito)
+    clipped: [...document.querySelectorAll('main h1, main h2, main p, main a.button, main button')]
+      .filter((e) => !e.closest('details:not([open]), .mobile-facets__wrapper details:not([open])'))
+      .filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > document.documentElement.clientWidth + 1 || r.left < -1); }).length,
   }));
   check(`${name} al 200 %: sin desbordamiento, contenido sin cortar y menú accesible`, d.overflow <= 0 && d.clipped === 0 && d.burger, JSON.stringify(d));
   if (name === 'producto') await page.screenshot({ path: path.join(outDir, 'producto-zoom-200.png') });
@@ -74,18 +79,23 @@ for (const name of ['portada', 'producto']) {
   for (let i = 0; i < 45; i++) {
     await page.keyboard.press('Tab');
     const s = await page.evaluate(() => {
-      const el = document.activeElement;
+      let el = document.activeElement;
       if (!el || el === document.body || el.closest('[id^="PBar"]') || el.tagName === 'IFRAME') return null;
-      const cs = getComputedStyle(el);
-      const outline = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 1;
-      const shadow = cs.boxShadow && cs.boxShadow !== 'none';
-      const r = el.getBoundingClientRect();
-      return { el: `${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 2).join('.')}`, visible: outline || shadow, inViewport: r.bottom > 0 && r.top < innerHeight, size: r.width > 0 && r.height > 0 };
+      const host = el;
+      // Componentes de Shopify con Shadow DOM abierto: el foco real está dentro
+      while (el.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+      const closedComponent = el === host && host.tagName.includes('-') && !host.shadowRoot && /^(SHOP-|SHOPIFY-)/.test(host.tagName);
+      const ring = (node, pseudo) => { const cs = getComputedStyle(node, pseudo); return (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 1) || (cs.boxShadow && cs.boxShadow !== 'none'); };
+      // Dawn dibuja algunos anillos en ::after (p. ej. botón de zoom de la galería)
+      const visible = ring(el) || ring(el, '::after') || ring(el, '::before');
+      const r = host.getBoundingClientRect();
+      return { el: `${host.tagName.toLowerCase()}.${[...host.classList].slice(0, 2).join('.')}`, visible, closedComponent, inViewport: r.bottom > 0 && r.top < innerHeight, size: r.width > 0 && r.height > 0 };
     });
     if (s) steps.push(s);
   }
-  const hidden = steps.filter((s) => !s.visible || !s.size);
-  check(`${name}: foco visible en todo el recorrido con Tab (${steps.length} paradas)`, hidden.length === 0, hidden.map((h) => h.el).slice(0, 6).join(', '));
+  const closed = [...new Set(steps.filter((s) => s.closedComponent).map((s) => s.el))];
+  const hidden = steps.filter((s) => !s.closedComponent && (!s.visible || !s.size));
+  check(`${name}: foco visible en todo el recorrido con Tab (${steps.length} paradas)`, hidden.length === 0, hidden.map((h) => h.el).slice(0, 6).join(', ') + (closed.length ? ` · no inspeccionables (Shadow DOM cerrado de Shopify): ${closed.join(', ')}` : ''));
   check(`${name}: el elemento enfocado se desplaza a la vista`, steps.every((s) => s.inViewport), steps.filter((s) => !s.inViewport).map((s) => s.el).slice(0, 4).join(', '));
   await context.close();
 }
