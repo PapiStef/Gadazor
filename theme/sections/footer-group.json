@@ -9,14 +9,14 @@
           "type": "link_list",
           "settings": {
             "heading": "Explora",
-            "menu": "main-menu"
+            "menu": "gadazor-explora"
           }
         },
         "gz_menu_ayuda": {
           "type": "link_list",
           "settings": {
             "heading": "Ayuda",
-            "menu": "footer"
+            "menu": "gadazor-ayuda"
           }
         }
       },

@@ -61,36 +61,27 @@
       "blocks": {
         "cat_1": {
           "type": "collection",
-          "settings": {}
+          "settings": {
+            "collection": "soporte-confort"
+          }
         },
         "cat_2": {
           "type": "collection",
-          "settings": {}
+          "settings": {
+            "collection": "tecnologia-deportiva"
+          }
         },
         "cat_3": {
           "type": "collection",
-          "settings": {}
-        },
-        "cat_4": {
-          "type": "collection",
-          "settings": {}
-        },
-        "cat_5": {
-          "type": "collection",
-          "settings": {}
-        },
-        "cat_6": {
-          "type": "collection",
-          "settings": {}
+          "settings": {
+            "collection": "hidratacion"
+          }
         }
       },
       "block_order": [
         "cat_1",
         "cat_2",
-        "cat_3",
-        "cat_4",
-        "cat_5",
-        "cat_6"
+        "cat_3"
       ],
       "settings": {
         "eyebrow": "Categorías",
@@ -125,7 +116,8 @@
         "columns_mobile": "2",
         "swipe_on_mobile": false,
         "padding_top": 32,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "collection": "todo-el-equipo"
       }
     },
     "editorial": {
