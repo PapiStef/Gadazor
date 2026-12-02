@@ -522,3 +522,8 @@ Acceso: `shopify store auth` con permisos de productos, navegación, páginas, p
 Verificación (vista previa real del tema GADAZOR): `preview:real` 36/36 · `preview:pdp` 84/84 · `preview:pages` 29/29 · `audit:a11y` 23/23 · prueba específica de menús, portada, 4 colecciones, 3 páginas y variantes de la manga a 390 y 1440 px: todo OK, axe 0 y sin desbordamiento.
 
 Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes (plantillas y manga); precios comparativos (B-12); garantía (B-13); foto del sensor con marca Magene (B-07); datos legales (B-04, B-15); rellenar metafields (I-20); logo, foto del hero, pedido de prueba; publicación del tema.
+
+## Precios comparativos y garantía (2026-12-02)
+- Petición: «Quita los precios tachados, la garantía está en mis políticas». Copia previa: `private/backup-productos-2026-12-02-antes-comparativos.json`.
+- `productVariantsBulkUpdate`: `compareAtPrice` = null en botella (3) y manga (9). Verificado: ningún producto con comparativo; sin «Oferta» en la vista previa. Precios de venta sin cambios.
+- Garantía: no se modificó el texto. Al revisar las políticas públicas se detectó que están redactadas para España/UE (RGPD, LOPD, LSSI, desistimiento UE, 3 años de garantía, dominio gadazor.com) → B-04 crítico.
