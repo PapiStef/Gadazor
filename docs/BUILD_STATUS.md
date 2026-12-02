@@ -488,3 +488,10 @@ Pruebas: `test:snippets` **26/26** (+8: detección por título y etiqueta, metaf
 | Barrido de páginas: `/collections/all`, 2 productos, `/cart`, `/search` (con y sin resultados), `/search/suggest` (predictiva real), `/pages/contact`, `/policies/privacy-policy`, `/collections`, 404 | Todas 200 (404 en la inexistente), con `gadazor.css`, **0 «Liquid error», 0 «translation missing»** |
 | Datos reales leídos del Admin por el tema | Pagos habilitados: Apple Pay, Google Pay, Maestro, Mastercard, PayPal, Shop Pay, Visa · Políticas existentes: privacidad, reembolso, términos, envío, contacto, aviso legal → la suscripción del footer se muestra con consentimiento · Menú `main-menu` actual: Inicio, Botella de muñeca, Cómo se usa, Opiniones, Contacto · Menú `footer`: «Search» |
 | Capturas | `reports/preview/shopify-real/` (ignoradas en Git) |
+
+## Revisión de catálogo n.º 3 (2026-12-02)
+- Solicitud: «Ya lo corregí, revísalo de nuevo». Solo lectura (tienda pública, vista previa del tema de desarrollo, AutoDS). Sin cambios en el tema ni en la tienda.
+- Corregido: descripciones sin la línea en inglés; sensor con 1 variante.
+- Pendiente (B-17): opciones en inglés/desordenadas, opción «Color» del sensor, 9 imágenes externas sin alt, precio del sensor 598 (Shopify) vs 936 (AutoDS), handles y redirecciones.
+- Verificación: script Playwright + axe a 390 px → plantillas axe 0, aviso de látex presente; sensor `image-alt (9)`; sin desbordamiento.
+- Docs: `CATALOG.md` §7 (tercera revisión), `LAUNCH_BLOCKERS.md` B-17, `QA_REPORT.md`.

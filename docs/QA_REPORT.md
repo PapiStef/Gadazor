@@ -1,7 +1,7 @@
 # GADAZOR — Informe de QA (prepublicación)
 
 > Fase 10 · 2026-12-02 · Tema **GADAZOR 0.1.0** en «GADAZOR dev» (#190503485574, **no publicado**) · tienda `h7d6-r18mgk-nt.myshopify.com` (dominio `gadazor.myshopify.com`)
-> Catálogo real en el momento de la prueba: **4 productos** (botella: 3 variantes; manga: 9 variantes; plantillas de látex: 1 variante; sensor de frecuencia cardiaca: 1 variante, **agotado**) y 1 colección (`frontpage`). Re-ejecución de `preview:pdp` tras la mejora del aviso de látex: **80/80**. Tras la reimportación de las plantillas y el sensor desde AutoDS: **83/85**. Las 2 fallas son de axe (`image-alt`) en el sensor, por 12 imágenes externas sin texto alternativo **dentro de la descripción importada**; es contenido, no tema (B-17).
+> Catálogo real en el momento de la prueba: **4 productos** (botella: 3 variantes; manga: 9 variantes; plantillas de látex: 1 variante; sensor de frecuencia cardiaca: 1 variante, **agotado**) y 1 colección (`frontpage`). Re-ejecución de `preview:pdp` tras la mejora del aviso de látex: **80/80**. Tras la reimportación de las plantillas y el sensor desde AutoDS: **83/85**. Las 2 fallas son de axe (`image-alt`) en el sensor, por 12 imágenes externas sin texto alternativo **dentro de la descripción importada**; es contenido, no tema (B-17). Tercera revisión (vista previa + axe): plantillas axe 0 con aviso de látex; sensor `image-alt (9)`, mismas causas.
 
 ## Veredicto
 

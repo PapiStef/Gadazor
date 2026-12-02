@@ -159,3 +159,18 @@ Pasos para el propietario:
 3. **URL**: cambiar el handle a uno corto en español (p. ej. `plantillas-deportivas-latex`, `sensor-frecuencia-cardiaca`). Crear **redirecciones** (Tienda online › Navegación › Redirecciones de URL) desde las URL antiguas, que dan 404.
 4. **AutoDS**: revisar que, tras traducir las opciones, cada variante sigue enlazada con la del proveedor (talla y color; 1 par). Comprobar también la moneda y el precio de venta: AutoDS registra para estos dos productos precios distintos de los de la tienda.
 5. **Fotos**: preferir imágenes sin texto en inglés; idealmente, fotos propias de una muestra.
+
+### Tercera revisión (2026-12-02, tras «Ya lo corregí»)
+Lectura pública de la tienda (`products.json`), vista previa del tema de desarrollo (390 px + axe) y consulta de solo lectura en AutoDS. No se modificó nada en la tienda ni en AutoDS.
+
+| Comprobación | Plantillas | Sensor |
+|---|---|---|
+| Línea en inglés al inicio de la descripción | ✅ Eliminada | ✅ Eliminada |
+| Variantes | ✅ 24, todas disponibles · 396.00 · sin comparativo | ✅ Ahora 1 variante (H303), disponible |
+| Opciones | ⚠️ Siguen en inglés y desordenadas: «Color: Grey, Orange, Green, Black» · «Shoe Size: Eu35-36, Eu43-44, Eu45-46, Eu39-40, Eu41-42, Eu37-38» | ⚠️ «Color: H303 Hr Monitor». Con una sola variante conviene **eliminar la opción** (o llamarla «Modelo») |
+| Imágenes en la descripción | ✅ Ninguna | ⚠️ **9** imágenes del servidor del proveedor sin texto alternativo (antes 12): axe `image-alt (9)` |
+| Precio Shopify vs AutoDS | ✅ 396 / 396 | ⚠️ **598.00 en Shopify, 936 en AutoDS**: confirmar cuál es el correcto antes de vender (riesgo de vender por debajo del costo o de que AutoDS reescriba el precio) |
+| URL | ⚠️ Handle largo en inglés; URL antigua en 404 sin redirección | ⚠️ Igual |
+| Tema | ✅ Aviso de látex antes del botón, axe 0, sin desbordamiento | ✅ Funciona; axe solo falla por las imágenes de la descripción |
+
+Los 4 productos tienen la misma hora de actualización, lo que sugiere una sincronización masiva de AutoDS: si las opciones y el handle se cambiaron en AutoDS, puede que no se hayan enviado a Shopify. Recomendación: cambiar opciones, handle y redirecciones **directamente en el Admin de Shopify** (Productos › editar opción / Buscadores › Identificador de URL, marcando «Crear redirección de URL») y luego comprobar en AutoDS que cada variante sigue enlazada.
