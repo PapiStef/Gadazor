@@ -26,7 +26,7 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta el envío?",
-            "answer": "<p>El envío es gratis en todos los pedidos dentro de México. Si esto cambia, verás el costo exacto en la pantalla de pago antes de confirmar tu compra.</p>",
+            "answer": "<p>El envío es gratis en todos los pedidos dentro de México y no pagas nada extra al recibir: si la paquetería te cobra impuestos de importación, te reembolsamos ese importe. Si el costo de envío cambia, lo verás en la pantalla de pago antes de confirmar tu compra.</p>",
             "policy": "shipping",
             "link": "",
             "link_label": ""

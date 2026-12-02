@@ -557,3 +557,7 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Confirmado por el propietario: precio del sensor ya corregido en AutoDS (la lectura de AutoDS disponible aquí todavía muestra 936; Shopify muestra 798), marca Magene permitida, logo tipográfico y portada gráfica aceptados.
 - AutoDS sobre impuestos de importación: sin regla única; depende del proveedor y del envío → B-16 sigue abierto (decisión pendiente).
 - Tema GADAZOR: `page.faq.json` con respuestas verificadas (q1 plazo 12–15 días naturales, q2 envío gratis, q4 devoluciones 14 días). Vista previa: axe 0 y un H1 a 390 y 1440 px.
+
+## Impuestos de importación y orden de lanzamiento (2026-12-02)
+- Decisión del propietario: asume los impuestos de importación. `shopPolicyUpdate` (envíos y términos) y `page.faq.json` (q2) actualizados; verificado en las páginas públicas.
+- Publicación del tema: **después del pedido de prueba** (decisión del propietario). No se ha publicado nada.
