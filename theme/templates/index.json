@@ -104,7 +104,7 @@
     "featured": {
       "type": "featured-collection",
       "settings": {
-        "products_to_show": 8,
+        "products_to_show": 4,
         "title": "Equipo destacado",
         "heading_size": "h1",
         "show_description": false,

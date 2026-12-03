@@ -583,3 +583,8 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Verificación en vivo (Playwright + axe, sin vista previa): portada y «Sobre nosotros» con estado 200, enlace a `/collections/ciclismo-outdoor`, textos de «Todo en un lugar» y del bloque b1 actualizados, axe 0 y sin desbordamiento a 390 y 1440 px. La portada muestra 4 categorías en una fila en escritorio.
 - Observaciones (sin cambios): la foto principal del cuello trae el texto «Army green» del proveedor incrustado; «Equipo destacado» muestra 5 productos en 4 columnas (el quinto queda solo en la segunda fila).
 - Siguiente: acciones del propietario en AutoDS (B-19) y pedido de prueba de extremo a extremo (I-21).
+
+## «Equipo destacado» con 4 productos (2026-12-03)
+- Petición del propietario: «Déjalo en 4 productos destacados». `theme pull` previo: sin cambios del editor.
+- `templates/index.json`: `featured.products_to_show` 8 → 4; subido al tema publicado #190503485574 con `--only templates/index.json --allow-live`.
+- Verificación en vivo: 4 tarjetas (cuello, plantillas, sensor, botella) en una fila a 1440 px y en 2×2 a 390 px, botón «Ver todo» → `/collections/todo-el-equipo`, axe 0, sin desbordamiento. La manga queda fuera por el orden de la colección (se cambia en Shopify › Productos › Colecciones › Todo el equipo › Ordenar).
