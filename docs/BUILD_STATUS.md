@@ -598,3 +598,9 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Verificación en vivo (Playwright + axe a 390 y 1440 px): portada, diadema, gorra y las dos colecciones con estado 200, un H1, axe 0, sin desbordamiento ni texto en inglés; las URL antiguas redirigen.
 - Pedidos: AutoDS (lectura) solo muestra en error el #1002 (manga, agotado); el pedido de la diadema no aparece en error. En Shopify existe el servicio de preparación «AutoDS prod-…» con `fulfillmentOrdersOptIn: true` → el «rechazo» probablemente es una solicitud de preparación enviada desde Shopify y rechazada por AutoDS, independiente del pedido que AutoDS procesa. Pendiente de confirmar con permisos de lectura de pedidos (OAuth solicitado).
 - Discrepancias de precio: diadema 170.79–176.71 y gorra 216.16–339.41 con precios distintos por variante (reglas de precio de AutoDS); sensor 798 en Shopify y 936 en AutoDS.
+
+## Diagnóstico de pedidos con permisos de lectura (2026-12-03)
+- OAuth ampliado solo con permisos de lectura (pedidos, preparación, ubicaciones e inventario). Consulta sin datos de clientes.
+- Los pedidos de prueba recientes se hicieron con un código de descuento del 100 % (total $0, sin cobro). Las órdenes de preparación se asignan a la ubicación de AutoDS.
+- Eventos: «Solicitaste la preparación…» (Shopify Web) → «AutoDS ha aceptado…» → «AutoDS ha cancelado…» en 2–3 minutos, repetido en cada clic. Resultado en Shopify: «Solicitud rechazada», y la orden vuelve a estar pendiente. La compra al proveedor va por el flujo propio de AutoDS.
+- Detalle por pedido en `private/` (no se versiona).
