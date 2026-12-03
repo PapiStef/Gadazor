@@ -621,3 +621,11 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Guantes: 199.00 en las 12 variantes (copia previa en `private/`); verificado en vivo (`/products/guantes-entrenamiento-munequera.js`).
 - Bandas: el propietario quiere venderlas en **set de 5 a $99**. No se aplica todavía: la ficha actual del proveedor solo tiene bandas sueltas, y AutoDS enlaza cada variante de Shopify con **una** variante del proveedor, así que una variante «Set de 5» compraría una sola banda. Además, el pedido de prueba con las 5 bandas falló por el límite del proveedor de unidades por producto en un mismo envío. Siguen ocultas.
 - Camino propuesto: importar desde AutoDS una ficha del proveedor que venda el set de 5 como una sola opción; corregirla, ponerla a $99 y publicarla; y eliminar la ficha de bandas sueltas.
+
+## Último intento: catálogo reducido a 3 productos (2026-12-03)
+- Decisión del propietario (AskUserQuestion): dejar a la venta solo **botella, sensor y cuello**, los 3 con costo conocido en la cuenta del curso y margen positivo (aprox. 335, 195 y 55 MXN después del IVA y la comisión).
+- Ocultados de la Tienda online (`publishableUnpublish`, reversible): manga, plantillas, diadema, guantes y gorra (las bandas ya lo estaban). Estado previo en `private/publicacion-antes-de-reducir-2026-12-03.json`. Verificado: `/products.json` solo lista los 3; la diadema da 404.
+- Menús: se quitaron «Soporte y confort» y «Entrenamiento y fitness» de `gadazor-principal` y `gadazor-explora` (copia en `private/menus-antes-de-reducir-2026-12-03.json`).
+- Tema: `index.json` (sin la tarjeta «Soporte y confort», 3 columnas en categorías y destacados, texto «Todo en un lugar») y `page.about.json` (b1) preparados en el repositorio **sin subir**: el push al tema publicado fue bloqueado por falta de permiso explícito. Mientras no se suba, la portada en vivo muestra la tarjeta «Soporte y confort», que lleva a una colección vacía.
+- Alerta de costo: el catálogo del curso registra unos 500 MXN (producto y envío) para una ficha de «Plantillas deportivas de látex», frente a los 396 MXN de venta; no está confirmado que sea la ficha importada. Plantillas ocultas.
+- Pedido de prueba: el propietario no eligió producto; recomendada la botella (~148 MXN de costo, dentro del saldo de 15 USD).

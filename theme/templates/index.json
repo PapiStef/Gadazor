@@ -59,12 +59,6 @@
     "categories": {
       "type": "gadazor-categories",
       "blocks": {
-        "cat_1": {
-          "type": "collection",
-          "settings": {
-            "collection": "soporte-confort"
-          }
-        },
         "cat_2": {
           "type": "collection",
           "settings": {
@@ -85,7 +79,6 @@
         }
       },
       "block_order": [
-        "cat_1",
         "cat_2",
         "cat_3",
         "cat_4"
@@ -93,7 +86,7 @@
       "settings": {
         "eyebrow": "Categorías",
         "heading": "Compra por categoría",
-        "columns_desktop": "4",
+        "columns_desktop": "3",
         "image_ratio": "square",
         "view_all_label": "",
         "color_scheme": "scheme-1",
@@ -108,7 +101,7 @@
         "title": "Equipo destacado",
         "heading_size": "h1",
         "show_description": false,
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
@@ -158,7 +151,7 @@
           "settings": {
             "icon": "check",
             "title": "Todo en un lugar",
-            "text": "Soporte y confort, tecnología deportiva, hidratación y ciclismo y outdoor, organizados por categoría."
+            "text": "Tecnología deportiva, hidratación y ciclismo y outdoor, organizados por categoría."
           }
         },
         "b3": {
