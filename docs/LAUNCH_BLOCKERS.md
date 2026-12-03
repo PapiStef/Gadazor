@@ -31,7 +31,7 @@
 | # | Pendiente | Estado |
 |---|---|---|
 | I-01 | Logotipo: el propietario acepta el wordmark tipográfico GADAZOR y el favicon actuales (2026-12-02) | Resuelto (decisión del propietario) |
-| I-02 | Colecciones creadas y publicadas en la Tienda online (2026-12-02): `soporte-confort` (manga, plantillas), `tecnologia-deportiva` (sensor), `hidratacion` (botella) y `todo-el-equipo` (automática: precio > 0). Las otras 3 propuestas (`entrenamiento-fitness`, `ciclismo-outdoor`, `deportes-recreacion`) se crearán cuando tengan productos | Resuelto |
+| I-02 | Colecciones creadas y publicadas en la Tienda online: `soporte-confort` (manga, plantillas), `tecnologia-deportiva` (sensor), `hidratacion` (botella), `ciclismo-outdoor` (cuello polar, 2026-12-03) y `todo-el-equipo` (automática: precio > 0). Portada en vivo con las 4 categorías (2026-12-03). `entrenamiento-fitness` y `deportes-recreacion` se crearán cuando tengan productos | Resuelto |
 | I-03 | Materiales (látex), precauciones y guías de tallas por producto | Abierto |
 | I-04 | Menús nuevos `gadazor-principal`, `gadazor-explora` y `gadazor-ayuda` asignados al tema GADAZOR (cabecera y pie). El `main-menu` y el `footer` del tema publicado **no se tocaron**; al publicar GADAZOR dejan de usarse | Resuelto |
 | I-14 | El menú enlaza a «Opiniones»: verificar que esa página solo contiene opiniones reales y verificables | Abierto |

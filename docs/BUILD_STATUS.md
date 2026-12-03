@@ -575,3 +575,11 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Colección `ciclismo-outdoor` creada y publicada; añadida a los menús `gadazor-principal` (Tienda) y `gadazor-explora`.
 - Tema: `index.json` (4.ª categoría, 4 columnas, texto «Todo en un lugar») y `page.about.json` preparados en el repositorio, **sin subir**: el tema #190503485574 ahora es el publicado y requiere permiso expreso. `theme pull` previo: sin cambios del editor.
 - Pendiente del propietario: precio 243 también en AutoDS (registra 120.02) y reglas de precio de AutoDS.
+
+## Portada con 4 categorías subida al tema publicado (2026-12-03)
+- Permiso expreso del propietario: «Sí, súbelo a la tienda».
+- `theme pull` previo de `templates/index.json` y `templates/page.about.json` del tema publicado #190503485574: sin cambios del editor (solo normalización: `blocks`/`block_order` vacíos de la sección FAQ desactivada).
+- Comando: `npx shopify theme push --path theme --store h7d6-r18mgk-nt.myshopify.com --theme 190503485574 --only templates/index.json --only templates/page.about.json --allow-live`. Sin errores.
+- Verificación en vivo (Playwright + axe, sin vista previa): portada y «Sobre nosotros» con estado 200, enlace a `/collections/ciclismo-outdoor`, textos de «Todo en un lugar» y del bloque b1 actualizados, axe 0 y sin desbordamiento a 390 y 1440 px. La portada muestra 4 categorías en una fila en escritorio.
+- Observaciones (sin cambios): la foto principal del cuello trae el texto «Army green» del proveedor incrustado; «Equipo destacado» muestra 5 productos en 4 columnas (el quinto queda solo en la segunda fila).
+- Siguiente: acciones del propietario en AutoDS (B-19) y pedido de prueba de extremo a extremo (I-21).
