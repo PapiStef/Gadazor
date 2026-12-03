@@ -616,3 +616,8 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - AutoDS (lectura): #1004 (diadema, Negro) ahora en error por **falta de existencias**; #1005 (5 bandas, pedido de prueba a $0) falla por un **límite de unidades por producto en un solo envío** del proveedor; #1002 sigue agotado. Saldo 15 USD.
 - Riesgo a comprobar: el #1004 pasó de «Processing» a «agotado» después de renombrar las opciones de la diadema; el #1003 (cuello) salió del error después de renombrar las suyas. Hay que comprobar en AutoDS que cada variante sigue enlazada a su variante del proveedor.
 - Observación: un pedido de prueba registró el título «Set de Bandas de Resistencia…» y después el producto volvió al título en inglés (actualizado 05:19), lo que indica que algo, posiblemente AutoDS, sobrescribe los títulos.
+
+## Guantes a 199 y set de bandas (2026-12-03)
+- Guantes: 199.00 en las 12 variantes (copia previa en `private/`); verificado en vivo (`/products/guantes-entrenamiento-munequera.js`).
+- Bandas: el propietario quiere venderlas en **set de 5 a $99**. No se aplica todavía: la ficha actual del proveedor solo tiene bandas sueltas, y AutoDS enlaza cada variante de Shopify con **una** variante del proveedor, así que una variante «Set de 5» compraría una sola banda. Además, el pedido de prueba con las 5 bandas falló por el límite del proveedor de unidades por producto en un mismo envío. Siguen ocultas.
+- Camino propuesto: importar desde AutoDS una ficha del proveedor que venda el set de 5 como una sola opción; corregirla, ponerla a $99 y publicarla; y eliminar la ficha de bandas sueltas.
