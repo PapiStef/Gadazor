@@ -561,3 +561,10 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 ## Impuestos de importación y orden de lanzamiento (2026-12-02)
 - Decisión del propietario: asume los impuestos de importación. `shopPolicyUpdate` (envíos y términos) y `page.faq.json` (q2) actualizados; verificado en las páginas públicas.
 - Publicación del tema: **después del pedido de prueba** (decisión del propietario). No se ha publicado nada.
+
+## Pedidos de prueba con error en AutoDS (2026-12-03)
+- El propietario publicó el tema GADAZOR (ahora `live`) e hizo 2 pedidos: #1002 (manga, Verde / M) y #1003 (producto nuevo «Braga de cuello polar», Snow Camouflage).
+- AutoDS (consulta de solo lectura `autods_arreglar_pedidos`): ambos fallan con «This product is out of stock» del proveedor; no es un problema de moneda. Saldo AutoDS: 15 USD. No se recompró nada.
+- Shopify: existencias fijas puestas por AutoDS (10/40 por variante), seguimiento activado y política DENY: la tienda vende variantes que el proveedor ya no tiene.
+- Producto nuevo (no revisado antes): título «Braga» (en México «bragas» es ropa interior), opciones de color en inglés, URL larga en inglés, 10 imágenes del proveedor en la descripción, precio 243.00 en Shopify vs 120.02 en AutoDS.
+- Posible causa adicional en la manga: el cambio de opciones del 2026-12-02 (IDs conservados); comprobar el mapeo de variantes en AutoDS.
