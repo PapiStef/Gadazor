@@ -568,3 +568,10 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Shopify: existencias fijas puestas por AutoDS (10/40 por variante), seguimiento activado y política DENY: la tienda vende variantes que el proveedor ya no tiene.
 - Producto nuevo (no revisado antes): título «Braga» (en México «bragas» es ropa interior), opciones de color en inglés, URL larga en inglés, 10 imágenes del proveedor en la descripción, precio 243.00 en Shopify vs 120.02 en AutoDS.
 - Posible causa adicional en la manga: el cambio de opciones del 2026-12-02 (IDs conservados); comprobar el mapeo de variantes en AutoDS.
+
+## Cuello polar térmico y colección «Ciclismo y outdoor» (2026-12-03)
+- Petición: «Ponle Cuello polar térmico, el precio correcto es 243». Copia previa: `private/backup-productos-2026-12-03-antes-cuello.json`.
+- Producto: título «Cuello polar térmico», handle `cuello-polar-termico` (redirección 301 desde la URL antigua, verificada), 10 colores en español (IDs, precios y SKU sin cambios; 0 errores de mapeo), descripción sin «braga», en masculino, sin «cubrebocas» (connotación sanitaria), sin 10 imágenes externas ni la nota de conversión de pulgadas; meta description. Precio 243.00 sin cambios.
+- Colección `ciclismo-outdoor` creada y publicada; añadida a los menús `gadazor-principal` (Tienda) y `gadazor-explora`.
+- Tema: `index.json` (4.ª categoría, 4 columnas, texto «Todo en un lugar») y `page.about.json` preparados en el repositorio, **sin subir**: el tema #190503485574 ahora es el publicado y requiere permiso expreso. `theme pull` previo: sin cambios del editor.
+- Pendiente del propietario: precio 243 también en AutoDS (registra 120.02) y reglas de precio de AutoDS.

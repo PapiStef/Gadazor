@@ -76,17 +76,24 @@
           "settings": {
             "collection": "hidratacion"
           }
+        },
+        "cat_4": {
+          "type": "collection",
+          "settings": {
+            "collection": "ciclismo-outdoor"
+          }
         }
       },
       "block_order": [
         "cat_1",
         "cat_2",
-        "cat_3"
+        "cat_3",
+        "cat_4"
       ],
       "settings": {
         "eyebrow": "Categorías",
         "heading": "Compra por categoría",
-        "columns_desktop": "3",
+        "columns_desktop": "4",
         "image_ratio": "square",
         "view_all_label": "",
         "color_scheme": "scheme-1",
@@ -151,7 +158,7 @@
           "settings": {
             "icon": "check",
             "title": "Todo en un lugar",
-            "text": "Soporte y confort, tecnología deportiva e hidratación, organizados por categoría."
+            "text": "Soporte y confort, tecnología deportiva, hidratación y ciclismo y outdoor, organizados por categoría."
           }
         },
         "b3": {

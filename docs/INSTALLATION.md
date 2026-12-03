@@ -34,7 +34,7 @@ npx shopify theme push --path theme --store TU-TIENDA.myshopify.com --unpublishe
 - La primera vez, la CLI pide iniciar sesión con un código de dispositivo (cuenta propietaria o con permisos de temas).
 - `--unpublished` crea un tema **nuevo sin publicar**. Para actualizarlo después: `--theme <ID>` con el ID que devuelve `theme list`.
 - **Nunca** usar `--live`, `--allow-live`, `--publish` ni `shopify theme publish` hasta que el propietario lo decida.
-- En la tienda actual ya existe el tema de desarrollo `GADAZOR dev` (#190503485574): `npm run theme:push:dev` actualiza solo ese tema.
+- **Desde el 2026-12-03 el tema `GADAZOR dev` (#190503485574) es el tema PUBLICADO** (lo publicó el propietario). `npm run theme:push:dev` ahora sube cambios a la tienda en vivo: hacerlo solo con permiso expreso y después de `theme pull` para no pisar cambios del editor (Shopify CLI pide confirmación al subir a un tema publicado). Para trabajar sin riesgo, duplicar el tema en el Admin y usar la copia como tema de desarrollo.
 
 ### Opción B — ZIP
 1. Generar el paquete: `cd theme && npx shopify theme package` (crea `GADAZOR-0.1.0.zip`; moverlo fuera de `theme/`).
