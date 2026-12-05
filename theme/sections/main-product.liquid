@@ -693,6 +693,9 @@
               {%- when 'gz_safety_notice' -%}
                   {%- comment -%} GADAZOR: aviso de seguridad (látex) junto al botón de compra {%- endcomment -%}
                   {%- render 'gadazor-product-info', product: product, block: block, part: 'notice' -%}
+                {%- when 'gz_bundle' -%}
+                  {%- comment -%} GADAZOR: selector de paquete (envía `quantity` con el formulario nativo) {%- endcomment -%}
+                  {%- render 'gadazor-bundle', product: product, block: block, product_form_id: product_form_id -%}
                 {%- when 'gz_product_info' -%}
                   {%- comment -%} GADAZOR: información verificada desde metafields gadazor.* {%- endcomment -%}
                   {%- render 'gadazor-product-info', product: product, block: block, part: block.settings.gz_part -%}
@@ -2228,6 +2231,61 @@
           "default": true,
           "label": "t:sections.main-product.blocks.gz_product_info.settings.latex_from_title.label",
           "info": "t:sections.main-product.blocks.gz_product_info.settings.latex_from_title.info"
+        }
+      ]
+    },
+    {
+      "type": "gz_bundle",
+      "name": "t:sections.main-product.blocks.gz_bundle.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.gz_bundle.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Elige tu paquete",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.heading.label"
+        },
+        {
+          "type": "text",
+          "id": "single_label",
+          "default": "1 unidad",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.single_label.label"
+        },
+        {
+          "type": "text",
+          "id": "bundle_label",
+          "default": "2 unidades",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.bundle_label.label"
+        },
+        {
+          "type": "range",
+          "id": "bundle_quantity",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "default": 2,
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.bundle_quantity.label"
+        },
+        {
+          "type": "number",
+          "id": "bundle_price",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.bundle_price.label",
+          "info": "t:sections.main-product.blocks.gz_bundle.settings.bundle_price.info"
+        },
+        {
+          "type": "text",
+          "id": "bundle_note",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.bundle_note.label"
+        },
+        {
+          "type": "text",
+          "id": "discount_note",
+          "default": "El precio del paquete se aplica en el carrito.",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.discount_note.label"
         }
       ]
     }

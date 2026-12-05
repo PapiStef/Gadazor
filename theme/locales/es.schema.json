@@ -1968,6 +1968,40 @@
     "main-product": {
       "name": "Información de producto",
       "blocks": {
+        "gz_bundle": {
+          "name": "GADAZOR: selector de paquete",
+          "settings": {
+            "paragraph": {
+              "content": "Muestra «1 unidad / paquete» y envía la cantidad con el formulario nativo. El precio del paquete lo cobra un descuento automático de Shopify (Descuentos): el precio que pongas aquí debe coincidir con ese descuento. Sustituye al selector de cantidad."
+            },
+            "heading": {
+              "label": "Título"
+            },
+            "single_label": {
+              "label": "Texto de 1 unidad"
+            },
+            "bundle_label": {
+              "label": "Texto del paquete"
+            },
+            "bundle_quantity": {
+              "label": "Unidades del paquete"
+            },
+            "bundle_price": {
+              "label": "Precio del paquete (pesos, sin centavos)",
+              "info": "Déjalo vacío para ocultar el paquete. Debe coincidir con el descuento automático."
+            },
+            "bundle_note": {
+              "label": "Nota del paquete"
+            },
+            "discount_note": {
+              "label": "Aviso bajo el selector"
+            },
+            "heading_tag": {
+              "label": "Etiqueta del título (SEO)",
+              "info": "Usa H1 solo si esta sección es el título principal de la página (por ejemplo, en una portada de un solo producto)."
+            }
+          }
+        },
         "gz_safety_notice": {
           "name": "GADAZOR: aviso de seguridad",
           "settings": {

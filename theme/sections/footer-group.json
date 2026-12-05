@@ -8,8 +8,8 @@
         "gz_menu_explora": {
           "type": "link_list",
           "settings": {
-            "heading": "Explora",
-            "menu": "gadazor-explora"
+            "heading": "GADAZOR",
+            "menu": "gadazor-principal"
           }
         },
         "gz_menu_ayuda": {

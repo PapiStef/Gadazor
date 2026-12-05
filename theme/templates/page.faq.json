@@ -6,7 +6,7 @@
         "eyebrow": "Ayuda",
         "title_override": "",
         "color_scheme": "scheme-3",
-        "intro": "Respuestas rápidas sobre pedidos, envíos y devoluciones. Las condiciones completas están en las políticas de la tienda."
+        "intro": "Respuestas rápidas sobre el reloj, los envíos y las devoluciones. Las condiciones completas están en las políticas de la tienda."
       }
     },
     "faq": {
@@ -15,8 +15,8 @@
         "q1": {
           "type": "question",
           "settings": {
-            "question": "¿Cuánto tarda en llegar mi pedido?",
-            "answer": "<p>Normalmente entre 12 y 15 días naturales desde que se confirma tu pago. Algunos productos se envían desde almacenes fuera de México y pasan por la aduana. Cuando tu pedido salga, te enviaremos el número de guía.</p>",
+            "question": "¿Cuánto tarda en llegar?",
+            "answer": "<p>Normalmente entre 12 y 15 días naturales desde que se confirma tu pago. El reloj se envía desde un almacén fuera de México y pasa por la aduana. Cuando salga, te enviaremos el número de guía.</p>",
             "policy": "shipping",
             "link": "",
             "link_label": ""
@@ -26,7 +26,7 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta el envío?",
-            "answer": "<p>El envío es gratis en todos los pedidos dentro de México y no pagas nada extra al recibir: si la paquetería te cobra impuestos de importación, te reembolsamos ese importe. Si el costo de envío cambia, lo verás en la pantalla de pago antes de confirmar tu compra.</p>",
+            "answer": "<p>El envío es gratis a todo México y no pagas nada extra al recibir: si la paquetería te cobra impuestos de importación, te reembolsamos ese importe.</p>",
             "policy": "shipping",
             "link": "",
             "link_label": ""
@@ -35,8 +35,8 @@
         "q3": {
           "type": "question",
           "settings": {
-            "question": "¿Qué métodos de pago aceptan?",
-            "answer": "<p>Los métodos de pago disponibles aparecen en la pantalla de pago y en el pie de página de la tienda.</p>",
+            "question": "¿Cómo funciona la oferta de 2 relojes?",
+            "answer": "<p>Elige «2 relojes» antes de agregar al carrito. El precio de 2 relojes por $699 se aplica automáticamente en el carrito y lo verás antes de pagar.</p>",
             "policy": "none",
             "link": "",
             "link_label": ""
@@ -45,9 +45,9 @@
         "q4": {
           "type": "question",
           "settings": {
-            "question": "¿Puedo cambiar o devolver un producto?",
-            "answer": "<p>Sí. Tienes 14 días naturales desde que recibes tu pedido para devolverlo. Si llega dañado, con un defecto o no es lo que pediste, tú eliges entre la reposición o el reembolso, y nosotros pagamos los envíos.</p>",
-            "policy": "refund",
+            "question": "¿Puedo meterme al agua con el reloj?",
+            "answer": "<p>Es resistente al agua 5 bar: soporta salpicaduras, lluvia y una inmersión breve. No lo uses para bucear ni en agua caliente (regadera, sauna o tina), y no presiones los botones bajo el agua.</p>",
+            "policy": "none",
             "link": "",
             "link_label": ""
           }
@@ -55,8 +55,8 @@
         "q5": {
           "type": "question",
           "settings": {
-            "question": "¿Cómo elijo mi talla?",
-            "answer": "<p>Revisa la guía de tallas o la tabla de medidas en la ficha de cada producto antes de comprar. Si tienes dudas, escríbenos.</p>",
+            "question": "¿Viene en caja de regalo?",
+            "answer": "<p>No. El reloj se envía sin caja.</p>",
             "policy": "none",
             "link": "",
             "link_label": ""
@@ -65,19 +65,19 @@
         "q6": {
           "type": "question",
           "settings": {
-            "question": "¿Cómo los contacto?",
-            "answer": "<p>Puedes escribirnos desde el formulario de contacto.</p>",
-            "policy": "none",
-            "link": "/pages/contact",
-            "link_label": "Ir a contacto"
+            "question": "¿Puedo devolverlo?",
+            "answer": "<p>Sí. Tienes 14 días naturales desde que lo recibes para devolverlo. Si llega dañado, con un defecto o no es lo que pediste, tú eliges entre la reposición o el reembolso, y nosotros pagamos los envíos.</p>",
+            "policy": "refund",
+            "link": "",
+            "link_label": ""
           }
         },
         "q7": {
           "type": "question",
           "settings": {
-            "question": "¿Cómo usan mis datos personales?",
-            "answer": "<p>Te explicamos qué datos recopilamos y cómo los tratamos en nuestro aviso de privacidad.</p>",
-            "policy": "privacy",
+            "question": "¿Qué métodos de pago aceptan?",
+            "answer": "<p>Los métodos disponibles aparecen en la pantalla de pago de Shopify y en el pie de página de la tienda.</p>",
+            "policy": "none",
             "link": "",
             "link_label": ""
           }

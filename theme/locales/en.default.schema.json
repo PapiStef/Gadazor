@@ -2272,6 +2272,40 @@
     "main-product": {
       "name": "Product information",
       "blocks": {
+        "gz_bundle": {
+          "name": "GADAZOR: bundle selector",
+          "settings": {
+            "paragraph": {
+              "content": "Shows “1 unit / bundle” and sends the quantity with the native form. The bundle price is charged by a Shopify automatic discount: the price set here must match it. Replaces the quantity selector."
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "single_label": {
+              "label": "Single unit label"
+            },
+            "bundle_label": {
+              "label": "Bundle label"
+            },
+            "bundle_quantity": {
+              "label": "Units in bundle"
+            },
+            "bundle_price": {
+              "label": "Bundle price (whole currency units)",
+              "info": "Leave empty to hide the bundle. Must match the automatic discount."
+            },
+            "bundle_note": {
+              "label": "Bundle note"
+            },
+            "discount_note": {
+              "label": "Help text below"
+            },
+            "heading_tag": {
+              "label": "Title tag (SEO)",
+              "info": "Use H1 only when this section is the page’s main heading (for example, on a single-product home page)."
+            }
+          }
+        },
         "gz_safety_notice": {
           "name": "GADAZOR: safety notice",
           "settings": {

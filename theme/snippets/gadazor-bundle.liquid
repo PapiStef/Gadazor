@@ -1,0 +1,79 @@
+{%- comment -%}
+  GADAZOR — Selector de paquete (1 unidad / paquete de N unidades).
+
+  Envía la cantidad con el formulario de producto nativo de Dawn mediante radios
+  name="quantity" asociados al formulario con el atributo `form`: funciona sin JS.
+  El precio del paquete NO se cobra desde el tema: lo aplica un descuento automático
+  de Shopify (mínimo N unidades). Este bloque solo lo anuncia, así que el ajuste
+  `bundle_price` debe coincidir con ese descuento. Si `bundle_price` está vacío o no
+  supone ahorro, el bloque muestra solo la opción de 1 unidad.
+
+  Parámetros:
+  - product: objeto product
+  - block: bloque con los ajustes (heading, single_label, bundle_label, bundle_quantity,
+    bundle_price, bundle_note, discount_note)
+  - product_form_id: id del <form> de producto
+{%- endcomment -%}
+{%- liquid
+  assign gz_variant = product.selected_or_first_available_variant
+  assign gz_unit = gz_variant.price
+  assign gz_qty = block.settings.bundle_quantity | default: 2
+  assign gz_bundle_cents = block.settings.bundle_price | times: 100
+  assign gz_regular = gz_unit | times: gz_qty
+  assign gz_saving = gz_regular | minus: gz_bundle_cents
+  assign gz_show_bundle = false
+  if block.settings.bundle_price != blank and gz_saving > 0 and gz_variant.available
+    assign gz_show_bundle = true
+  endif
+  assign gz_saving_money = gz_saving | money
+  assign gz_regular_money = gz_regular | money
+  assign gz_id = 'GzBundle-' | append: block.id
+-%}
+{%- if gz_show_bundle -%}
+  <fieldset class="gz-bundle" id="{{ gz_id }}" {{ block.shopify_attributes }}>
+    <legend class="gz-bundle__legend">{{ block.settings.heading | escape }}</legend>
+    <div class="gz-bundle__options">
+      <label class="gz-bundle__option" for="{{ gz_id }}-1">
+        <input
+          type="radio"
+          class="gz-bundle__input"
+          id="{{ gz_id }}-1"
+          name="quantity"
+          value="1"
+          form="{{ product_form_id }}"
+          checked
+        >
+        <span class="gz-bundle__body">
+          <span class="gz-bundle__label">{{ block.settings.single_label | escape }}</span>
+          <span class="gz-bundle__price">{{ gz_unit | money }}</span>
+        </span>
+      </label>
+      <label class="gz-bundle__option gz-bundle__option--bundle" for="{{ gz_id }}-{{ gz_qty }}">
+        <input
+          type="radio"
+          class="gz-bundle__input"
+          id="{{ gz_id }}-{{ gz_qty }}"
+          name="quantity"
+          value="{{ gz_qty }}"
+          form="{{ product_form_id }}"
+          aria-describedby="{{ gz_id }}-saving"
+        >
+        <span class="gz-bundle__body">
+          <span class="gz-bundle__label">
+            {{ block.settings.bundle_label | escape }}
+            {%- if block.settings.bundle_note != blank -%}
+              <span class="gz-bundle__note">{{ block.settings.bundle_note | escape }}</span>
+            {%- endif -%}
+          </span>
+          <span class="gz-bundle__price">{{ gz_bundle_cents | money }}</span>
+          <span class="gz-bundle__saving" id="{{ gz_id }}-saving">
+            {{- 'gadazor.product.bundle_saving' | t: amount: gz_saving_money, regular: gz_regular_money -}}
+          </span>
+        </span>
+      </label>
+    </div>
+    {%- if block.settings.discount_note != blank -%}
+      <p class="gz-bundle__help">{{ block.settings.discount_note | escape }}</p>
+    {%- endif -%}
+  </fieldset>
+{%- endif -%}

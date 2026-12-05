@@ -109,13 +109,14 @@
                     {{- block.settings.text -}}
                   </p>
                 {%- when 'title' -%}
-                  <h2 class="product__title {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                  {%- assign gz_title_tag = block.settings.gz_heading_tag | default: 'h2' -%}
+                  <{{ gz_title_tag }} class="product__title {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
                     {%- unless placeholder -%}
                       {{ product.title | escape }}
                     {%- else -%}
                       {{ 'onboarding.product_title' | t }}
                     {%- endunless -%}
-                  </h2>
+                  </{{ gz_title_tag }}>
                 {%- when 'price' -%}
                   <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                     {%- render 'price',
@@ -457,6 +458,9 @@
                   {%- endif -%}
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'gz_bundle' -%}
+                  {%- comment -%} GADAZOR: selector de paquete (envía `quantity` con el formulario nativo) {%- endcomment -%}
+                  {%- render 'gadazor-bundle', product: product, block: block, product_form_id: product_form_id -%}
               {%- endcase -%}
             {%- endfor -%}
             <a
@@ -511,7 +515,10 @@
   "tag": "section",
   "class": "section section-featured-product",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "blocks": [
     {
@@ -581,6 +588,23 @@
           ],
           "default": "h1",
           "label": "t:sections.all.heading_size.label"
+        },
+        {
+          "type": "select",
+          "id": "gz_heading_tag",
+          "options": [
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            }
+          ],
+          "default": "h2",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.heading_tag.label",
+          "info": "t:sections.main-product.blocks.gz_bundle.settings.heading_tag.info"
         }
       ]
     },
@@ -1385,6 +1409,61 @@
           "default": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.default",
           "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
+        }
+      ]
+    },
+    {
+      "type": "gz_bundle",
+      "name": "t:sections.main-product.blocks.gz_bundle.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.gz_bundle.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Elige tu paquete",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.heading.label"
+        },
+        {
+          "type": "text",
+          "id": "single_label",
+          "default": "1 unidad",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.single_label.label"
+        },
+        {
+          "type": "text",
+          "id": "bundle_label",
+          "default": "2 unidades",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.bundle_label.label"
+        },
+        {
+          "type": "range",
+          "id": "bundle_quantity",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "default": 2,
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.bundle_quantity.label"
+        },
+        {
+          "type": "number",
+          "id": "bundle_price",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.bundle_price.label",
+          "info": "t:sections.main-product.blocks.gz_bundle.settings.bundle_price.info"
+        },
+        {
+          "type": "text",
+          "id": "bundle_note",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.bundle_note.label"
+        },
+        {
+          "type": "text",
+          "id": "discount_note",
+          "default": "El precio del paquete se aplica en el carrito.",
+          "label": "t:sections.main-product.blocks.gz_bundle.settings.discount_note.label"
         }
       ]
     }

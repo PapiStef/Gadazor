@@ -85,7 +85,8 @@
       "editor_no_metafields": "Sin metafields gadazor.* en este producto: solo se muestran «Envíos y devoluciones». Complétalos en el Admin (docs/CATALOG.md §4).",
       "add_network_error": "No pudimos agregar el producto por un problema de conexión. Revisa tu conexión e inténtalo de nuevo.",
       "latex_title_supplier": "Contiene látex, según el proveedor",
-      "editor_no_notice": "Este producto no tiene aviso de seguridad (sin látex). Este bloque no se muestra en la tienda."
+      "editor_no_notice": "Este producto no tiene aviso de seguridad (sin látex). Este bloque no se muestra en la tienda.",
+      "bundle_saving": "Ahorras {{ amount }} frente a {{ regular }} por separado"
     },
     "cart": {
       "stale_line": "Tu carrito cambió mientras lo editabas. Lo hemos actualizado: revisa las cantidades e inténtalo de nuevo."
@@ -496,6 +497,40 @@
       "settings": {
         "paragraph": {
           "content": "Muestra el aviso de látex junto al botón de compra (metafield gadazor.contiene_latex o mención de «látex» en el título o las etiquetas). Si no aplica, no muestra nada."
+        }
+      }
+    },
+    "gz_bundle": {
+      "name": "GADAZOR: selector de paquete",
+      "settings": {
+        "paragraph": {
+          "content": "Muestra «1 unidad / paquete» y envía la cantidad con el formulario nativo. El precio del paquete lo cobra un descuento automático de Shopify (Descuentos): el precio que pongas aquí debe coincidir con ese descuento. Sustituye al selector de cantidad."
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "single_label": {
+          "label": "Texto de 1 unidad"
+        },
+        "bundle_label": {
+          "label": "Texto del paquete"
+        },
+        "bundle_quantity": {
+          "label": "Unidades del paquete"
+        },
+        "bundle_price": {
+          "label": "Precio del paquete (pesos, sin centavos)",
+          "info": "Déjalo vacío para ocultar el paquete. Debe coincidir con el descuento automático."
+        },
+        "bundle_note": {
+          "label": "Nota del paquete"
+        },
+        "discount_note": {
+          "label": "Aviso bajo el selector"
+        },
+        "heading_tag": {
+          "label": "Etiqueta del título (SEO)",
+          "info": "Usa H1 solo si esta sección es el título principal de la página (por ejemplo, en una portada de un solo producto)."
         }
       }
     }

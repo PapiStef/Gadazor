@@ -85,7 +85,8 @@
       "editor_no_metafields": "No gadazor.* metafields on this product: only “Shipping and returns” is shown. Fill them in the Admin (docs/CATALOG.md §4).",
       "add_network_error": "We couldn't add the product because of a connection problem. Check your connection and try again.",
       "latex_title_supplier": "Contains latex, according to the supplier",
-      "editor_no_notice": "This product has no safety notice (no latex). This block is hidden on the storefront."
+      "editor_no_notice": "This product has no safety notice (no latex). This block is hidden on the storefront.",
+      "bundle_saving": "You save {{ amount }} compared with {{ regular }} bought separately"
     },
     "cart": {
       "stale_line": "Your cart changed while you were editing it. We've refreshed it: check the quantities and try again."
@@ -496,6 +497,40 @@
       "settings": {
         "paragraph": {
           "content": "Shows the latex warning next to the buy button (gadazor.contiene_latex metafield or “latex” in the title or tags). Shows nothing when it doesn't apply."
+        }
+      }
+    },
+    "gz_bundle": {
+      "name": "GADAZOR: bundle selector",
+      "settings": {
+        "paragraph": {
+          "content": "Shows “1 unit / bundle” and sends the quantity with the native form. The bundle price is charged by a Shopify automatic discount: the price set here must match it. Replaces the quantity selector."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "single_label": {
+          "label": "Single unit label"
+        },
+        "bundle_label": {
+          "label": "Bundle label"
+        },
+        "bundle_quantity": {
+          "label": "Units in bundle"
+        },
+        "bundle_price": {
+          "label": "Bundle price (whole currency units)",
+          "info": "Leave empty to hide the bundle. Must match the automatic discount."
+        },
+        "bundle_note": {
+          "label": "Bundle note"
+        },
+        "discount_note": {
+          "label": "Help text below"
+        },
+        "heading_tag": {
+          "label": "Title tag (SEO)",
+          "info": "Use H1 only when this section is the page’s main heading (for example, on a single-product home page)."
         }
       }
     }

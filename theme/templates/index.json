@@ -1,46 +1,112 @@
+/*
+ * GADAZOR — portada de un solo producto (reloj). Editable desde el editor de temas.
+ * El precio del paquete (2 por $699) lo cobra un descuento automático de Shopify.
+ */
 {
   "sections": {
-    "hero": {
-      "type": "gadazor-hero",
+    "featured": {
+      "type": "featured-product",
+      "blocks": {
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "text": "Supera tus límites",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1",
+            "gz_heading_tag": "h1"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "ship": {
+          "type": "text",
+          "settings": {
+            "text": "Envío gratis a todo México. Entrega estimada de 12 a 15 días naturales.",
+            "text_style": "body"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "none"
+          }
+        },
+        "bundle": {
+          "type": "gz_bundle",
+          "settings": {
+            "heading": "Elige tu paquete",
+            "single_label": "1 reloj",
+            "bundle_label": "2 relojes",
+            "bundle_quantity": 2,
+            "bundle_price": 699,
+            "bundle_note": "Uno para ti y otro para regalar",
+            "discount_note": "El precio de 2 relojes se aplica automáticamente en el carrito."
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "title",
+        "price",
+        "ship",
+        "variant_picker",
+        "bundle",
+        "buy_buttons"
+      ],
       "settings": {
-        "overlay_opacity": 50,
-        "height": "medium",
-        "content_position": "left",
-        "color_scheme": "scheme-3",
-        "eyebrow": "",
-        "heading": "Supera tus límites.",
-        "heading_tag": "h1",
-        "text": "Equípate para tu próximo desafío.",
-        "button_label": "Explorar equipo",
-        "secondary_label": "",
-        "secondary_link": ""
+        "product": "reloj-digital-deportivo",
+        "color_scheme": "scheme-1",
+        "secondary_background": false,
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 24,
+        "padding_bottom": 32
       }
     },
     "info_strip": {
       "type": "gadazor-info-strip",
-      "disabled": true,
       "blocks": {
         "item_1": {
           "type": "item",
           "settings": {
-            "icon": "lock",
-            "text": "",
-            "link": ""
+            "icon": "truck",
+            "text": "Envío gratis a todo México",
+            "link": "shopify://policies/shipping-policy"
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "icon": "truck",
-            "text": "",
-            "link": ""
+            "icon": "return",
+            "text": "14 días para devoluciones",
+            "link": "shopify://policies/refund-policy"
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "icon": "chat",
-            "text": "",
+            "icon": "lock",
+            "text": "Pago en el checkout de Shopify",
             "link": ""
           }
         }
@@ -51,88 +117,9 @@
         "item_3"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "padding_top": 16,
         "padding_bottom": 16
-      }
-    },
-    "categories": {
-      "type": "gadazor-categories",
-      "blocks": {
-        "cat_2": {
-          "type": "collection",
-          "settings": {
-            "collection": "tecnologia-deportiva"
-          }
-        },
-        "cat_3": {
-          "type": "collection",
-          "settings": {
-            "collection": "hidratacion"
-          }
-        },
-        "cat_4": {
-          "type": "collection",
-          "settings": {
-            "collection": "ciclismo-outdoor"
-          }
-        }
-      },
-      "block_order": [
-        "cat_2",
-        "cat_3",
-        "cat_4"
-      ],
-      "settings": {
-        "eyebrow": "Categorías",
-        "heading": "Compra por categoría",
-        "columns_desktop": "3",
-        "image_ratio": "square",
-        "view_all_label": "",
-        "color_scheme": "scheme-1",
-        "padding_top": 64,
-        "padding_bottom": 32
-      }
-    },
-    "featured": {
-      "type": "featured-collection",
-      "settings": {
-        "products_to_show": 4,
-        "title": "Equipo destacado",
-        "heading_size": "h1",
-        "show_description": false,
-        "columns_desktop": 3,
-        "enable_desktop_slider": false,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "outline",
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 32,
-        "padding_bottom": 64,
-        "collection": "todo-el-equipo"
-      }
-    },
-    "editorial": {
-      "type": "gadazor-editorial",
-      "settings": {
-        "image_position": "left",
-        "eyebrow": "",
-        "heading": "Tu movimiento. Tus reglas.",
-        "text": "<p>Entrena a tu ritmo, en el gimnasio, en la calle o en la montaña.</p>",
-        "button_label": "Ver todo el equipo",
-        "button_link": "",
-        "color_scheme": "scheme-5",
-        "diagonal": true,
-        "padding_top": 0,
-        "padding_bottom": 0
       }
     },
     "benefits": {
@@ -141,68 +128,162 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "icon": "lightning",
-            "title": "Equipo funcional",
-            "text": "Accesorios pensados para entrenar, hidratarte, medir tu actividad y salir a rodar."
+            "icon": "check",
+            "title": "Pantalla grande",
+            "text": "Hora, fecha, día de la semana y mes, fáciles de leer de un vistazo."
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
-            "icon": "check",
-            "title": "Todo en un lugar",
-            "text": "Tecnología deportiva, hidratación y ciclismo y outdoor, organizados por categoría."
+            "icon": "lightning",
+            "title": "Luz de fondo",
+            "text": "Consulta la hora de noche o con poca luz."
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "icon": "lock",
-            "title": "Checkout de Shopify",
-            "text": "Pagas en el checkout de Shopify con los métodos que la tienda tenga habilitados."
+            "icon": "stopwatch",
+            "title": "Alarma y cronómetro",
+            "text": "Alarma diaria, cronómetro y formato de 12 o 24 horas."
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "box",
+            "title": "Resistente al agua 5 bar",
+            "text": "Soporta salpicaduras, lluvia y una inmersión breve. Pesa solo 28 g."
           }
         }
       },
       "block_order": [
         "b1",
         "b2",
-        "b3"
+        "b3",
+        "b4"
       ],
       "settings": {
-        "eyebrow": "",
-        "heading": "Por qué GADAZOR",
-        "columns_desktop": "3",
-        "color_scheme": "scheme-2",
+        "eyebrow": "Funciones",
+        "heading": "Lo esencial, en tu muñeca",
+        "columns_desktop": "4",
+        "color_scheme": "scheme-1",
         "padding_top": 64,
         "padding_bottom": 64
       }
     },
-    "faq": {
-      "type": "collapsible-content",
-      "disabled": true,
-      "blocks": {},
-      "block_order": [],
+    "editorial": {
+      "type": "gadazor-editorial",
       "settings": {
-        "caption": "",
+        "image_position": "left",
+        "eyebrow": "Oferta de 2 relojes",
+        "heading": "Uno para ti y otro para regalar",
+        "text": "<p>Llévate 2 relojes por $699 y ahorra $45 frente a comprarlos por separado. El envío es gratis y se envían sin caja.</p>",
+        "button_label": "Elegir 2 relojes",
+        "button_link": "shopify://products/reloj-digital-deportivo",
+        "color_scheme": "scheme-5",
+        "diagonal": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "faq": {
+      "type": "gadazor-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto tarda en llegar?",
+            "answer": "<p>Normalmente entre 12 y 15 días naturales desde que se confirma tu pago. El reloj se envía desde un almacén fuera de México y pasa por la aduana. Cuando salga, te enviaremos el número de guía.</p>",
+            "policy": "shipping",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto cuesta el envío?",
+            "answer": "<p>El envío es gratis a todo México y no pagas nada extra al recibir: si la paquetería te cobra impuestos de importación, te reembolsamos ese importe.</p>",
+            "policy": "shipping",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo funciona la oferta de 2 relojes?",
+            "answer": "<p>Elige «2 relojes» antes de agregar al carrito. El precio de 2 relojes por $699 se aplica automáticamente en el carrito y lo verás antes de pagar.</p>",
+            "policy": "none",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo meterme al agua con el reloj?",
+            "answer": "<p>Es resistente al agua 5 bar: soporta salpicaduras, lluvia y una inmersión breve. No lo uses para bucear ni en agua caliente (regadera, sauna o tina), y no presiones los botones bajo el agua.</p>",
+            "policy": "none",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Viene en caja de regalo?",
+            "answer": "<p>No. El reloj se envía sin caja.</p>",
+            "policy": "none",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo devolverlo?",
+            "answer": "<p>Sí. Tienes 14 días naturales desde que lo recibes para devolverlo. Si llega dañado, con un defecto o no es lo que pediste, tú eliges entre la reposición o el reembolso, y nosotros pagamos los envíos.</p>",
+            "policy": "refund",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué métodos de pago aceptan?",
+            "answer": "<p>Los métodos disponibles aparecen en la pantalla de pago de Shopify y en el pie de página de la tienda.</p>",
+            "policy": "none",
+            "link": "",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {
         "heading": "Preguntas frecuentes",
-        "heading_size": "h1",
-        "heading_alignment": "left",
-        "layout": "none",
-        "container_color_scheme": "scheme-2",
-        "color_scheme": "scheme-1",
-        "open_first_collapsible_row": false,
+        "color_scheme": "scheme-2",
         "padding_top": 64,
         "padding_bottom": 64
       }
     }
   },
   "order": [
-    "hero",
-    "info_strip",
-    "categories",
     "featured",
-    "editorial",
+    "info_strip",
     "benefits",
+    "editorial",
     "faq"
   ]
 }
