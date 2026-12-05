@@ -629,3 +629,19 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Tema: `index.json` (sin la tarjeta «Soporte y confort», 3 columnas en categorías y destacados, texto «Todo en un lugar») y `page.about.json` (b1) preparados en el repositorio **sin subir**: el push al tema publicado fue bloqueado por falta de permiso explícito. Mientras no se suba, la portada en vivo muestra la tarjeta «Soporte y confort», que lleva a una colección vacía.
 - Alerta de costo: el catálogo del curso registra unos 500 MXN (producto y envío) para una ficha de «Plantillas deportivas de látex», frente a los 396 MXN de venta; no está confirmado que sea la ficha importada. Plantillas ocultas.
 - Pedido de prueba: el propietario no eligió producto; recomendada la botella (~148 MXN de costo, dentro del saldo de 15 USD).
+
+## Reinicio: tienda de un solo producto, el reloj (2026-12-05)
+- Decisión del propietario: concentrar la tienda en un solo producto (el reloj) para lanzar campañas; borrar todo lo demás y empezar de cero. En AskUserQuestion eligió «Todo menos lo legal» y «GADAZOR, diseño nuevo».
+- Copias previas (en `private/`, fuera de Git): `backup-completo-productos-2026-12-05.json` (10 productos con textos, variantes, precios, fotos y metacampos), `backup-colecciones-paginas-menus-2026-12-05.json` e `inventario-tienda-2026-12-05.json`.
+- Borrado (Admin API, irreversible):
+  - 9 productos: manga, botella, sensor, plantillas, cuello, gorra, diadema, bandas y guantes.
+  - Las 7 colecciones: frontpage, soporte-confort, tecnologia-deportiva, hidratacion, todo-el-equipo, ciclismo-outdoor y entrenamiento-fitness.
+  - Las páginas «Sobre nosotros» y «Preguntas frecuentes».
+  - El menú `gadazor-explora` y las 9 redirecciones.
+  - `gadazor-principal` queda en Inicio y Contacto; `gadazor-ayuda`, en Contacto y Buscar.
+- Conservado: el reloj (`gid://shopify/Product/15543604871302`, importado por AutoDS el 2026-12-05, sin traducir, a 210.88), las 6 políticas para México, la página de contacto, los menús por defecto de Shopify y la configuración de pagos, envíos y mercados. Tema publicado sin cambios.
+- Curso Dropshipping Gratis: `quitar_de_tienda` con los 5 productos que tenían ID de catálogo. AutoDS sigue listando los 9 productos borrados (los tiene que borrar el propietario en AutoDS).
+- Portada en vivo después del borrado: estado 200, sin productos de ejemplo; las secciones de categorías y destacados quedan vacías y no se muestran.
+- Evidencia de que AutoDS sobrescribe precios: el cuello pasó de 243.00 a 240.71 sin intervención (dato del 2026-12-05).
+- Reloj (datos del proveedor): marca SYNOKE, digital, 1 color (negro), resistente al agua 5 bar, alarma, 12/24 h, cronómetro, luz, fecha; correa de PU o acero inoxidable de 24 cm; caja de 31.1 mm, 28.2 g; sin caja. Hay 16 imágenes del proveedor en la descripción. El costo no se conoce.
+- Siguiente fase propuesta (sin empezar hasta que el propietario lo indique): tema nuevo de un solo producto en un tema aparte sin publicar, ficha del reloj en español y estrategia de precio con el costo real.
