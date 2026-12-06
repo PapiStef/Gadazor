@@ -87,3 +87,4 @@
 | B-11 | Repositorio sin copia remota | Subido a https://github.com/PapiStef/Gadazor (ramas `main` y `gadazor/desarrollo`) |
 | B-01 | Validación en Shopify real | Fase 10: QA completa en la preview real (`docs/QA_REPORT.md`) |
 | B-02 | Tema incompleto | Fases 02–09 completadas; QA de la fase 10 sin defectos críticos del tema |
+| B-35 | **Crítico:** AutoDS no puede comprar pedidos a México sin el RFC o la CURP del destinatario («order needs custom information», pedido #1006). El checkout no lo pide: ningún pedido tiene el campo. Hay que confirmar que el campo «RFC» de Shopify aparece y se puede hacer obligatorio, o buscar una alternativa compatible con AutoDS, antes de publicar o lanzar anuncios | Abierto (crítico) |
