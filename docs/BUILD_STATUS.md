@@ -656,3 +656,10 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Tema nuevo **sin publicar** «GADAZOR reloj» #190631936134 (`theme push --unpublished`). El tema publicado #190503485574 no se tocó; el repositorio ahora corresponde al tema nuevo.
 - Vista previa (Playwright + axe, 390 y 1440 px): portada, ficha, preguntas frecuentes y contacto con estado 200, un solo H1, axe 0, 0 errores de JS, sin desbordamiento ni texto en inglés. Flujo: elegir «2 relojes» → carrito con cantidad 2 (744 MXN, porque el descuento todavía no existe).
 - Pendiente para publicar: descuento automático «2 relojes por $699» (falta crearlo; sin él, el carrito cobra $744), revisión del propietario, precio 372 en AutoDS y un pedido de prueba de 2 unidades.
+
+## Descuento automático «2 relojes por $699» (2026-12-06)
+- OAuth ampliado con `read_discounts` y `write_discounts` a petición del propietario («Créalo tú»).
+- Descuentos existentes: 4 automáticos antiguos caducados (packs de otra configuración, sin efecto) y el código de prueba del 100 % con su límite de 3 usos agotado.
+- Creado `discountAutomaticBasicCreate`: «2 relojes por $699», monto fijo de 45 MXN **una vez por pedido** (`appliesOnEachItem: false`), mínimo 2 unidades, solo el reloj, combinable únicamente con descuentos de envío. Copia en `private/descuento-2-relojes-2026-12-06.json`.
+- Verificado en el carrito del tema sin publicar #190631936134: 1 reloj → 372; 2 → 744 − 45 = **699** (línea «2 relojes por $699» en la página del carrito); 3 → 1071. Selector «1» y «2» desde la ficha, carrito con axe 0 y sin desbordamiento. El descuento también aplica en el tema publicado.
+- B-33 resuelto. Siguen pendientes: revisión del propietario, permiso para publicar, ajustes en AutoDS y pedido de prueba de 2 unidades (el código de prueba anterior ya no tiene usos).
