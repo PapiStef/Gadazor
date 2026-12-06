@@ -57,6 +57,13 @@
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
           }
+        },
+        "rfc": {
+          "type": "text",
+          "settings": {
+            "text": "Al pagar te pediremos tu RFC o CURP: la aduana de México lo exige para entregar paquetes que llegan del extranjero.",
+            "text_style": "subtitle"
+          }
         }
       },
       "block_order": [
@@ -64,6 +71,7 @@
         "title",
         "price",
         "ship",
+        "rfc",
         "variant_picker",
         "bundle",
         "buy_buttons"
@@ -260,11 +268,22 @@
             "link": "",
             "link_label": ""
           }
+        },
+        "q_rfc": {
+          "type": "question",
+          "settings": {
+            "question": "¿Por qué me piden mi RFC o CURP al pagar?",
+            "answer": "<p>La aduana de México exige el RFC o la CURP de quien recibe un paquete que llega del extranjero. Escríbelo en el campo «RFC o CURP» de la pantalla de pago; si no tienes RFC, usa tu CURP (18 caracteres). Solo se usa para que tu paquete pase la aduana. Consulta los detalles en nuestro aviso de privacidad.</p>",
+            "policy": "privacy",
+            "link": "",
+            "link_label": ""
+          }
         }
       },
       "block_order": [
         "q1",
         "q2",
+        "q_rfc",
         "q3",
         "q4",
         "q5",

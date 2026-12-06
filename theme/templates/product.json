@@ -65,12 +65,20 @@
             "bundle_note": "Uno para ti y otro para regalar",
             "discount_note": "El precio de 2 relojes se aplica automáticamente en el carrito."
           }
+        },
+        "rfc": {
+          "type": "text",
+          "settings": {
+            "text": "Al pagar te pediremos tu RFC o CURP: la aduana de México lo exige para entregar paquetes que llegan del extranjero.",
+            "text_style": "subtitle"
+          }
         }
       },
       "block_order": [
         "title",
         "price",
         "ship",
+        "rfc",
         "variant_picker",
         "bundle",
         "gz_notice",

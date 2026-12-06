@@ -701,3 +701,9 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - El propietario canceló el #1006 a las 01:53 UTC. El código de 2 relojes ya está usado (1/1).
 - A petición del propietario se creó otro código del 100 % de un solo uso, solo para el reloj, que caduca a los 7 días (detalle en `private/codigo-prueba-1-reloj-2026-12-06.json`).
 - Aviso dado al propietario: lo previsible es que AutoDS vuelva a fallar por la falta de RFC o CURP, porque el error no depende de la cantidad. La prueba sirve para confirmarlo con 1 unidad.
+
+## RFC o CURP en el checkout (2026-12-06)
+- El propietario marcó en Shopify un campo como obligatorio. Checkout real comprobado con Playwright (1 reloj, sin pedido): el campo obligatorio es **«Empresa»** (`company`, required) de la dirección de entrega. No aparece ningún campo «RFC». Con esa etiqueta el cliente no sabría qué escribir.
+- Solución propuesta: cambiar el texto de «Empresa» por «RFC o CURP» en el contenido del tema publicado (Checkout y sistema). Lo hace el propietario, porque el checkout usa las traducciones del tema publicado y no se toca el tema activo sin permiso. Al publicar el tema nuevo hay que llevar esa traducción.
+- Tema sin publicar #190631936134: bloque `rfc` («Al pagar te pediremos tu RFC o CURP…») debajo del envío en `index.json` y `product.json`, y pregunta `q_rfc` en `index.json` y `page.faq.json` enlazada al aviso de privacidad. `validate_theme.py` OK; `theme push --only` de las 3 plantillas sin incidencias. Vista previa a 390 px: aviso y pregunta visibles, 1 H1, sin desbordamiento, 0 errores de JS.
+- Límite: AutoDS no envía ese dato al proveedor, así que cada pedido se compra a mano con el RFC o la CURP que aparece en la dirección del pedido. El aviso de privacidad debe mencionar este dato; se necesita permiso del propietario para editar la política.
