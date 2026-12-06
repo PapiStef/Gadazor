@@ -766,4 +766,4 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
   - $499 por 1 → 185/155/105.
   - $549 por 1 → 226/196/146.
   - $899 por 2 → 410/380/330.
-  - $949 por 2 → 455/425/375.
+  - $949 por 2 → 451/421/371.
