@@ -696,3 +696,8 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 ## Búsqueda de un reloj con almacén en México (2026-12-06)
 - El propietario lo pidió. AutoDS está conectado (`autods_mis_tiendas`: tienda MXN con 1 producto), pero `autods_buscar_ganadores` devolvió una lista vacía con todas las búsquedas probadas, incluida una sin filtro, así que no se pudo filtrar por almacén con las herramientas.
 - Según la ayuda de AutoDS, su Marketplace filtra por «Ships from» y los proveedores privados pueden tener almacén fuera de China. Se pidió al propietario que filtre «Ships from: Mexico» y comparta los enlaces o IDs. Se evaluarán con `autods_ver_producto` (almacén, costo, días) y con el cálculo de margen sin la tasa global del 33.5 %.
+
+## Segundo pedido de prueba: 1 reloj (2026-12-06)
+- El propietario canceló el #1006 a las 01:53 UTC. El código de 2 relojes ya está usado (1/1).
+- A petición del propietario se creó otro código del 100 % de un solo uso, solo para el reloj, que caduca a los 7 días (detalle en `private/codigo-prueba-1-reloj-2026-12-06.json`).
+- Aviso dado al propietario: lo previsible es que AutoDS vuelva a fallar por la falta de RFC o CURP, porque el error no depende de la cantidad. La prueba sirve para confirmarlo con 1 unidad.
