@@ -767,3 +767,6 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
   - $549 por 1 → 226/196/146.
   - $899 por 2 → 410/380/330.
   - $949 por 2 → 451/421/371.
+- Garantías del vendedor del Z69 en Dropi: 10 días para producto incompleto, mal funcionamiento, roto o diferente. No hay recursos adicionales: ni fotos ni vídeos autorizados.
+- La política de la tienda ofrece 14 días naturales para devoluciones, y la LFPC (art. 77, reforma publicada en el DOF el 11-01-2018 según fuentes secundarias) fija una garantía mínima de 90 días desde la entrega. Los defectos del día 11 al 90 los asumiría el propietario (unos $250 por reposición: producto y flete). Falta confirmarlo con un asesor y valorar ajustar las políticas, con permiso.
+- Recomendación: pedir una muestra en Dropi para comprobar la calidad, la app, el GPS y el NFC, y hacer fotos y vídeos propios; pedir al vendedor permiso para usar sus imágenes.
