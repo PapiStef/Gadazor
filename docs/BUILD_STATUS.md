@@ -674,3 +674,8 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 ## Código de un solo uso para el pedido de prueba de 2 relojes (2026-12-06)
 - A petición del propietario (opción A), se creó con `discountCodeBasicCreate` un código del 100 % solo para el reloj: límite total de 1 uso, una vez por cliente, caduca a los 7 días y no se combina con otros descuentos de producto ni de pedido. El nombre del código y su ID están en `private/codigo-prueba-2-relojes-2026-12-06.json`; no se versionan.
 - El pedido de prueba sirve para comprobar que AutoDS compra 2 unidades en un mismo pedido. En Shopify no se debe pulsar «Solicitar preparación» (B-22).
+
+## Pedido de prueba #1006 (2026-12-06)
+- Pedido de 2 relojes (Negro) con el código de un solo uso: total $0 y descuento de 744. Preparación asignada a la ubicación de AutoDS y sin solicitar (correcto).
+- Los pedidos #1002 a #1005 aparecen cancelados y archivados por AutoDS (00:39 UTC).
+- Vigilancia de 17 minutos, consultando cada minuto: no hubo ningún evento de AutoDS en el #1006. `autods_arreglar_pedidos` no muestra ningún pedido en error y el saldo sigue en 15 USD, es decir, todavía no se ha comprado al proveedor. Causa probable: pedidos automáticos desactivados o un retraso configurado en AutoDS. Se pidió al propietario que revise el estado del #1006 en AutoDS.
