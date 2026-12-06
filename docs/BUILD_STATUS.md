@@ -692,3 +692,7 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
   - 1 reloj a $372: IVA 51.31, comisión 17.88, producto 121.80, impuesto de importación 40.80 → **neto 140.21**.
   - 2 relojes a $699: IVA 96.41, comisión 30.96, producto 243.60, impuesto de importación 81.61 → **neto 246.42**.
   - Coincide con la estimación del peor caso que ya se usó para fijar el precio.
+
+## Búsqueda de un reloj con almacén en México (2026-12-06)
+- El propietario lo pidió. AutoDS está conectado (`autods_mis_tiendas`: tienda MXN con 1 producto), pero `autods_buscar_ganadores` devolvió una lista vacía con todas las búsquedas probadas, incluida una sin filtro, así que no se pudo filtrar por almacén con las herramientas.
+- Según la ayuda de AutoDS, su Marketplace filtra por «Ships from» y los proveedores privados pueden tener almacén fuera de China. Se pidió al propietario que filtre «Ships from: Mexico» y comparta los enlaces o IDs. Se evaluarán con `autods_ver_producto` (almacén, costo, días) y con el cálculo de margen sin la tasa global del 33.5 %.
