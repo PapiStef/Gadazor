@@ -670,3 +670,7 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Al guardar, AutoDS cambió el valor de la opción Color de «Negro» a «Black» y el precio tachado a 0.00. Se restauró «Negro» con `productOptionUpdate` y se dejó el precio tachado vacío. La variante mantiene el mismo ID, así que el enlace con AutoDS no cambia. Título, descripción, SEO y las 7 fotos quedaron iguales a la copia.
 - Comprobado en la vista previa: H1 correcto, selector «Color Negro», sin «Black», y bloque de 2 relojes a $699. La prueba automática del carrito se detuvo por la verificación anti-robots de Shopify. El descuento sigue activo por Admin API: mínimo 2 unidades, $45 una vez por pedido, solo el reloj.
 - Riesgo: si AutoDS vuelve a sincronizar variantes, puede volver a escribir «Black». Se recomendó renombrar también la variante en AutoDS.
+
+## Código de un solo uso para el pedido de prueba de 2 relojes (2026-12-06)
+- A petición del propietario (opción A), se creó con `discountCodeBasicCreate` un código del 100 % solo para el reloj: límite total de 1 uso, una vez por cliente, caduca a los 7 días y no se combina con otros descuentos de producto ni de pedido. El nombre del código y su ID están en `private/codigo-prueba-2-relojes-2026-12-06.json`; no se versionan.
+- El pedido de prueba sirve para comprobar que AutoDS compra 2 unidades en un mismo pedido. En Shopify no se debe pulsar «Solicitar preparación» (B-22).
