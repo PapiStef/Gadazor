@@ -728,3 +728,8 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
   - `payment_errors.shipping_company_required_error`.
 - Valores anteriores en `private/checkout-etiqueta-rfc-2026-12-06.json`. Las mismas 4 traducciones se registraron en el tema sin publicar #190631936134.
 - Verificado en el checkout real a 390 px, sin hacer pedido: el campo `company` muestra «RFC o CURP» como etiqueta y placeholder, y es obligatorio. El mensaje de error solo aparece al enviar el formulario y no se probó, para no crear un pedido.
+
+## Pedido de prueba #1007: 1 reloj con CURP (2026-12-06)
+- Pedido #1007 a las 03:33 UTC: 1 reloj, código de un solo uso y total $0. En la dirección de entrega, el campo `company` («RFC o CURP») trae una CURP de 18 caracteres con formato válido (no se muestra ni se guarda). Preparación asignada a AutoDS y sin solicitar.
+- Vigilancia de 1 hora, consultando cada 2 minutos hasta las 04:35 UTC: AutoDS no registró ningún evento en Shopify. `autods_arreglar_pedidos` no muestra el #1007 en error (solo el #1006, ya cancelado) y el saldo sigue en 15 USD.
+- Se pidió al propietario el estado del #1007 en AutoDS y se le indicó que no pulse «Order» o «Buy» todavía. Lo previsible es la compra manual con la CURP.
