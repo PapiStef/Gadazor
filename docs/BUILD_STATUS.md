@@ -707,3 +707,13 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Solución propuesta: cambiar el texto de «Empresa» por «RFC o CURP» en el contenido del tema publicado (Checkout y sistema). Lo hace el propietario, porque el checkout usa las traducciones del tema publicado y no se toca el tema activo sin permiso. Al publicar el tema nuevo hay que llevar esa traducción.
 - Tema sin publicar #190631936134: bloque `rfc` («Al pagar te pediremos tu RFC o CURP…») debajo del envío en `index.json` y `product.json`, y pregunta `q_rfc` en `index.json` y `page.faq.json` enlazada al aviso de privacidad. `validate_theme.py` OK; `theme push --only` de las 3 plantillas sin incidencias. Vista previa a 390 px: aviso y pregunta visibles, 1 H1, sin desbordamiento, 0 errores de JS.
 - Límite: AutoDS no envía ese dato al proveedor, así que cada pedido se compra a mano con el RFC o la CURP que aparece en la dirección del pedido. El aviso de privacidad debe mencionar este dato; se necesita permiso del propietario para editar la política.
+
+## Aviso de privacidad: RFC o CURP para la aduana (2026-12-06)
+- Con permiso explícito del propietario, `shopPolicyUpdate` (PRIVACY_POLICY), con una copia previa en `private/politicas-antes-rfc-2026-12-06.json`.
+- Cambios:
+  - Sección 2: «Trámite de aduana: tu RFC o tu CURP…».
+  - Sección 3: nueva finalidad necesaria, el trámite de importación.
+  - Sección 4: el proveedor recibe el RFC o la CURP solo cuando hace falta para la aduana; «Empresas de paquetería y agentes aduanales».
+  - Fecha de actualización: 6 de diciembre de 2026.
+- El resto del aviso no cambió. `/policies/privacy-policy` responde 200 y muestra los 4 cambios.
+- `docs/POLITICAS_MEXICO_BORRADOR.md` sincronizado (finalidades renumeradas 1–7).

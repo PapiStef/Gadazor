@@ -61,6 +61,7 @@ Contacto para temas de privacidad: [COMPLETAR: correo de negocio], con el asunto
 **2. Qué datos tratamos**
 - De identificación y contacto: nombre, correo electrónico y teléfono.
 - De entrega y facturación: domicilio de entrega y, si pides factura, RFC, razón social, régimen fiscal y domicilio fiscal.
+- Para el trámite de aduana: tu RFC o tu CURP, que la aduana de México exige para entregar los paquetes que llegan del extranjero. Lo escribes en el campo «RFC o CURP» de la pantalla de pago.
 - De tus pedidos: productos, importes, envíos, devoluciones y los mensajes que nos envías.
 - De navegación: dirección IP, dispositivo, navegador, páginas visitadas y cookies.
 - De pago: los procesa la pasarela de pago. Nosotros no recibimos ni guardamos el número completo de tu tarjeta.
@@ -72,10 +73,11 @@ Contacto para temas de privacidad: [COMPLETAR: correo de negocio], con el asunto
 *Finalidades necesarias para tu compra:*
 1. Procesar y cobrar tu pedido.
 2. Enviarlo y darle seguimiento.
-3. Atender cambios, cancelaciones, devoluciones, dudas y reclamaciones.
-4. Emitir tu factura, si la pides.
-5. Cumplir obligaciones fiscales, contables y legales, y atender requerimientos de autoridades.
-6. Prevenir fraudes y proteger la seguridad de la tienda.
+3. Realizar el trámite de importación de tu pedido ante la aduana de México, para el que usamos tu RFC o tu CURP.
+4. Atender cambios, cancelaciones, devoluciones, dudas y reclamaciones.
+5. Emitir tu factura, si la pides.
+6. Cumplir obligaciones fiscales, contables y legales, y atender requerimientos de autoridades.
+7. Prevenir fraudes y proteger la seguridad de la tienda.
 
 *Finalidades que requieren tu consentimiento (puedes negarte sin que afecte tu compra):*
 1. Enviarte novedades y promociones por correo electrónico.
@@ -90,8 +92,8 @@ No vendemos tus datos. Los compartimos solo en estos casos:
 |---|---|---|
 | Shopify (plataforma de la tienda y del pago) | Alojar la tienda y procesar el pedido y el pago, por nuestra cuenta | No: necesario para la compra |
 | Pasarelas de pago y bancos | Cobrar tu pedido | No: necesario para la compra |
-| Proveedores que preparan tu pedido, incluidos proveedores fuera de México, y su plataforma de gestión de pedidos (AutoDS) | Preparar y enviar tu pedido | No: necesario para cumplir el contrato (art. 36, fracc. IV) |
-| Empresas de paquetería | Entregar tu pedido | No: necesario para la compra |
+| Proveedores que preparan tu pedido, incluidos proveedores fuera de México, y su plataforma de gestión de pedidos (AutoDS) | Preparar y enviar tu pedido; tu RFC o tu CURP, solo cuando hace falta para el trámite de aduana | No: necesario para cumplir el contrato (art. 36, fracc. IV) |
+| Empresas de paquetería y agentes aduanales | Entregar tu pedido y realizar el trámite de importación | No: necesario para la compra |
 | Autoridades | Cuando la ley lo exija | No (art. 36) |
 | Herramientas de publicidad y analítica (p. ej. Meta, Google o TikTok) | Publicidad personalizada y medición | **Sí** |
 
