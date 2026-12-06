@@ -755,3 +755,15 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
   - $799 por 2 → neto 309 / 279 / 229.
   - Con la contraentrega hay que añadir el costo de los pedidos no entregados.
 - Faltan: el flete real, la comisión, si admite pago anticipado, las especificaciones, la garantía, los recursos (fotos y vídeos con permiso de uso) y la reposición de stock.
+
+## Candidato de Dropi: «Smartwatch Reloj Inteligente Z69 Ultra» (2026-12-06)
+- Datos de la captura y del texto del vendedor (CAFAGO): producto con variantes. Negro: 28 en stock; verde: 20; naranja: agotado. Precio del proveedor $100 y sugerido $499. Disponible en Apodaca; bodega en Naucalpan de Juárez. Pantalla de 2.08", IP67, carga inalámbrica y 2 correas (silicona y nailon). Caja con reloj, base de carga y manual.
+- Riesgos:
+  - Diseño muy parecido a un reloj de marca conocida (caja, correa y botón naranja). No se debe usar ninguna marca ajena ni la comparación «tipo…», y conviene quitar «Ultra» del título.
+  - Funciones que no se pueden anunciar: glucosa en sangre (afirmación médica), pagos Alipay/WeChat y Douyin (no aplican en México), y GPS y NFC sin verificar.
+  - En la electrónica se esperan más devoluciones (conexión con la app). Falta saber qué app usa y su compatibilidad.
+- Margen estimado (IVA del 16 % incluido, comisión del 5 % sin confirmar, flete de 120/150/200):
+  - $499 por 1 → 185/155/105.
+  - $549 por 1 → 226/196/146.
+  - $899 por 2 → 410/380/330.
+  - $949 por 2 → 455/425/375.
