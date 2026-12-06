@@ -744,3 +744,14 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - **Dropi México** (dropi.co/mx): es la opción principal con inventario local. Según su web oficial, entrega en 24–72 h y es gratis empezar: solo se paga por lo despachado. Su modelo es la contraentrega (la paquetería cobra al cliente y Dropi liquida al vendedor). Datos de fuentes de afiliados, contradictorios: comisión de 0–5 %, flete de 80–200 MXN, RFC activo necesario para cobrar, y conexión con Shopify mediante la app de terceros «Dropify PRO». No está confirmado que acepte pedidos ya pagados con tarjeta ni que tenga relojes.
 - Otras opciones: Cubbo (3PL en México, entrega en 1–3 días; requiere comprar inventario y no es dropshipping) y Printful (planta en Tijuana, solo impresión bajo demanda; no sirve para relojes). Syncee, CJ, HyperSKU y AliExpress envían desde fuera de México.
 - Implicaciones de la contraentrega para la tienda: método de pago manual en Shopify (cambio de pagos, que requiere permiso), confirmación de pedidos y riesgo de devoluciones. Pendiente: que el propietario se registre en Dropi y busque relojes; después se recalcula el margen.
+
+## Candidato de Dropi: «Edición Limitada Reloj Deportivo» (2026-12-06)
+- Datos de la captura del propietario (el enlace de Dropi exige sesión): ID 22431, SKU 39484, producto simple. Precio del proveedor $110 MXN y sugerido $400. Disponible en Tultepec; bodega del vendedor en Naucalpan de Juárez. Stock: 23. Sin descripción. Pestañas «Garantías» y «Recursos adicionales» sin revisar.
+- En la foto se ve un reloj analógico-digital negro y dorado con «SPORT WATCH» y «WR 30M», es decir, 3 bar: menos que los 5 bar del reloj actual. No se ve ninguna marca registrada. Es un producto distinto al reloj actual.
+- Margen estimado (IVA del 16 % incluido en el precio, comisión de Dropi del 5 % sin confirmar, flete desconocido):
+  - $372 por 1 → neto 72 / 42 / −8 con un flete de 120 / 150 / 200.
+  - $699 por 2 → neto 228 / 198 / 148.
+  - $449 por 1 → neto 135 / 105 / 55.
+  - $799 por 2 → neto 309 / 279 / 229.
+  - Con la contraentrega hay que añadir el costo de los pedidos no entregados.
+- Faltan: el flete real, la comisión, si admite pago anticipado, las especificaciones, la garantía, los recursos (fotos y vídeos con permiso de uso) y la reposición de stock.
