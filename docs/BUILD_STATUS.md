@@ -717,3 +717,14 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
   - Fecha de actualización: 6 de diciembre de 2026.
 - El resto del aviso no cambió. `/policies/privacy-policy` responde 200 y muestra los 4 cambios.
 - `docs/POLITICAS_MEXICO_BORRADOR.md` sincronizado (finalidades renumeradas 1–7).
+
+## Etiqueta «RFC o CURP» en el checkout (2026-12-06)
+- El propietario pidió hacerlo («Hazlo tú») y dio permiso explícito para cambiar el tema publicado. OAuth ampliado con `read_translations`, `write_translations` y `read_themes`.
+- Los textos del checkout no están en los archivos del tema: son contenido traducible del recurso `OnlineStoreTheme`, con el inglés como origen y la traducción `es`.
+- `translationsRegister` en el locale `es` del tema publicado #190503485574, con solo 4 claves:
+  - `shopify.checkout.contact.company_label` → «RFC o CURP»;
+  - `optional_company_label` → «RFC o CURP (opcional)»;
+  - `field_errors.address_company_blank` → «Escribe tu RFC o CURP: la aduana de México lo exige para entregar tu pedido»;
+  - `payment_errors.shipping_company_required_error`.
+- Valores anteriores en `private/checkout-etiqueta-rfc-2026-12-06.json`. Las mismas 4 traducciones se registraron en el tema sin publicar #190631936134.
+- Verificado en el checkout real a 390 px, sin hacer pedido: el campo `company` muestra «RFC o CURP» como etiqueta y placeholder, y es obligatorio. El mensaje de error solo aparece al enviar el formulario y no se probó, para no crear un pedido.
