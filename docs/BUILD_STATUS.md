@@ -682,3 +682,13 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Nueva revisión (01:20 UTC): AutoDS marcó los 2 artículos del #1006 como **en espera**. `autods_arreglar_pedidos` devuelve el error «The system failed to processed since the order needs custom information». No se cobró nada: saldo de 15 USD.
 - Causa: México exige el número fiscal del destinatario (RFC o CURP) en los envíos importados desde 2025. El Admin API muestra que ningún pedido (#1001–#1006) tiene `localizedFields`, es decir, el checkout no lo pide. Shopify añadió el campo «RFC» en «Información adicional» del checkout y del pedido; su ayuda lo describe como acceso anticipado y no obligatorio.
 - Acción del propietario: introducir su propia CURP o RFC en el pedido #1006, en AutoDS o en «Información adicional» del pedido en Shopify, y relanzarlo. No debe compartir el dato en el chat ni en el repositorio. Nuevo bloqueador B-35.
+- Respuesta del soporte de AutoDS (según el propietario): AutoDS no tiene ningún campo para el RFC o la CURP y no los envía al proveedor. Para estos pedidos hay que pedir el dato al comprador y comprar a mano en la web del proveedor. La ficha de AutoDS confirma que el reloj sale del almacén CN (14 días, envío 0, costo 6.09 USD).
+- El propietario no encontró en Shopify el campo «RFC» del checkout. Decisión del propietario: cancelar el #1006. No tengo `write_orders`, así que se le dieron los pasos para cancelarlo en Shopify.
+
+## Impuestos de aduana del reloj (2026-12-06)
+- Regla (fuentes secundarias de 2026; falta confirmarla en el DOF/RGCE): tasa global del 33.5 % para paquetería y mensajería desde países sin tratado (China), vigente desde el 15-08-2025, sin monto exento. La plataforma del proveedor la cobra en su checkout al comprar y exige el RFC o la CURP del destinatario.
+- Costo real por reloj al comprar: 6.09 × 1.335 = **8.13 USD** (2 relojes: 16.26 USD). El saldo de AutoDS (15 USD) no alcanza para un pedido de 2.
+- Con 20 MXN/USD, IVA del 16 % incluido en el precio y comisión estimada de 4 % + $3:
+  - 1 reloj a $372: IVA 51.31, comisión 17.88, producto 121.80, impuesto de importación 40.80 → **neto 140.21**.
+  - 2 relojes a $699: IVA 96.41, comisión 30.96, producto 243.60, impuesto de importación 81.61 → **neto 246.42**.
+  - Coincide con la estimación del peor caso que ya se usó para fijar el precio.
