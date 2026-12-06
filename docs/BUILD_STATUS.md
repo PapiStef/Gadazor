@@ -663,3 +663,10 @@ Pendiente del propietario: precio del sensor 798 en AutoDS y enlace de variantes
 - Creado `discountAutomaticBasicCreate`: «2 relojes por $699», monto fijo de 45 MXN **una vez por pedido** (`appliesOnEachItem: false`), mínimo 2 unidades, solo el reloj, combinable únicamente con descuentos de envío. Copia en `private/descuento-2-relojes-2026-12-06.json`.
 - Verificado en el carrito del tema sin publicar #190631936134: 1 reloj → 372; 2 → 744 − 45 = **699** (línea «2 relojes por $699» en la página del carrito); 3 → 1071. Selector «1» y «2» desde la ficha, carrito con axe 0 y sin desbordamiento. El descuento también aplica en el tema publicado.
 - B-33 resuelto. Siguen pendientes: revisión del propietario, permiso para publicar, ajustes en AutoDS y pedido de prueba de 2 unidades (el código de prueba anterior ya no tiene usos).
+
+## Ajustes del propietario en AutoDS y comprobación (2026-12-06)
+- El propietario puso el reloj a 372 en AutoDS, cambió el título a español, desactivó la actualización automática de precio y borró la botella de AutoDS. AutoDS ya muestra un solo producto: «Reloj digital deportivo resistente al agua», 372.
+- Panel del curso actualizado (`marcar_en_tienda` y `quitar_de_tienda` con solo el reloj). Antes de los cambios se guardó una copia del reloj en `private/reloj-antes-de-autods-2026-12-06.json`.
+- Al guardar, AutoDS cambió el valor de la opción Color de «Negro» a «Black» y el precio tachado a 0.00. Se restauró «Negro» con `productOptionUpdate` y se dejó el precio tachado vacío. La variante mantiene el mismo ID, así que el enlace con AutoDS no cambia. Título, descripción, SEO y las 7 fotos quedaron iguales a la copia.
+- Comprobado en la vista previa: H1 correcto, selector «Color Negro», sin «Black», y bloque de 2 relojes a $699. La prueba automática del carrito se detuvo por la verificación anti-robots de Shopify. El descuento sigue activo por Admin API: mínimo 2 unidades, $45 una vez por pedido, solo el reloj.
+- Riesgo: si AutoDS vuelve a sincronizar variantes, puede volver a escribir «Black». Se recomendó renombrar también la variante en AutoDS.
